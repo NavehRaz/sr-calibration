@@ -1,0 +1,147 @@
+# SWITCHES.tsv -- FINAL
+# commit 6884fc8b4d34932d2e5b6d65720dd0685f5915cd; 51 files the import can execute checked == the commit's blobs; no fit run
+# methods/mle_profile_jax2/VERSION_LOCK.json sha256 e3e6e2fe2bea8d5b9b9c5e01a23e24971d005e0d1b7128fc76d03de5392dbb06; lock problems: 0
+# twin (NOT SHIPPED): not in 6884fc8b4d34 (deleted at the freeze, RC2/RATIFICATION.txt 2026-10-18 "TWIN AT THE TAG"); no twin column. Its DRAFT column (c259048) is HANDOFF 1.1's record
+# generated 2026-10-19T11:38:32+03:00 by switches_table.py sha256 2c60459838e1902db6de081dbc03c42151399c922b9166b09fbed728b7c65312; python 3.14.6
+# sources: see switches_table.py's docstring. Values are Python repr; 'data: ...' = an observation argument;
+# an EMPTY cell = not passed / not defined for that name (e.g. run_fit's kappa_fixed / combos on J and H).
+source	key	mle_profile_jax2	mle_profile_jax2_h	mle_profile_jax2_kfix_k0p001	mle_profile_jax2_kfix_k0p5	mle_profile_jax2_kfix_k1	mle_profile_jax2_h_kfix_k0p001	mle_profile_jax2_h_kfix_k0p5	mle_profile_jax2_h_kfix_k1
+descriptor	shipped	True	True	True	True	True	True	True	True
+descriptor	VERSIONS[name]	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1
+descriptor	descriptor.version	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1	1.0.1
+descriptor	descriptor.capabilities	('censoring',)	('external_hazard', 'fit_window', 'censoring')	('censoring',)	('censoring',)	('censoring',)	('external_hazard', 'fit_window', 'censoring')	('external_hazard', 'fit_window', 'censoring')	('external_hazard', 'fit_window', 'censoring')
+descriptor	descriptor.description sha256	ca11d1fe96a3ccbd45524e48587eeae38f2693f2ae8e882d0eaaf6cd87155435	291bbc909791a21d2744541cccc721e4c3c500f2f7d7daf03c3783aa3dae2dbb	fa83fc4c45d62010815633e63153380e953c8df9525a456733223a38e971b931	e2812e294569c7e2dc8cf63a5f0217d99bdfdbd2390b99466fdee3d8da4433d1	976238bf5304085e8e3d4c4c6741bf93fc54b8c5c9e52a478c2ed9b5f4703fe1	fb326a73f410493460c5d0fbc424a048ebec0114a8aad955a33d8cd6c0d1d0bc	c3159a404fcdbb2b6702e6b656264beb49efca8242a50b1b5aa27b33ac0ae7d6	1388fbd32f7828380aa9c2211327ebb7b4733d35ec2c520cc00058ea5818c2de
+lock	version_lock_problems (count)	0	0	0	0	0	0	0	0
+class	BOX_FLAG	False	False	False	False	False	False	False	False
+class	BRACKET_BISECT	True	True	True	True	True	True	True	True
+class	COMBOS	()	()	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)
+class	DT_RULE	True	True	True	True	True	True	True	True
+class	EARLY_ALL	True	True	True	True	True	True	True	True
+class	EXACT_F	True	True	True	True	True	True	True	True
+class	EXTENT_Z	True	True	True	True	True	True	True	True
+class	FLOOR_EARLY	True	True	True	True	True	True	True	True
+class	HAZARD	False	True	False	False	False	True	True	True
+class	INNER_POLISH_J	True	True	True	True	True	True	True	True
+class	KAPPA0	None	None	0.001	0.5	1.0	0.001	0.5	1.0
+class	KEEP_PROFILES	False	False	True	True	True	True	True	True
+class	NAME	mle_profile_jax2	mle_profile_jax2_h	mle_profile_jax2_kfix_k0p001	mle_profile_jax2_kfix_k0p5	mle_profile_jax2_kfix_k1	mle_profile_jax2_h_kfix_k0p001	mle_profile_jax2_h_kfix_k0p5	mle_profile_jax2_h_kfix_k1
+class	N_RULE	True	True	True	True	True	True	True	True
+class	RELABEL	True	True	True	True	True	True	True	True
+class	SELF_CONSISTENT	True	True	True	True	True	True	True	True
+class	SHADOW	True	True	True	True	True	True	True	True
+class	WINDOW	False	True	False	False	False	True	True	True
+run_fit	run_fit.how	captured	captured	captured	captured	captured	captured	captured	captured
+run_fit	box_flag	False	False	False	False	False	False	False	False
+run_fit	bracket_bisect	True	True	True	True	True	True	True	True
+run_fit	combos			('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)
+run_fit	dt_rule	True	True	True	True	True	True	True	True
+run_fit	early_all	True	True	True	True	True	True	True	True
+run_fit	exact_from_F	True	True	True	True	True	True	True	True
+run_fit	extent_z	True	True	True	True	True	True	True	True
+run_fit	floor_early	True	True	True	True	True	True	True	True
+run_fit	hazard	False	True	False	False	False	True	True	True
+run_fit	inner_polish_j	True	True	True	True	True	True	True	True
+run_fit	kappa_fixed			0.001	0.5	1.0	0.001	0.5	1.0
+run_fit	n_rule	True	True	True	True	True	True	True	True
+run_fit	relabel	True	True	True	True	True	True	True	True
+run_fit	self_consistent	True	True	True	True	True	True	True	True
+run_fit	shadow	True	True	True	True	True	True	True	True
+run_fit	window	False	True	False	False	False	True	True	True
+fit:derived	box_flag	False	False	False	False	False	False	False	False
+fit:derived	bracket_bisect	True	True	True	True	True	True	True	True
+fit:derived	combos	()	()	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)
+fit:derived	delta	data: observation.delta	data: observation.delta	data: observation.delta	data: observation.delta	data: observation.delta	data: observation.delta	data: observation.delta	data: observation.delta
+fit:derived	dt_rule	True	True	True	True	True	True	True	True
+fit:derived	early_all	True	True	True	True	True	True	True	True
+fit:derived	exact_from_F	True	True	True	True	True	True	True	True
+fit:derived	extent_z	True	True	True	True	True	True	True	True
+fit:derived	floor_early	True	True	True	True	True	True	True	True
+fit:derived	hazard	False	True	False	False	False	True	True	True
+fit:derived	inner_polish	True	True	True	True	True	True	True	True
+fit:derived	kappa_fixed	None	None	0.001	0.5	1.0	0.001	0.5	1.0
+fit:derived	kappa_max	300.0	300.0	300.0	300.0	300.0	300.0	300.0	300.0
+fit:derived	levels	(0.95,)	(0.95,)	(0.95,)	(0.95,)	(0.95,)	(0.95,)	(0.95,)	(0.95,)
+fit:derived	n_profile	11	11	11	11	11	11	11	11
+fit:derived	n_rule	True	True	True	True	True	True	True	True
+fit:derived	polish	True	True	True	True	True	True	True	True
+fit:derived	self_consistent	True	True	True	True	True	True	True	True
+fit:derived	shadow	True	True	True	True	True	True	True	True
+fit:derived	solver_kw	None	None	None	None	None	None	None	None
+fit:derived	stages	None	None	None	None	None	None	None	None
+fit:derived	window	data: prep.window_eff	data: prep.window_eff	data: prep.window_eff	data: prep.window_eff	data: prep.window_eff	data: prep.window_eff	data: prep.window_eff	data: prep.window_eff
+adapter const	BOUNDS	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}	{'eta': (1e-12, 1000.0), 'beta': (1e-12, 1000.0), 'epsilon': (1e-12, 1000.0), 'kappa': (0.001, 300.0)}
+adapter const	COMBO_BOX	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}	{'sqrt_eta_over_eps': (9.999999999999999e-10, 31622776601683.793), 'beta_rbar': (1.662972197599255e-15, 993.0912452206849)}
+adapter const	ESTIMATE_KEY	estimate	estimate	estimate	estimate	estimate	estimate	estimate	estimate
+adapter const	ESTIMATE_SCHEMA	1	1	1	1	1	1	1	1
+adapter const	KAPPA_MAX	300.0	300.0	300.0	300.0	300.0	300.0	300.0	300.0
+adapter const	KFIX_KAPPAS	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)	(0.001, 0.5, 1.0)
+adapter const	LEVEL	0.95	0.95	0.95	0.95	0.95	0.95	0.95	0.95
+adapter const	SC_EDGE_DEX	0.01	0.01	0.01	0.01	0.01	0.01	0.01	0.01
+adapter const	VERDICT_TO_SHAPE	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}	{'identified': 'closed', 'one-sided:<': 'upper_bound', 'one-sided:>': 'lower_bound', 'flat': 'none', 'insufficient': 'none'}
+adapter const	_KEY	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2	srbench_methods.mle_profile_jax2
+adapter const	_PKG	mle_profile_jax2	mle_profile_jax2	mle_profile_jax2	mle_profile_jax2	mle_profile_jax2	mle_profile_jax2	mle_profile_jax2	mle_profile_jax2
+adapter const	_RUN_MODULES	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')	('srbench.run.execute', 'srbench.run.probe')
+adapter const	_SRK_MODULES	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')	('SRK.fp_likelihood', 'SRK.fp_gof', 'SRK.fp_curvefit')
+estimator const	COMBO_READOUTS	('beta_rbar',)	('beta_rbar',)	('beta_rbar',)	('beta_rbar',)	('beta_rbar',)	('beta_rbar',)	('beta_rbar',)	('beta_rbar',)
+estimator const	COMBO_WALKS	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)	('sqrt_eta_over_eps',)
+estimator const	DERIVED	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}	expr: {'sqrt_eta_over_eps': _derived_sqrt_eta_over_eps, 'beta_rbar': _derived_beta_rbar}
+estimator const	PARAMS_SR	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')	('eta', 'beta', 'epsilon', 'kappa')
+estimator const	_ALWAYS_RAISE	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)	expr: (IndexError, ValueError, TypeError)
+estimator const	_BISECT_DEX	0.3	0.3	0.3	0.3	0.3	0.3	0.3	0.3
+estimator const	_BISECT_MAX	6	6	6	6	6	6	6	6
+estimator const	_BOX_FLAG_ULPS	2.0	2.0	2.0	2.0	2.0	2.0	2.0	2.0
+estimator const	_DEV_MAX_STEP	4.0	4.0	4.0	4.0	4.0	4.0	4.0	4.0
+estimator const	_DEV_STOP	10.0	10.0	10.0	10.0	10.0	10.0	10.0	10.0
+estimator const	_DTR_CV_MAX	0.05	0.05	0.05	0.05	0.05	0.05	0.05	0.05
+estimator const	_DTR_K	80.0	80.0	80.0	80.0	80.0	80.0	80.0	80.0
+estimator const	_DT_FLOOR	0.0003	0.0003	0.0003	0.0003	0.0003	0.0003	0.0003	0.0003
+estimator const	_EARLY_ALL_MESH	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)	expr: dict(dt0=1e-08, ratio=1.05)
+estimator const	_EARLY_NSTART	20	20	20	20	20	20	20	20
+estimator const	_FLOOR_EARLY	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)	expr: dict(dt0=1e-08, ratio=1.02)
+estimator const	_H_ABS_HI	1000000.0	1000000.0	1000000.0	1000000.0	1000000.0	1000000.0	1000000.0	1000000.0
+estimator const	_H_ABS_LO	1e-12	1e-12	1e-12	1e-12	1e-12	1e-12	1e-12	1e-12
+estimator const	_H_BOX_RTOL	1e-12	1e-12	1e-12	1e-12	1e-12	1e-12	1e-12	1e-12
+estimator const	_H_DEDUPE	1e-06	1e-06	1e-06	1e-06	1e-06	1e-06	1e-06	1e-06
+estimator const	_H_HI_L	10.0	10.0	10.0	10.0	10.0	10.0	10.0	10.0
+estimator const	_H_KKT_DLDHL	1.0	1.0	1.0	1.0	1.0	1.0	1.0	1.0
+estimator const	_H_LADDER_HL	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)	(0.01, 0.1, 0.5)
+estimator const	_H_LO_L	1e-06	1e-06	1e-06	1e-06	1e-06	1e-06	1e-06	1e-06
+estimator const	_H_NEAR_DEX	1.0	1.0	1.0	1.0	1.0	1.0	1.0	1.0
+estimator const	_H_STEP0_NEAR	0.5	0.5	0.5	0.5	0.5	0.5	0.5	0.5
+estimator const	_INNER_POLISH	True	True	True	True	True	True	True	True
+estimator const	_LADDER_DEX	1.0	1.0	1.0	1.0	1.0	1.0	1.0	1.0
+estimator const	_LADDER_RUNGS	3	3	3	3	3	3	3	3
+estimator const	_LBFGS_MLE	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=1000, maxfun=2000, ftol=1e-13, gtol=1e-06)
+estimator const	_LBFGS_NODE	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)	expr: dict(maxiter=400, maxfun=800, ftol=1e-13, gtol=1e-06)
+estimator const	_LIB_K	3	3	3	3	3	3	3	3
+estimator const	_MAX_REJECTIONS	24	24	24	24	24	24	24	24
+estimator const	_MK_KAPPA_CEIL	5.0	5.0	5.0	5.0	5.0	5.0	5.0	5.0
+estimator const	_MK_LSR_BOUNDS	(0.3, 6.0)	(0.3, 6.0)	(0.3, 6.0)	(0.3, 6.0)	(0.3, 6.0)	(0.3, 6.0)	(0.3, 6.0)	(0.3, 6.0)
+estimator const	_NR_A	-3.034	-3.034	-3.034	-3.034	-3.034	-3.034	-3.034	-3.034
+estimator const	_NR_B	0.428	0.428	0.428	0.428	0.428	0.428	0.428	0.428
+estimator const	_NR_C	-0.9	-0.9	-0.9	-0.9	-0.9	-0.9	-0.9	-0.9
+estimator const	_NR_N0	900	900	900	900	900	900	900	900
+estimator const	_NR_N_MAX	3600	3600	3600	3600	3600	3600	3600	3600
+estimator const	_NR_Q	0.6	0.6	0.6	0.6	0.6	0.6	0.6	0.6
+estimator const	_NR_TARGET	0.2	0.2	0.2	0.2	0.2	0.2	0.2	0.2
+estimator const	_N_FLOOR	1800	1800	1800	1800	1800	1800	1800	1800
+estimator const	_POLISH_GAIN_TOL	0.001	0.001	0.001	0.001	0.001	0.001	0.001	0.001
+estimator const	_POLISH_MAX_MOVES	12	12	12	12	12	12	12	12
+estimator const	_REFIT_MAX	3	3	3	3	3	3	3	3
+estimator const	_REFIT_RESEED	True	True	True	True	True	True	True	True
+estimator const	_REPAIR_MIN_NATS	0.2	0.2	0.2	0.2	0.2	0.2	0.2	0.2
+estimator const	_RESTART_BACKOFF_N	2	2	2	2	2	2	2	2
+estimator const	_RESTART_GAIN_TOL	0.001	0.001	0.001	0.001	0.001	0.001	0.001	0.001
+estimator const	_SHADOW_KAPPA_SPLIT	1.0	1.0	1.0	1.0	1.0	1.0	1.0	1.0
+estimator const	_STEP0_DEX	0.05	0.05	0.05	0.05	0.05	0.05	0.05	0.05
+estimator const	_STEP_MAX_DEX	2.0	2.0	2.0	2.0	2.0	2.0	2.0	2.0
+estimator const	_STEP_MIN_DEX	0.0001	0.0001	0.0001	0.0001	0.0001	0.0001	0.0001	0.0001
+fp_jax const	Q_BUDGET_BYTES	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20	expr: 64 * 2 ** 20
+fp_jax const	_BERN_CK	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)	(0.08333333333333333, -0.001388888888888889, 3.306878306878307e-05, -8.267195767195768e-07, 2.08767569878681e-08, -5.284190138687493e-10, 1.3382536530684679e-11, -3.3896802963225827e-13, 8.586062056277845e-15, -2.174868698558062e-16, 5.5090028283602295e-18, -1.3954464685812522e-19, 3.534707039629467e-21, -8.953517427037546e-23, 2.267952452337683e-24, -5.744790668872202e-26)
+fp_jax const	_CLIP	500.0	500.0	500.0	500.0	500.0	500.0	500.0	500.0
+fp_jax const	_LOG_FLOOR	-700.0	-700.0	-700.0	-700.0	-700.0	-700.0	-700.0	-700.0
+fp_jax const	_P_FLOOR	9.85967654375977e-305	9.85967654375977e-305	9.85967654375977e-305	9.85967654375977e-305	9.85967654375977e-305	9.85967654375977e-305	9.85967654375977e-305	9.85967654375977e-305
+fp_jax const	_SERIES_BELOW	1.5	1.5	1.5	1.5	1.5	1.5	1.5	1.5
+observation_model const	RECORD_VERSION	2	2	2	2	2	2	2	2
+observation_model const	_GRID_REL_TOL	1e-09	1e-09	1e-09	1e-09	1e-09	1e-09	1e-09	1e-09
+observation_model const	_TIE_REL_TOL	1e-09	1e-09	1e-09	1e-09	1e-09	1e-09	1e-09	1e-09

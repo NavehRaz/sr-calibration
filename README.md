@@ -1,14 +1,15 @@
 # sr-calibration
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24556080.svg)](https://doi.org/10.5281/zenodo.24556080)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24556079.svg)](https://doi.org/10.5281/zenodo.24556079)
 
 Code, frozen calibrator versions, tests and benchmark data for the methods preprint
 
 > Raz N, Mayo A, Alon U. *Calibrating the saturating-removal model of aging from survival data: exact likelihood,
 > identifiability and intervention effects.* bioRxiv (2026). DOI: TBD
 
-Release **0.1.0**. Software record: [doi:10.5281/zenodo.24556080](https://doi.org/10.5281/zenodo.24556080) (all versions:
-[doi:10.5281/zenodo.24556079](https://doi.org/10.5281/zenodo.24556079)). Data record: [doi:10.5281/zenodo.24555552](https://doi.org/10.5281/zenodo.24555552).
+Release **0.1.1**: release 0.1.0 with ten test-data files that 0.1.0 lacked (`CHANGELOG.md`). Software record, all
+versions: [doi:10.5281/zenodo.24556079](https://doi.org/10.5281/zenodo.24556079); version 0.1.0: [doi:10.5281/zenodo.24556080](https://doi.org/10.5281/zenodo.24556080). Data record
+(unchanged): [doi:10.5281/zenodo.24555552](https://doi.org/10.5281/zenodo.24555552).
 Code: BSD 3-Clause (`LICENSE`). Data record: CC BY 4.0.
 
 ## What is here
@@ -49,7 +50,7 @@ development repository, which is private: use `components/sraging/` of this repo
    ../../sraging/.venv/bin/python -B <script>.py`. Each script names its inputs; `paper_paths.py` finds them in this
    repository or in `data/`.
 
-## Known issues in 0.1.0
+## Known issues in 0.1.0 and 0.1.1
 
 - `profile_v033` (the reference calibrator, not the default) never labels a κ interval end as box-limited: its walk
   stops at 1.01× the lower and 0.99× the upper box edge, and the label needs the end within a relative 1e-9 of the edge,

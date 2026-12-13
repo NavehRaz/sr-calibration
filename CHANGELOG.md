@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 (2026-12-13)
+
+Adds ten test-data files of sraging `v0.1.1` that release 0.1.0 lacked. The release's `.gitignore` rule `data/`, meant
+for the unpacked data record at the top of the repository, also kept sraging's own `data/` folders out of the commit:
+`tests/data/itp_plus_age0.csv`, `tests/data/jax2_101_SWITCHES.tsv`, `tests/reference/data/t7_mpref.json`, and in
+`tests/unit/data/` the files `checksum_panel_003d.json`, `small_cohort.csv` and the five files of
+`combination_modes_003d/`. Without them some of sraging's unit tests could not run from 0.1.0. The rule is now `/data/`.
+The package code, the calibrators, the benchmark harness, the paper's files and the data record are unchanged; the
+test run from this repository (`TESTS.md`) was repeated on 0.1.1.
+
 ## 0.1.0 (2026-11-26; software record doi:10.5281/zenodo.24556080)
 
 First release, accompanying the methods preprint (Raz, Mayo and Alon, bioRxiv 2026).

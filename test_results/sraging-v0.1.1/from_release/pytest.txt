@@ -1,44 +1,170 @@
-................ssssssssss................F............................. [  2%]
-........................................................................ [  5%]
-........................................................................ [  8%]
-........................................................................ [ 11%]
-...................................s....ssss............................ [ 14%]
-........................................................................ [ 17%]
-........................................................................ [ 20%]
-........................F..F....................................F....... [ 23%]
-..........................................s........F.................... [ 26%]
-.......................................F..............................F. [ 28%]
-...F...........................................F........................ [ 31%]
-...................s................Fs.................................. [ 34%]
-...........FFF................................s......................... [ 37%]
-........................................................................ [ 40%]
-............s........................................................... [ 43%]
-........................................................................ [ 46%]
-................................................F....................... [ 49%]
-.......FFF.F.F.......................................................... [ 52%]
-........ss....ss.....s................s................................. [ 54%]
-........................................................................ [ 57%]
-........ssssssss.s..s..................................ssssssss......... [ 60%]
-......................................F................................. [ 63%]
-..F.......FF.F..........................................F............... [ 66%]
-........................................................................ [ 69%]
-.............................................................s.......... [ 72%]
-..........................sF............................................ [ 75%]
-..F.F................................................................... [ 78%]
-.................................................sssssssssssssssssssssss [ 80%]
-sssssssssss.ssssssssssssssssssssssssssssssssssssssss.....sssssssssssssss [ 83%]
-ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 86%]
-ssssssssssssssssssssssssssssssssssss..ssssssssssssssssssssssssssssssssss [ 89%]
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0
+rootdir: SCRATCH/rt011/tree/components/sraging
+configfile: pyproject.toml
+collected 2513 items / 1 error / 23 deselected / 2490 selected
+
+tests/unit/engine/test_F_route.py .......                                [  0%]
+tests/unit/engine/test_asis_engine.py ..                                 [  0%]
+tests/unit/engine/test_cost.py ......                                    [  0%]
+tests/unit/engine/test_default_vs_v033.py .ssssssssss...........         [  1%]
+tests/unit/engine/test_density.py .....F....                             [  1%]
+tests/unit/engine/test_engine_clip_006.py .....                          [  2%]
+tests/unit/engine/test_engine_window_006.py ....                         [  2%]
+tests/unit/engine/test_graded_mesh.py ........                           [  2%]
+tests/unit/engine/test_gradients_us1.py .......                          [  2%]
+tests/unit/engine/test_het_gradient.py ...........                       [  3%]
+tests/unit/engine/test_inputs_het.py ................................... [  4%]
+.                                                                        [  4%]
+tests/unit/engine/test_layout.py ..........                              [  5%]
+tests/unit/engine/test_mixture.py ............                           [  5%]
+tests/unit/engine/test_mixture_check.py ................................ [  6%]
+...........                                                              [  7%]
+tests/unit/engine/test_observation_identities.py ............            [  7%]
+tests/unit/engine/test_pool.py ...............                           [  8%]
+tests/unit/engine/test_program_text.py .....                             [  8%]
+tests/unit/engine/test_quadrature.py ................................... [ 10%]
+................................................                         [ 11%]
+tests/unit/engine/test_reference_diffusion.py .................          [ 12%]
+tests/unit/engine/test_reference_mp_scheme.py ........s....              [ 13%]
+tests/unit/engine/test_reference_numpy_scheme.py ssss.................   [ 14%]
+tests/unit/engine/test_refusals.py ..............                        [ 14%]
+tests/unit/engine/test_segments.py ......................                [ 15%]
+tests/unit/engine/test_series.py .......................                 [ 16%]
+tests/unit/engine/test_tensor_reference.py ......                        [ 16%]
+tests/unit/engine/test_window_v1.py ..                                   [ 16%]
+tests/unit/langevin/test_kernels.py .........                            [ 17%]
+tests/unit/langevin/test_multi_het.py .................                  [ 17%]
+tests/unit/langevin/test_no_numba_on_fp_path.py ...                      [ 17%]
+tests/unit/langevin/test_paths.py ..........                             [ 18%]
+tests/unit/langevin/test_pool.py ......                                  [ 18%]
+tests/unit/langevin/test_rng.py .........                                [ 18%]
+tests/unit/langevin/test_sample.py ..................................... [ 20%]
+...........                                                              [ 20%]
+tests/unit/test_acceptance_003_tools.py ..........F..F.................. [ 22%]
+..                                                                       [ 22%]
+tests/unit/test_acceptance_003b.py ................F...................  [ 23%]
+tests/unit/test_acceptance_003d.py ........................              [ 24%]
+tests/unit/test_acceptance_003e.py ......s..                             [ 24%]
+tests/unit/test_acceptance_003g.py ......F..........                     [ 25%]
+tests/unit/test_acceptance_004.py ...................................... [ 27%]
+...........F.............................                                [ 28%]
+tests/unit/test_acceptance_005.py .F....F............................... [ 30%]
+..                                                                       [ 30%]
+tests/unit/test_acceptance_006.py ..........F........................... [ 31%]
+...........                                                              [ 32%]
+tests/unit/test_acceptance_tools.py ..                                   [ 32%]
+tests/unit/test_adapter_003e.py ...s.............                        [ 33%]
+tests/unit/test_adapter_003g.py ...F                                     [ 33%]
+tests/unit/test_adapter_006.py s......                                   [ 33%]
+tests/unit/test_adapter_offline.py .........                             [ 33%]
+tests/unit/test_api_refusals.py ....................                     [ 34%]
+tests/unit/test_asis_defects.py ..........FFF................            [ 35%]
+tests/unit/test_cleaning.py ................s.............               [ 37%]
+tests/unit/test_cli.py ....................................              [ 38%]
+tests/unit/test_cli_005.py ...........                                   [ 38%]
+tests/unit/test_cli_006.py .........                                     [ 39%]
+tests/unit/test_cohort_core.py ........................                  [ 40%]
+tests/unit/test_cohort_engine_fields.py ...............                  [ 40%]
+tests/unit/test_cohorts.py .s.........................                   [ 42%]
+tests/unit/test_combination_modes.py ........                            [ 42%]
+tests/unit/test_csv_reader.py .............                              [ 42%]
+tests/unit/test_default_gate.py ...................                      [ 43%]
+tests/unit/test_diagnostics_006.py .....                                 [ 43%]
+tests/unit/test_env_ignored.py .                                         [ 43%]
+tests/unit/test_fit_output_003g.py ..........                            [ 44%]
+tests/unit/test_fitset.py ......                                         [ 44%]
+tests/unit/test_floors.py ..........                                     [ 44%]
+tests/unit/test_floors_jax2.py .....                                     [ 45%]
+tests/unit/test_gate_006.py .......................                      [ 46%]
+tests/unit/test_generator.py ........................................... [ 47%]
+...........F..                                                           [ 48%]
+tests/unit/test_generator_checksums.py ...................               [ 49%]
+tests/unit/test_guard.py .                                               [ 49%]
+tests/unit/test_kappa_ends.py ..                                         [ 49%]
+tests/unit/test_labels.py .....                                          [ 49%]
+tests/unit/test_langevin_004_toml.py .FFF.F.F.....                       [ 49%]
+tests/unit/test_leverage.py ............................................ [ 51%]
+                                                                         [ 51%]
+tests/unit/test_leverage_v033.py .....                                   [ 51%]
+tests/unit/test_lsr.py .                                                 [ 51%]
+tests/unit/test_multi_phase.py .........                                 [ 52%]
+tests/unit/test_oracle_fp_piecewise.py ..ss                              [ 52%]
+tests/unit/test_oracle_jax2.py ....s                                     [ 52%]
+tests/unit/test_oracle_jax2_101.py s.....s                               [ 52%]
+tests/unit/test_overlay.py ......                                        [ 53%]
+tests/unit/test_p1_langevin_004.py ..........s                           [ 53%]
+tests/unit/test_p1_pooled_004.py .................                       [ 54%]
+tests/unit/test_p4_jax_langevin_004.py ......                            [ 54%]
+tests/unit/test_paired.py ..............                                 [ 55%]
+tests/unit/test_panel_003g.py ........                                   [ 55%]
+tests/unit/test_panel_004.py ...........                                 [ 55%]
+tests/unit/test_parameter_map.py ....................                    [ 56%]
+tests/unit/test_params.py ........................                       [ 57%]
+tests/unit/test_paths_phase.py ............                              [ 58%]
+tests/unit/test_plants_004.py .ssssssss.s..s.                            [ 58%]
+tests/unit/test_plots.py .........                                       [ 59%]
+tests/unit/test_population.py ..........                                 [ 59%]
+tests/unit/test_presets.py ..............ssss                            [ 60%]
+tests/unit/test_presets_004.py ssss....                                  [ 60%]
+tests/unit/test_profile_jax2.py ......................                   [ 61%]
+tests/unit/test_profile_jax2_w.py .................                      [ 62%]
+tests/unit/test_readme.py ....F                                          [ 62%]
+tests/unit/test_register.py ....................                         [ 63%]
+tests/unit/test_registry.py .............                                [ 63%]
+tests/unit/test_result_json.py ..F.......FF.F....                        [ 64%]
+tests/unit/test_results_003_rules.py ........................            [ 65%]
+tests/unit/test_retest_003d.py ....                                      [ 65%]
+tests/unit/test_s4_grid.py ........                                      [ 65%]
+tests/unit/test_s5_gen1.py ..F......                                     [ 66%]
+tests/unit/test_s5_wall_rule.py ...                                      [ 66%]
+tests/unit/test_sampler_rules.py ....................................... [ 67%]
+.......................................................                  [ 70%]
+tests/unit/test_seal_003g.py ....                                        [ 70%]
+tests/unit/test_shapes.py .........                                      [ 70%]
+tests/unit/test_snapshot_jax2.py ................                        [ 71%]
+tests/unit/test_snapshot_srbench.py ........                             [ 71%]
+tests/unit/test_survival.py ........s...                                 [ 72%]
+tests/unit/test_terms.py ...                                             [ 72%]
+tests/unit/test_units.py ..............................s                 [ 73%]
+tests/unit/test_v033_mle.py F                                            [ 73%]
+tests/unit/test_v033_points.py ...                                       [ 73%]
+tests/unit/test_v5_reproduce_003d.py ....                                [ 73%]
+tests/unit/test_verbatim.py .......................................F.    [ 75%]
+tests/unit/test_walker_check_003c.py F......                             [ 75%]
+tests/unit/test_walker_synthetic.py ............                         [ 76%]
+tests/unit/test_warnings.py ............................................ [ 77%]
+................                                                         [ 78%]
+tests/unit/test_warnings_jax2_101.py .......                             [ 78%]
+tests/unit/test_widening_combos.py ...                                   [ 78%]
+tests/unit/test_window_006.py ...................                        [ 79%]
+tests/unit/test_window_rows_006.py ......                                [ 79%]
+tests/unit/test_witness_003g.py ...                                      [ 80%]
+tests/parity/test_cohort_arrays.py sssssssssssssssssssssssssssssss       [ 81%]
+tests/parity/test_curves.py sss.                                         [ 81%]
+tests/parity/test_engine_grid.py sssssssssssssssssssssssssssssssssssssss [ 83%]
+s.....                                                                   [ 83%]
+tests/parity/test_engine_t0.py sssssssssssssssssssssssssssssssssssssssss [ 84%]
+ss                                                                       [ 84%]
+tests/parity/test_engine_t1_het.py ssssssssssssssssssss                  [ 85%]
+tests/parity/test_engine_t1_segments.py sssssssssssssssssssssssss        [ 86%]
+tests/parity/test_engine_t1_us1.py ssssssssssssssssssssssssssssssss      [ 88%]
+tests/parity/test_perturbation.py sss..s                                 [ 88%]
+tests/parity/test_value_grad_bytes.py ssssssssssssssssssssssssssssssssss [ 89%]
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 92%]
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 95%]
-sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.sssss.ss [ 98%]
-.sssssssssssssssssssssssssssssssssssssssss                               [100%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.          [ 97%]
+tests/parity/test_value_grad_bytes_jax2.py sssss                         [ 98%]
+tests/parity/test_value_grad_bytes_jax2_101.py .ss.                      [ 98%]
+tests/parity/test_warnings_parity.py sssssssssssssssssssssssssssssssssss [ 99%]
+ssssss                                                                   [100%]
+
 ==================================== ERRORS ====================================
 ________________ ERROR collecting tests/unit/test_panel_003d.py ________________
 tests/unit/test_panel_003d.py:10: in <module>
     SPEC = open(os.path.join(REPO, "specs", "003d-cohort-generator", "spec.md")).read()
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/003d-cohort-generator/spec.md'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/003d-cohort-generator/spec.md'
 =================================== FAILURES ===================================
 _________________ test_stepper_is_used_read_only_and_unchanged _________________
 
@@ -49,7 +175,7 @@ _________________ test_stepper_is_used_read_only_and_unchanged _________________
         r = subprocess.run(["git", "-C", REPO, "diff", "--quiet", "HEAD", "--", "src/sraging/engine/stepper.py"])
 >       assert r.returncode == 0
 E       AssertionError: assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['git', '-C', 'SCRATCH/t011/rel2/sraging', 'diff', '--quiet', 'HEAD', '--', 'src/sraging/engine/stepper.py'], returncode=1).returncode
+E        +  where 1 = CompletedProcess(args=['git', '-C', 'SCRATCH/rt011/tree/components/sraging', 'diff', '--quiet', 'HEAD', '--', 'src/sraging/engine/stepper.py'], returncode=1).returncode
 
 tests/unit/engine/test_density.py:74: AssertionError
 ----------------------------- Captured stderr call -----------------------------
@@ -112,7 +238,7 @@ E           oracle_v033.NotApplicable: NOT APPLICABLE: host arm64 macOS-26.7.3-a
 tools/oracle_jax2.py:81: NotApplicable
 _________ test_the_census_phase_on_a_real_row_and_its_planted_dt_twin __________
 
-tmp_path = PosixPath('/private/var/folders/q5/0mvc1p6d79vgn5649qgb6hfm0000gp/T/pytest-of-navehr/pytest-49/test_the_census_phase_on_a_rea0')
+tmp_path = PosixPath('TMP/pytest-of-USER/pytest-392/test_the_census_phase_on_a_rea0')
 
     @pytest.mark.skipif(not (HAVE_J2 and os.path.isdir(os.environ.get("SRAGING_TESTER_V6", ACC.DROPBOX))),
                         reason="the census or the tester's library v6 is absent on this host")
@@ -121,16 +247,16 @@ tmp_path = PosixPath('/private/var/folders/q5/0mvc1p6d79vgn5649qgb6hfm0000gp/T/p
                            text=True, timeout=600)
 >       assert "EXIT 1" in r.stdout, r.stdout + r.stderr
 E       AssertionError: [census] price: < 0.3 Mac CPU-h; no fit (1.0.1's grid on 2,798 rows)
-E         [census] status not_applicable; wrote ../../../../../../../../var/folders/q5/0mvc1p6d79vgn5649qgb6hfm0000gp/T/pytest-of-navehr/pytest-49/test_the_census_phase_on_a_rea0/census_003b.json (development)
+E         [census] status not_applicable; wrote TMP/pytest-of-USER/pytest-392/test_the_census_phase_on_a_rea0/census_003b.json (development)
 E         EXIT 3
 E         
-E       assert 'EXIT 1' in "[census] price: < 0.3 Mac CPU-h; no fit (1.0.1's grid on 2,798 rows)\n[census] status not_applicable; wrote ../../../...649qgb6hfm0000gp/T/pytest-of-navehr/pytest-49/test_the_census_phase_on_a_rea0/census_003b.json (development)\nEXIT 3\n"
-E        +  where "[census] price: < 0.3 Mac CPU-h; no fit (1.0.1's grid on 2,798 rows)\n[census] status not_applicable; wrote ../../../...649qgb6hfm0000gp/T/pytest-of-navehr/pytest-49/test_the_census_phase_on_a_rea0/census_003b.json (development)\nEXIT 3\n" = CompletedProcess(args=['SCRATCH/t011/rel...00gp/T/pytest-of-navehr/pytest-49/test_the_census_phase_on_a_rea0/census_003b.json (development)\nEXIT 3\n", stderr='').stdout
+E       assert 'EXIT 1' in "[census] price: < 0.3 Mac CPU-h; no fit (1.0.1's grid on 2,798 rows)\n[census] status not_applicable; wrote TMP/pytest-of-USER/pytest-392/test_the_census_phase_on_a_rea0/census_003b.json (development)\nEXIT 3\n"
+E        +  where "[census] price: < 0.3 Mac CPU-h; no fit (1.0.1's grid on 2,798 rows)\n[census] status not_applicable; wrote TMP/pytest-of-USER/pytest-392/test_the_census_phase_on_a_rea0/census_003b.json (development)\nEXIT 3\n" = CompletedProcess(args=['TMP/pytest-of-USER/pytest-392/test_the_census_phase_on_a_rea0/census_003b.json (development)\nEXIT 3\n", stderr='').stdout
 
 tests/unit/test_acceptance_003b.py:110: AssertionError
 _________ test_the_scorer_files_are_compared_between_two_tester_heads __________
 
-tmp_path = PosixPath('/private/var/folders/q5/0mvc1p6d79vgn5649qgb6hfm0000gp/T/pytest-of-navehr/pytest-49/test_the_scorer_files_are_comp0')
+tmp_path = PosixPath('TMP/pytest-of-USER/pytest-392/test_the_scorer_files_are_comp0')
 
     def test_the_scorer_files_are_compared_between_two_tester_heads(tmp_path):
         """A scorer change between W1's and W3's tester heads is named (inside and outside verdicts must come from one
@@ -154,7 +280,7 @@ _ test_p0s_projection_is_from_the_probe_and_inside_its_cap_and_its_summary_is_wh
         import p0_het_cost_004 as P0
 >       probe = json.load(open(os.path.join(REPO, "specs", "004-samplers", "evidence", "cost_probe.json")))
                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/004-samplers/evidence/cost_probe.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/004-samplers/evidence/cost_probe.json'
 
 tests/unit/test_acceptance_004.py:606: FileNotFoundError
 ____ test_the_rules_file_carries_the_same_caps_and_is_frozen_with_navehs_ok ____
@@ -171,7 +297,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     def read_rules() -> dict:
 >       return tomllib.load(open(RULES, "rb"))
                             ^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/tests/acceptance/rules_005.toml'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/tests/acceptance/rules_005.toml'
 
 tools/acceptance_005.py:52: FileNotFoundError
 ________________ test_the_real_manifest_names_every_record_file ________________
@@ -185,20 +311,20 @@ ________________ test_the_real_manifest_names_every_record_file ________________
 tests/unit/test_acceptance_005.py:120: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-path = 'SCRATCH/t011/rel2/sraging/tests/acceptance/cleaning_records_005.toml'
+path = 'SCRATCH/rt011/tree/components/sraging/tests/acceptance/cleaning_records_005.toml'
 
     def record_files(path=None) -> list:
         """[(record, absolute path, pinned sha256)] for every file the manifest pins: cleaning.csv, its stamp, the fly's
         floors and nulls ([<record>.sha256]) and each per-cage cohort file ([<record>.cohorts_allcages])."""
 >       recs = tomllib.load(open(path or RECORDS, "rb"))
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/tests/acceptance/cleaning_records_005.toml'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/tests/acceptance/cleaning_records_005.toml'
 
 tools/acceptance_005.py:59: FileNotFoundError
 ______ test_the_claims_reading_needs_40_of_40_and_no_closure_change_since ______
 
-tmp_path = PosixPath('/private/var/folders/q5/0mvc1p6d79vgn5649qgb6hfm0000gp/T/pytest-of-navehr/pytest-49/test_the_claims_reading_needs_0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x147428c20>
+tmp_path = PosixPath('TMP/pytest-of-USER/pytest-392/test_the_claims_reading_needs_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14932eb30>
 
     def test_the_claims_reading_needs_40_of_40_and_no_closure_change_since(tmp_path, monkeypatch):
         """FR-030: a 40/40 claims re-run at 004's head (b92c48d) predates 006's closure edits, so it does not stand for
@@ -257,7 +383,7 @@ _____________ test_d018_closed_interval_ends_at_the_beta_box_edge ______________
                                "specs", "001-reference-fit", "review", "evidence", "drosophila")
 >       r = json.load(open(os.path.join(res_dir, "drosophila_simons2024_25C_2pct_batch1.json")))
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/001-reference-fit/review/evidence/drosophila/drosophila_simons2024_25C_2pct_batch1.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/001-reference-fit/review/evidence/drosophila/drosophila_simons2024_25C_2pct_batch1.json'
 
 tests/unit/test_asis_defects.py:91: FileNotFoundError
 _________________ test_d019_named_cohorts_differ_between_hosts _________________
@@ -269,7 +395,7 @@ _________________ test_d019_named_cohorts_differ_between_hosts _________________
         import os
 >       m = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                                         "specs", "001-reference-fit", "review", "measurements.json")))["host"]
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/001-reference-fit/review/measurements.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/001-reference-fit/review/measurements.json'
 
 tests/unit/test_asis_defects.py:117: FileNotFoundError
 ____________________ test_d020_ridge_keeps_eta_over_epsilon ____________________
@@ -283,7 +409,7 @@ ____________________ test_d020_ridge_keeps_eta_over_epsilon ____________________
                           "specs", "001-reference-fit", "review", "evidence", "drosophila")
 >       ridge = json.load(open(os.path.join(ev, "drosophila_simons2024_25C_2pct_batch1.ridge.json")))
                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/001-reference-fit/review/evidence/drosophila/drosophila_simons2024_25C_2pct_batch1.ridge.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/001-reference-fit/review/evidence/drosophila/drosophila_simons2024_25C_2pct_batch1.ridge.json'
 
 tests/unit/test_asis_defects.py:130: FileNotFoundError
 ____________________ test_every_contract_refusal_has_a_test ____________________
@@ -294,7 +420,7 @@ ____________________ test_every_contract_refusal_has_a_test ____________________
         repo = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 >       text = open(_os.path.join(repo, "specs", "003d-cohort-generator", "contracts", "python-api.md")).read()
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/003d-cohort-generator/contracts/python-api.md'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/003d-cohort-generator/contracts/python-api.md'
 
 tests/unit/test_generator.py:395: FileNotFoundError
 ______________ test_every_judged_step_is_the_frozen_step_it_cites ______________
@@ -434,7 +560,7 @@ ________________________ test_the_real_readme_verifies _________________________
 >       assert V.verify(text) == []
 E       assert ["specs/006-c....json')", ...] == []
 E         
-E         Left contains 295 more items, first extra item: "specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:edge_tie.n_fits: cannot recompute (FileNotF...-7ba83bef9411/scratchpad/t011/rel2/sraging/specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json')"
+E         Left contains 295 more items, first extra item: "specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:edge_tie.n_fits: cannot recompute (FileNotF...1/scratchpad/rt011/tree/components/sraging/specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json')"
 E         Use -v to get more diff
 
 tests/unit/test_readme.py:53: AssertionError
@@ -443,7 +569,7 @@ ______________________________ test_schema_valid _______________________________
     def test_schema_valid():
 >       schema = json.load(open(SCHEMA_FILE))
                            ^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
 
 tests/unit/test_result_json.py:85: FileNotFoundError
 ______________ test_the_stored_examples_follow_the_current_schema ______________
@@ -454,7 +580,7 @@ ______________ test_the_stored_examples_follow_the_current_schema ______________
         import glob
 >       schema = json.load(open(SCHEMA_FILE))
                            ^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
 
 tests/unit/test_result_json.py:145: FileNotFoundError
 _____ test_the_schema_asks_each_numerics_for_its_own_grid_and_floor_fields _____
@@ -464,7 +590,7 @@ _____ test_the_schema_asks_each_numerics_for_its_own_grid_and_floor_fields _____
         (floors.report_jax2). Each is required for its numerics only, and a numerics outside the data model is refused."""
 >       schema = json.load(open(SCHEMA_FILE))
                            ^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
 
 tests/unit/test_result_json.py:156: FileNotFoundError
 _________________ test_schema_4_round_trip_is_exact_and_valid __________________
@@ -478,7 +604,7 @@ _________________ test_schema_4_round_trip_is_exact_and_valid __________________
         assert back.nuisance["scored"] is False and back.archive_points == 2902
 >       jsonschema.validate(json.loads(r.to_json()), json.load(open(SCHEMA_FILE)))
                                                                ^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/specs/003-calibrator/contracts/fitresult.schema.json'
 
 tests/unit/test_result_json.py:226: FileNotFoundError
 _______________ test_gen1s_own_objects_and_gen1_is_never_written _______________
@@ -493,7 +619,7 @@ _______________ test_gen1s_own_objects_and_gen1_is_never_written _______________
 >       assert r.returncode == 0                                    # gen-1 unchanged against the commit
         ^^^^^^^^^^^^^^^^^^^^^^^^
 E       AssertionError: assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['git', '-C', 'SCRATCH/t011/rel2/sraging', 'diff', '--quiet', 'HEAD', '--', 'src/sraging/generator.py'], returncode=1).returncode
+E        +  where 1 = CompletedProcess(args=['git', '-C', 'SCRATCH/rt011/tree/components/sraging', 'diff', '--quiet', 'HEAD', '--', 'src/sraging/generator.py'], returncode=1).returncode
 
 tests/unit/test_s5_gen1.py:59: AssertionError
 ----------------------------- Captured stderr call -----------------------------
@@ -504,7 +630,7 @@ ________________________ test_compat_v033_is_untouched _________________________
         r = subprocess.run(["git", "-C", REPO, "diff", "--quiet", "HEAD", "--", "src/sraging/compat/v033"])
 >       assert r.returncode == 0
 E       AssertionError: assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['git', '-C', 'SCRATCH/t011/rel2/sraging', 'diff', '--quiet', 'HEAD', '--', 'src/sraging/compat/v033'], returncode=1).returncode
+E        +  where 1 = CompletedProcess(args=['git', '-C', 'SCRATCH/rt011/tree/components/sraging', 'diff', '--quiet', 'HEAD', '--', 'src/sraging/compat/v033'], returncode=1).returncode
 
 tests/unit/test_v033_mle.py:18: AssertionError
 ----------------------------- Captured stderr call -----------------------------
@@ -520,7 +646,7 @@ ________________ test_the_frozen_ports_and_oracles_never_change ________________
 tests/unit/test_verbatim.py:250: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-repo = 'SCRATCH/t011/rel2/sraging'
+repo = 'SCRATCH/rt011/tree/components/sraging'
 base = 'main'
 paths = ('src/sraging/compat/v033', 'src/sraging/compat/jax2', 'tests/oracle/v033', 'tests/oracle/jax2_3bc5775', 'tests/oracle/fp_piecewise_cb191f5', 'src/sraging/compat/jax2_101', ...)
 
@@ -663,7 +789,7 @@ E             --output <file>       output to a specific file
 E         
 E         
 E       assert 129 == 0
-E        +  where 129 = CompletedProcess(args=['git', '-C', 'SCRATCH...ype\n    --max-depth <depth>   maximum tree depth to recurse\n    --output <file>       output to a specific file\n\n').returncode
+E        +  where 129 = CompletedProcess(args=['git', '-C', 'SCRATCH...    --max-depth <depth>   maximum tree depth to recurse\n    --output <file>       output to a specific file\n\n').returncode
 
 tests/unit/test_verbatim.py:243: AssertionError
 _ test_the_tool_checks_the_eleven_misses_the_seed_names_and_the_pilot_is_one_of_them _
@@ -671,11 +797,12 @@ _ test_the_tool_checks_the_eleven_misses_the_seed_names_and_the_pilot_is_one_of_
     def test_the_tool_checks_the_eleven_misses_the_seed_names_and_the_pilot_is_one_of_them():
 >       seed = open(os.path.join(WC.REPO, WC.SEED_DOC)).read()
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/t011/rel2/sraging/docs/planning/spec003c_seed.md'
+E       FileNotFoundError: [Errno 2] No such file or directory: 'SCRATCH/rt011/tree/components/sraging/docs/planning/spec003c_seed.md'
 
 tests/unit/test_walker_check_003c.py:12: FileNotFoundError
+- generated xml file: SCRATCH/rt011/junit.xml -
 !!!!!!! 529 parity test(s) NOT APPLICABLE -- this session is NOT a pass !!!!!!!!
-  reason: Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n    o = O.load()\n  File "SCRATCH/t011/rel2/sraging/tools/oracle_jax2_101.py", line 97, in load\n    raise NotApplicable(problems)\noracle_v033.No
+  reason: Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n    o = O.load()\n  File "SCRATCH/rt011/tree/components/sraging/tools/oracle_jax2_101.py", line 97, in load\n    raise NotApplicable(problems)\nor
   reason: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)']
   reason: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O']
   reason: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
@@ -711,66 +838,8 @@ FAILED tests/unit/test_v033_mle.py::test_compat_v033_is_untouched - Assertion...
 FAILED tests/unit/test_verbatim.py::test_the_frozen_ports_and_oracles_never_change
 FAILED tests/unit/test_walker_check_003c.py::test_the_tool_checks_the_eleven_misses_the_seed_names_and_the_pilot_is_one_of_them
 ERROR tests/unit/test_panel_003d.py - FileNotFoundError: [Errno 2] No such fi...
-SKIPPED [10] tests/unit/engine/test_default_vs_v033.py:32: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/unit/engine/test_reference_mp_scheme.py:95: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [4] tests/unit/engine/test_reference_numpy_scheme.py:21: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/unit/test_acceptance_003e.py:121: no pinned clone here (spec 003e T001)
-SKIPPED [1] tests/unit/test_adapter_003e.py:69: no pinned clone here (spec 003e T001)
-SKIPPED [1] tests/unit/test_adapter_006.py:22: the pinned tester clone is not here
-SKIPPED [1] tests/unit/test_cleaning.py:301: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/unit/test_cohorts.py:47: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/unit/test_oracle_fp_piecewise.py:47: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/conftest.py:48: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/conftest.py:48: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/conftest.py:48: NOT APPLICABLE: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)']
-SKIPPED [1] tests/conftest.py:48: NOT APPLICABLE: Traceback (most recent call last):
-  File "<string>", line 3, in <module>
-    o = O.load()
-  File "SCRATCH/t011/rel2/sraging/tools/oracle_jax2_101.py", line 97, in load
-    raise NotApplicable(problems)
-oracle_v033.NotApplicable: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/unit/test_p1_langevin_004.py:131: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:41: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:48: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:53: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:59: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:66: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:71: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:78: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:83: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:94: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_plants_004.py:113: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_presets.py:178: NOT APPLICABLE: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O']
-SKIPPED [2] tests/unit/test_presets.py:189: NOT APPLICABLE: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O']
-SKIPPED [1] tests/unit/test_presets.py:195: NOT APPLICABLE: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O']
-SKIPPED [4] tests/unit/test_presets_004.py:29: NOT APPLICABLE: the oracle snapshot cannot be used here: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/unit/test_survival.py:175: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/unit/test_units.py:113: NOT APPLICABLE: ['host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O']
-SKIPPED [1] tests/parity/test_cohort_arrays.py:30: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [30] tests/parity/test_cohort_arrays.py:34: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [2] tests/parity/test_curves.py:28: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/parity/test_curves.py:42: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [40] tests/parity/test_engine_grid.py:12: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [6] tests/parity/test_engine_t0.py:47: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [36] tests/parity/test_engine_t0.py:55: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_engine_t0.py:65: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [20] tests/parity/test_engine_t1_het.py:31: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [24] tests/parity/test_engine_t1_segments.py:79: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [1] tests/parity/test_engine_t1_segments.py:95: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O
-SKIPPED [32] tests/parity/test_engine_t1_us1.py:52: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_perturbation.py:41: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_perturbation.py:57: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_perturbation.py:73: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_perturbation.py:110: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [240] tests/parity/test_value_grad_bytes.py:66: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [3] tests/parity/test_value_grad_bytes_jax2.py:43: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_value_grad_bytes_jax2.py:54: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_value_grad_bytes_jax2.py:66: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [2] tests/parity/test_value_grad_bytes_jax2_101.py:47: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [40] tests/parity/test_warnings_parity.py:49: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-SKIPPED [1] tests/parity/test_warnings_parity.py:56: NOT APPLICABLE: host arm64 macOS-26.7.3-arm64-arm-64bit-Mach-O is not the snapshot host arm64 macOS-26.5.2-arm64-arm-64bit-Mach-O (byte identity is claimed only there)
-28 failed, 1930 passed, 532 skipped, 23 deselected, 1 error in 1010.64s (0:16:50)
-real 1017.39
-user 1359.82
-sys 81.16
+= 28 failed, 1930 passed, 532 skipped, 23 deselected, 1 error in 1737.92s (0:28:57) =
+real 1778.88
+user 1586.80
+sys 253.10
 exit 1

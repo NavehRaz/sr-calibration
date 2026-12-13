@@ -1,0 +1,32 @@
+{
+ "repo_head": "907938128234cc12d52fa24d27919410c10cbfc4",
+ "tree_dirty": false,
+ "profile_jax2_sha": "5601455580dcbbe51d6076dfeae9252355a4aedf",
+ "python": "3.14.6",
+ "packages": {
+  "jax": "0.11.1",
+  "jaxlib": "0.11.1",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1"
+ },
+ "host": "MC06268844",
+ "machine": "arm64",
+ "outputs": {
+  "small__lead": {
+   "bytes": 13017,
+   "cpu_s": 568.135056
+  },
+  "small__all": {
+   "bytes": 40338,
+   "cpu_s": 1260.595277
+  },
+  "small_censored__lead": {
+   "bytes": 13395,
+   "cpu_s": 609.4743529999998
+  },
+  "small_censored__all": {
+   "bytes": 45652,
+   "cpu_s": 1968.2696670000005
+  }
+ }
+}

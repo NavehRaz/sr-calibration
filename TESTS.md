@@ -1,4 +1,4 @@
-# Tests in sr-calibration 0.1.0
+# Tests in sr-calibration 0.1.1
 
 Every test reported in the preprint, what it checks, where its stored result is and how to rerun it.
 `code:` is a path in this repository; `data:` is a path in the Zenodo data record, unzipped into `data/`.
@@ -45,10 +45,12 @@ tests skip as not applicable.
 If pytest stops at collection, add `--continue-on-collection-errors`: one test file reads sraging's internal
 specifications when it loads.
 
-**Run from this repository** (same laptop, same command plus `--continue-on-collection-errors`; logs in
-`test_results/sraging-v0.1.1/from_release/`): `components/sraging` is the tag without sraging's git history and
-without its internal specifications and planning notes. Of 2,491 tests, 1,930 passed and 532 were skipped (as above);
-29 did not pass:
+**Run from this repository** (2026-12-10, from a fresh copy of release 0.1.1; same laptop, same command plus
+`--continue-on-collection-errors`; logs in `test_results/sraging-v0.1.1/from_release/`): `components/sraging` is the
+tag without sraging's git history and without its internal specifications and planning notes. Of 2,491 tests, 1,930
+passed and 532 were skipped (as above); 29 did not pass. Every test had the same outcome as in the first run of
+2026-11-25, which used the working copy of release 0.1.0; that copy held ten test-data files that the published 0.1.0
+lacked (`CHANGELOG.md`, 0.1.1):
 
 | Tests | Why |
 |---|---|

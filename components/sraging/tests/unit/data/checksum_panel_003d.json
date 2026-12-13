@@ -1,0 +1,356 @@
+{
+ "source": "specs: tester library v5 manifest (read-only); digests: tests/acceptance/results/gtest_003d.json (run 2, at b5131de) ; paths (Naveh D4, 2026-10-14): digests from the same G-test run; the window path's equals the tester's apply_window on its untruncated cohort",
+ "generator_version": "sraging-gen-1",
+ "grid": {
+  "N": 6000,
+  "dt": 0.0002,
+  "tau_max": 30.0,
+  "Gtol": 1e-12,
+  "nstart": 20,
+  "K": 161
+ },
+ "cohorts": [
+  {
+   "spec": {
+    "name": "pure-k2-p05-c0-s0",
+    "rho_eta": 2.113047133591786,
+    "rho_beta": 0.4923882631706739,
+    "rho_eps": 0.001,
+    "kappa": 2.0,
+    "n": 2000,
+    "L_phys": 100.0,
+    "seed": 112500,
+    "delta": 0.1,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "37a2a4f51b791b96d56f799234f40acf667897668da94f96f4f7e0728f20c9c6"
+  },
+  {
+   "spec": {
+    "name": "pure-k0.01-p05-c0-s0",
+    "rho_eta": 3.700652013919124,
+    "rho_beta": 1.0926008611173779,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.01,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 100500,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "034559f42faca525fce113b9d693727ba35835370ebf06f7ecfe5881fda00fd6"
+  },
+  {
+   "spec": {
+    "name": "pure-k0.01-p10-c0-s0",
+    "rho_eta": 67.80279694012258,
+    "rho_beta": 58.780160722749116,
+    "rho_eps": 0.03162277660168379,
+    "kappa": 0.01,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 101000,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "6c9796671f46645caa97c27af6ffb7761b4894a612b2715d16b90c040a52af22"
+  },
+  {
+   "spec": {
+    "name": "pure-k0.0316-p05-c0-s0",
+    "rho_eta": 3.546412038835441,
+    "rho_beta": 1.0926008611173779,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.0316,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 102900,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "e266820e01641f1432bcfbc24c2c43f98da67561f6920ee9be5a02991b42aabe"
+  },
+  {
+   "spec": {
+    "name": "pure-k0.1-p10-c0-s0",
+    "rho_eta": 7.928924313475199,
+    "rho_beta": 5.379838403443687,
+    "rho_eps": 0.003981071705534973,
+    "kappa": 0.1,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 105800,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "ed72f3af7b283c017d88f88e3a75de3a8495a2ec7f6a3a3c6fb68ccab9f59945"
+  },
+  {
+   "spec": {
+    "name": "pure-k0.1-p05-c0-s0",
+    "rho_eta": 2.570391885110963,
+    "rho_beta": 0.4923882631706739,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 105300,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "8af9ac96ef4c695339d79f83bc3faf0a3b176248f9f3ff4d04d277ab0e5489e7"
+  },
+  {
+   "spec": {
+    "name": "nlad-k0.1-p00-n150-s0",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 150,
+    "L_phys": 100.0,
+    "seed": 800200,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "6eb7e5c0aaa235035c5bb584582b8caf1e901435f0b77930bf7c77473f939cd8"
+  },
+  {
+   "spec": {
+    "name": "nlad-k0.1-p00-n500-s0",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 500,
+    "L_phys": 100.0,
+    "seed": 800210,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "05984b48a114d9e43026a89858829cdfe0adbd935d97489132904648590a12a5"
+  },
+  {
+   "spec": {
+    "name": "nlad-k0.1-p00-n1000-s0",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 800220,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "5beaa87b4a0a890cdb452a5005ff05da1e283597175e85b0da95f0b9007f13db"
+  },
+  {
+   "spec": {
+    "name": "nlad-k0.1-p00-n3000-s0",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 3000,
+    "L_phys": 100.0,
+    "seed": 800230,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "2789e40ebe75ba254077110a7c7f3611ef3ac2b407c8f82016eb773e7f23ad89"
+  },
+  {
+   "spec": {
+    "name": "nlad-k0.1-p00-n10000-s0",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 10000,
+    "L_phys": 100.0,
+    "seed": 800240,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "647bb1a3a65472ea8fed0873c9acd78425ff33c6387c303374ed5fdbdd812dba"
+  },
+  {
+   "spec": {
+    "name": "nlad-k0.1-p00-n10000-s1",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 10000,
+    "L_phys": 100.0,
+    "seed": 800241,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "42f333f95700e2fb8704ab6a6bc10c14e294c26625d77daa9cf04f1eb21e7580"
+  }
+ ],
+ "paths": [
+  {
+   "path": "censor",
+   "slow": false,
+   "spec": {
+    "name": "censor-k0.1-p00-c1-s1",
+    "rho_eta": 2.2434680350647502,
+    "rho_beta": 0.22189823414589713,
+    "rho_eps": 0.001995262314968879,
+    "kappa": 0.1,
+    "n": 10000,
+    "L_phys": 100.0,
+    "seed": 451211,
+    "delta": 1.0,
+    "censor_frac": 0.2,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "d650c3f47e31126af6a3771f1e84bfcddf9af20802d134851ec0f03fbba7059f"
+  },
+  {
+   "path": "hazard",
+   "slow": false,
+   "spec": {
+    "name": "hazard-k0.01-p00-c1-s0",
+    "rho_eta": 2.125427697723628,
+    "rho_beta": 0.1,
+    "rho_eps": 0.003981071705534973,
+    "kappa": 0.01,
+    "n": 10000,
+    "L_phys": 100.0,
+    "seed": 300010,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": 5.5,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "7e2424c355fcefe1f139dff0eb3e32d4ebaf29d2038d7d45e94689ce0e9d9a1a"
+  },
+  {
+   "path": "heterogeneous",
+   "slow": true,
+   "spec": {
+    "name": "het-k2-p05-c0-s0",
+    "rho_eta": 2.113047133591786,
+    "rho_beta": 0.4923882631706739,
+    "rho_eps": 0.001,
+    "kappa": 2.0,
+    "n": 2000,
+    "L_phys": 100.0,
+    "seed": 403500,
+    "delta": 0.1,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": "xc",
+    "het_var": 0.2
+   },
+   "digest": "7a823d41ae7aa6f41082b3255f15bc92e068a0baffd8ece3bb0aa9c405fb9b4e"
+  },
+  {
+   "path": "realfull",
+   "slow": false,
+   "spec": {
+    "name": "realfull-real-German_Shepherd_vetCompass-c1-s0",
+    "rho_eta": 17.8247,
+    "rho_beta": 18.872,
+    "rho_eps": 1.67611,
+    "kappa": 0.0154,
+    "n": 400,
+    "L_phys": 4221.93,
+    "seed": 602110,
+    "delta": 182.625,
+    "censor_frac": 0.0,
+    "external_hazard": 10.190582050630809,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "36340d094732743c8c200f4c97604406ae93b4741fa9e178e306bef0430f8cad"
+  },
+  {
+   "path": "big n",
+   "slow": false,
+   "spec": {
+    "name": "pure-real-Denmark_F_1890_hetro-c0-s0",
+    "rho_eta": 45675.4,
+    "rho_beta": 135837.0,
+    "rho_eps": 4628.66,
+    "kappa": 0.141,
+    "n": 100000,
+    "L_phys": 23615.6,
+    "seed": 201700,
+    "delta": 182.625,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0
+   },
+   "digest": "3753f2c42718d6bd31d6b828149e60fbd3d64fa41cb15eb5c053be2765d28b03"
+  },
+  {
+   "path": "window (time_range)",
+   "slow": false,
+   "spec": {
+    "name": "window-k0.01-p01-c0-s0",
+    "rho_eta": 2.0452144364423015,
+    "rho_beta": 0.1,
+    "rho_eps": 0.015848931924611134,
+    "kappa": 0.01,
+    "n": 1000,
+    "L_phys": 100.0,
+    "seed": 350100,
+    "delta": 1.0,
+    "censor_frac": 0.0,
+    "external_hazard": null,
+    "het_param": null,
+    "het_var": 0.0,
+    "time_range": [
+     86.0,
+     113.0
+    ]
+   },
+   "digest": "9900a8297f6377ee051906eead6cf7378accc92293ade5d48b806d95beece6af"
+  }
+ ]
+}
