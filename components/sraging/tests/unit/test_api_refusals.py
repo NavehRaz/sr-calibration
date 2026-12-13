@@ -25,9 +25,11 @@ def test_unknown_calibrator(name, version):
 
 def test_registry_holds_exactly_the_registered_calibrators():
     """spec 001: profile_v033; spec 003 adds profile_jax2 and profile_jax2_h; spec 003b adds their 1.0.1 (the
-    default stays profile_v033); spec 006 adds profile_jax2_w at its own version, 1.0.1+w1 (FR-002)."""
-    assert sraging.registry.names() == ["profile_jax2@1.0.0", "profile_jax2@1.0.1", "profile_jax2_h@1.0.0",
-                                        "profile_jax2_h@1.0.1", "profile_jax2_w@1.0.1+w1", "profile_v033@0.3.3"]
+    default stays profile_v033); spec 006 adds profile_jax2_w at its own version, 1.0.1+w1 (FR-002); spec 006b adds
+    profile_engine@1.0.0 after G3 passed (T043), non-default."""
+    assert sraging.registry.names() == ["profile_engine@1.0.0", "profile_jax2@1.0.0", "profile_jax2@1.0.1",
+                                        "profile_jax2_h@1.0.0", "profile_jax2_h@1.0.1", "profile_jax2_w@1.0.1+w1",
+                                        "profile_v033@0.3.3"]
     assert sraging.registry.DEFAULT == "profile_jax2"                       # spec 003g T052 (Naveh, 2026-10-28)
     spec = sraging.registry.get("profile_v033")
     assert spec.numerics == "v033" and spec.settings["kappa_max"] == 300.0

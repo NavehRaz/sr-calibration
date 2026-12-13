@@ -1,0 +1,270 @@
+{
+ "phase": "claims",
+ "written_at": "2026-12-09T20:43:23Z",
+ "repo_head": "749580ed846125869aee68982664ea6267ada909",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_008.toml": "27f772043eec8bf16e51306c991be8495fa1fa39"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 4269.549642086029,
+ "cpu_s": 0.199187,
+ "status": "pass",
+ "inner_status": "pass",
+ "trees_same": true,
+ "trees_missing": [],
+ "closure_changed": [
+  "src/sraging/__init__.py"
+ ],
+ "closure_unlisted": [],
+ "returncode": 0,
+ "trees_before": {
+  "sr_calibration_tester": {
+   "head": "ecb59636724a02e2fe08eaa47fb383105846b667",
+   "status": []
+  },
+  "sr_calibration_tester_jax2": {
+   "head": "df6910caa71653065aeba69dbd5901543bca025c",
+   "status": [
+    "?? phaseC/tasks/POST_C3_g2.txt"
+   ]
+  },
+  "sr_calibration_tester_jax2_freeze": {
+   "head": "dbfd1509bb6e377b390765d368674b6f65ca7cb3",
+   "status": []
+  }
+ },
+ "trees_after": {
+  "sr_calibration_tester": {
+   "head": "ecb59636724a02e2fe08eaa47fb383105846b667",
+   "status": []
+  },
+  "sr_calibration_tester_jax2": {
+   "head": "df6910caa71653065aeba69dbd5901543bca025c",
+   "status": [
+    "?? phaseC/tasks/POST_C3_g2.txt"
+   ]
+  },
+  "sr_calibration_tester_jax2_freeze": {
+   "head": "dbfd1509bb6e377b390765d368674b6f65ca7cb3",
+   "status": []
+  }
+ },
+ "claims_record": {
+  "path": "tests/acceptance/results/claims-001_003.json",
+  "sha256": "1b751ea381d9b5b8f002b1aa6e1521f15050f6658f94d437debc049e9661c6cd",
+  "repo_head": "749580ed846125869aee68982664ea6267ada909",
+  "written_at": "2026-12-09T20:43:22Z",
+  "checks": {
+   "value_bytes": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "grad_bytes": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "cohort_arrays_direct": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "cohort_arrays_csv": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "claims_identity": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "warnings": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "role_reconfirmed": {
+    "passed": 10,
+    "total": 10,
+    "N": 10,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 10
+   },
+   "srbench_record": {
+    "passed": 0,
+    "total": 0,
+    "N": 0,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 0
+   },
+   "theta_hat": {
+    "passed": 40,
+    "total": 40,
+    "N": 40,
+    "failures": [],
+    "crashed": [],
+    "expected_N": 40
+   },
+   "tester_tree_unchanged": {
+    "passed": 1,
+    "total": 1,
+    "N": 34769,
+    "expected_N": 1,
+    "failures": [],
+    "crashed": []
+   }
+  },
+  "untouched": {
+   "paths": [
+    "src/sraging/compat/v033",
+    "src/sraging/engine",
+    "tests/oracle",
+    "tools/oracle_v033.py",
+    "tools/oracle_fp_piecewise.py"
+   ],
+   "allowed_additions": [
+    "tests/oracle/jax2_3bc5775/",
+    "tests/oracle/jax2_6884fc8/",
+    "tests/oracle/tester_f94ec2b/"
+   ],
+   "violations": [],
+   "docstring_only": [],
+   "spec_exempt": [],
+   "spec_engine_changes": {
+    "004": [
+     [
+      "src/sraging/engine/inputs.py",
+      "T017"
+     ],
+     [
+      "src/sraging/engine/quadrature.py",
+      "T016"
+     ],
+     [
+      "src/sraging/engine/mixture.py",
+      "T018-T020, T034"
+     ],
+     [
+      "src/sraging/engine/evaluator.py",
+      "T020, T034"
+     ],
+     [
+      "src/sraging/engine/__init__.py",
+      "T020, T034"
+     ],
+     [
+      "src/sraging/engine/pool.py",
+      "T031"
+     ],
+     [
+      "src/sraging/engine/cost.py",
+      "T032"
+     ],
+     [
+      "src/sraging/engine/series.py",
+      "T033"
+     ],
+     [
+      "src/sraging/engine/density.py",
+      "T094"
+     ],
+     [
+      "src/sraging/engine/tensor_reference.py",
+      "T107"
+     ]
+    ],
+    "006": [
+     [
+      "src/sraging/engine/observation.py",
+      "T034"
+     ],
+     [
+      "src/sraging/engine/evaluator.py",
+      "T034"
+     ]
+    ],
+    "006b": [
+     [
+      "src/sraging/engine/evaluator.py",
+      "T011"
+     ],
+     [
+      "src/sraging/engine/grid.py",
+      "T018"
+     ]
+    ],
+    "007": [],
+    "008": []
+   },
+   "spec_oracle_additions": {
+    "004": [
+     [
+      "tools/oracle_fp_piecewise.py",
+      "T070, T072, T074",
+      "66bcc26, e893cc3, 1106277"
+     ]
+    ]
+   },
+   "oracle_additions_problems": {
+    "tools/oracle_fp_piecewise.py": []
+   }
+  },
+  "rerun_required": true,
+  "claims_status": "pass",
+  "claims_run": {
+   "written_at": "2026-12-09T20:43:22Z",
+   "repo_head": "749580ed846125869aee68982664ea6267ada909",
+   "tester_v033": {
+    "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester",
+    "head": "ecb59636724a02e2fe08eaa47fb383105846b667"
+   }
+  },
+  "cpu_s": 2.5934340000000002,
+  "wall_s": 4268.0685131549835
+ },
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "626262800bd17c839a2423c71659759653ecff7d89c2e12c9ddf234cc6fa5331"
+ },
+ "cap": {
+  "cap_cpu_h": 8.2,
+  "cpu_spent_h": 6.800287761388889,
+  "capped": false,
+  "where": "mac",
+  "cell": "R"
+ }
+}

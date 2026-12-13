@@ -52,7 +52,7 @@ status = "diverged"
 legacy = "p_phys = clip(S_i - S_hi, 0, None), floored at -700: head deaths score -700 or about -31..-37 nats depending only on rounding (numerics 'v033', unchanged)"
 new = "numerics 'v1' (the engine's default, spec 002): a death's mass is F(t+delta) - F(t) wherever F(t+delta) < S(t), F the absorbed mass carried by the march from the scheme's own discrete mass balance plus the clip's mass ([T-JAX-BASIN] fix B); with an external hazard the mass is e^{-H(t)} [m + S(t+delta)(-expm1(-h delta))], free of cancellation. Where F(t+delta) >= S(t) the mass is v033's own expression, bit for bit. Besides the cancellation it removes the S route's stiffness error: S's mass is the tridiagonal solve's residual away from the true difference, about (0.1-0.5) u rho_eps dtau N^2 (review T064 N2; mpmath at N = 300: F's median relative error 1.4e-10, S's 1.5e-7), which moves resolved terms by +4.8e-4 nats in total at Denmark_F_1900's truth and +3.0e-5 at Sweden's (sr-naveh's measurement). It does NOT remove the grid's discretisation error: a rescued early-death term can still be far from the converged value (the ITP age-0 death: -36.8 on the fit's grid, -114.0 converged), measured in spec 002 (residual below). profile_v033 keeps numerics 'v033'"
 source = "SR_algorithms.pdf Appendix A R1; OPEN_TASKS [T-JAX-BASIN] root cause 2 and fix B; tester reports/basin/likelihood_fix/v2 (t7_mpref.json: patched - exact 2.33e-10 vs frozen +83.25 nats at Sweden's stored point); jax2 fp_jax.py:207-228, 657-666 at 0ab67c0 (read-only reference)"
-downstream = ["spec 002: FLOORED_DEATHS (per-individual terms; decision 2026-10-03)", "spec 006: impact on theta-hat and claim shapes (constitution VII) is measured there (moved from spec 003 by Naveh's decision of 2026-10-05: no spec 003 calibrator uses the engine's numerics)"]
+downstream = ["spec 002: FLOORED_DEATHS (per-individual terms; decision 2026-10-03)", "spec 006b: the census estimate, G2a's path noise on the canonical panel and G2b's fitted stratum on the census-selected human life tables: 7 basin changes, with delta-theta-hat attributed on N = 1 cohort (FR-020) (moved from spec 006 by the 2026-11-10 split)"]
 regression_test = "tests/unit/engine/test_default_vs_v033.py::test_guard_passes_and_names_terms"
 
 [divergence.condition]
@@ -73,8 +73,8 @@ dloglik_total = { per_cohort = "results/mpref_002.json#dloglik" }
 residual_vs_converged = { per_term = "results/early_002.json#residual" }
 mpref_measured = "results/mpref_002.json (f08192c): on the routed F-route terms of 108 T1 evaluations v1 is within 7.4e-6 nats of 60-digit mpmath, v033 up to 209 nats off; on the round-off panel v1 matches at every fitted or stored theta (Denmark_F_1900 hetro optimum +1.7e-7 vs v033 +46.05; censor Denmark_F_1890 frozen +3.2e-7 vs v033 -3316); at the human cohorts' stiff truths (K up to ~8e6) both numerics are 9e-5..3e-4 nats off, and on the n = 93,893 Swedish cohort v1 misses at eta x1.5 (+-3-ulp spread 1.7e-5) and epsilon x1.5 (2.4e-5 off): float64 conditioning of the solve, not this entry (recorded limitation, Naveh 2026-10-04; 12 of 17 round-off evaluations meet 1e-5)"
 early_residuals = "results/early_002.json (f08192c): the time grid's own error on early-death terms (S_obs > 1 - 1e-3) at the v033 grid, v1 minus a converged graded-start reference: censor-real-Denmark_M_1890_homo-c0-s0 at its stored fit -12.3 nats over 281 terms (max 0.07); pure-k0.1-p22-c1-s1 +3.19 over 10 (max 0.32); pure-real-Sweden_F_1910_homo-c0-s0 at its stored theta-hat +190 over 1,027 (max 134); the ITP example + an age-0 death +75.4 (that death). 9 references miss the convergence tolerance (accepted with their uncertainty, Naveh 2026-10-04): 4 with masses < 1e-30 moving by up to 3.5 nats (Sweden rows 1-3, the ITP age-0 death), 5 with masses 1e-21..2e-14 whose halving moves of 1.2e-4..2.2e-3 nats are just above the 1e-4 tolerance (Sweden rows 4-8). D-004 removes the round-off; this residual remains, and a graded default mesh is spec 003's decision"
-dtheta_dex = "not measured in spec 002 (no fits); spec 006"
-claim_shape_changes = "not measured in spec 002; spec 006"
+dtheta_dex = "three numbers kept apart (constitution 1.2.3). (1) The census estimate, fit-free (results/census_006b.json#g2, a4bef92): 2 x spread x w / 7.68 dex, the spread of ll_v1 - ll_v033 over each claim's points, a linearisation for a quadratic profile in one basin: it selects cohorts and does not bound a fit (on (3)'s attributable cohort an estimate of 0.019 dex became two lost upper ends, and 3 of the 6 cohorts it selected from J's 688, at 0.026-0.084 dex, changed basin). On J's 688 pure cohorts (J's theta-hat and 8 extent points) it exceeds 0.0049 dex on 17, all human life tables (largest 0.084 dex), and on no synthetic cohort; on G1's walk nodes (the canonical panel, spec 001's 40) on the 2 human life tables, where |delta| reaches 1,984 nats (estimate up to 1,688 dex; at most 5.8e-8 nats on the 38 others); on spec 002's round-off panel on 5 of 6 (|delta| up to 3,264 nats, estimate up to 428 dex). (2) The canonical arm (the v033 configuration at numerics v1 against G1's run on the canonical panel, the walker held fixed; results/g2a_006b.json, 1c27b62): on its 38 non-human cohorts path noise under a 1e-10-nat perturbation, not this entry's impact. On the 25 cohorts stale in neither arm, 0 of 100 eta and epsilon ends move more than 0.0049 dex (largest 0.0028); beta 4 of 31 beyond 0.0049 dex (largest 0.040) and kappa 3 of 4 beyond 0.01, flat directions. Dropping stale cohorts drops the movers by construction: G3's equal case counts them, 2 of 132 eta and epsilon ends on the 33 pure synthetic cohorts (upper 95 % 0.042; results/stored_006b.json), 8 of 155 on all 40. Its 2 human life tables change basin: the v033 arm 4,781 and 5,194 nats below its own walk, the v1 arm 0.044 and 0.63. (3) The fitted stratum (the 10 largest of the 21 fittable census-selected cohorts, all human life tables, both numerics in the v033 configuration so the walker is held fixed; results/g2b_006b.json, 1c27b62; the records key the v033 arm \"J\"). Basin: on 7, the v033 arm's theta-hat is 2,268-6,722 nats below its own walk's best point and the v1 arm's 0-1.03 nats below its own: v033's numerics send the MLE stage to a wrong basin, which D-003 then keeps; by FR-020 no delta-theta-hat is attributed on a stale fit, so their 3.4-5.8 dex moves in eta, beta and epsilon are recorded as basin changes, not as this entry's delta-theta-hat. On 2, both arms are stale by 0.10-0.44 nats; not attributable. On the 1 attributable cohort (pure-real-Denmark_M_1900_homo-c0-s0, delta loglik 7.5e-4 nats) eta moves -0.024, beta -0.025 and epsilon -0.024 dex, kappa +0.11 dex. Counts: specs/006b-profile-1-0/review/evidence/readme_006b.json. Measured in spec 006b"
+claim_shape_changes = "attributable: on pure-real-Denmark_M_1900_homo-c0-s0, v1 turns eta's and epsilon's closed claims into lower bounds at a delta loglik of 7.5e-4 nats (results/g2b_006b.json); N = 1. Canonical arm: none on the 25 attributable cohorts; G2a's 5 shape changes are on stale cohorts (the 2 human basin changes, eta and beta on each, and pure-k0.01-p01-c1-s1's kappa). Synthetic cohorts outside spec 001's panel: not fitted. The census estimate is below 0.0049 dex on every synthetic cohort of J's 688, but it does not bound a shape change; the evidence that synthetic shapes hold is G2a's attributable fits and spec 003g's DV-4 (round-off not shown on 112 non-human cohorts). Measured in spec 006b"
 
 [[divergence]]
 id = "D-005"
@@ -346,9 +346,9 @@ title = "Exact-time deaths: the density comes from the absorbed mass F where S's
 tag = "CODE"
 status = "diverged"
 legacy = "p = -gradient(S) on the grid: where S ~ 1 the central difference is round-off, so the value of an exact-time cohort spreads by 1e4-1e5 nats under +-3-ulp moves of theta (jax2 rc2 I4, measured on hazard-k0.01-p00-c0-s0 read as exact times) (numerics 'v033', unchanged)"
-new = "numerics 'v1': the same stencil applied to F at every grid node where F's larger operand is below S's (where S's is kept the density is v033's bit for bit); refused with a graded mesh"
+new = "numerics 'v1': the same stencil applied to F at every grid node where F's larger operand is below S's (where S's is kept the density is v033's bit for bit); it evaluates on a graded mesh too (a continuous cohort on GridPolicy('fixed') with graded_start nodes; measured in docs/planning/spec006b_brief_sraging.md, not pinned by a test)"
 source = "jax2 rc2 I4 (fp_jax.py:669-692 at 0ab67c0, read-only reference); OPEN_TASKS [T-JAX-BASIN] (rc2)"
-downstream = ["spec 006: impact on theta-hat and claim shapes (constitution VII) is measured there (moved from spec 003 by Naveh's decision of 2026-10-05: no spec 003 calibrator uses the engine's numerics)"]
+downstream = ["spec 006b: the census estimate only (spec 001's quick cohorts read as exact times; moved from spec 006 by the 2026-11-10 split); not measured where it fires, which is wiki task [T-D106-EXACT-FIT] (Naveh 2026-11-25)"]
 regression_test = "tests/unit/engine/test_F_route.py::test_exact_time_density_from_F"
 
 [divergence.condition]
@@ -364,8 +364,8 @@ c_source = "the same constants as D-004 (mass = density x step); tests/acceptanc
 panel = "tests/acceptance/panel_002_roundoff.toml"
 strata = ["the named exact-time cohort"]
 dloglik_total = { per_cohort = "results/mpref_002.json#dloglik_exact" }
-dtheta_dex = "not measured in spec 002 (no fits); spec 006"
-claim_shape_changes = "not measured in spec 002; spec 006"
+dtheta_dex = "not measured where it fires. The census estimate (results/census_006b.json#g2, quick_exact; a linearisation, not a bound, see D-004) on spec 001's 30 quick cohorts read as exact times is at most 8.0e-9 dex, so no fit was run (FR-020): that panel has no early exact-time deaths at S ~ 1, where this entry acts, so the figure measures their absence. The stratum where it is known to act, jax2 rc2 I4's hazard-k0.01-p00-c0-s0 read as exact times (legacy, above), was not evaluated; no v6 cohort is exact-time. Recorded in spec 006b"
+claim_shape_changes = "spec 006b: not measured where it fires (the census panel has no early exact-time deaths); not fitted"
 
 [[divergence]]
 id = "D-107"
@@ -375,7 +375,7 @@ status = "diverged"
 legacy = "SRK _windowed_ll: a death recorded at t <= t_hi keeps its whole interval [t, t+delta), although part of it lies after the window closes (a D-006-type tie at the window close); records with t > t_hi are censored at t_hi (numerics 'v033', unchanged)"
 new = "numerics 'v1': a death with t <= t_hi < t + delta, like any record with t > t_hi, scores log S_obs(t_hi): it is known alive at t_hi and the window says nothing after it"
 source = "sr-naveh review of the spec 002 seed, finding 5; SR_algorithms.pdf §3.3"
-downstream = ["spec 006: impact on theta-hat and claim shapes (constitution VII) is measured there (moved from spec 003 by Naveh's decision of 2026-10-05: no spec 003 calibrator uses the engine's numerics)"]
+downstream = ["wiki task [T-ENGINE-WINDOW] (Naveh 2026-11-23; no PHASE_PLAN row): measured where its capability lands, a profile_engine version that fits windows; spec 006b's profile_engine@1.0.0 refuses a window by name, and spec 006's W and H apply the tester's window rule on their own ported numerics"]
 regression_test = "tests/unit/engine/test_window_v1.py::test_window_close_is_censored_under_v1"
 
 [divergence.condition]
@@ -388,8 +388,8 @@ gradient_bound = "uncovered terms: the weighted gradient agrees to 1e-10 relativ
 panel = "tests/unit/engine/test_window_v1.py"
 strata = ["windowed cohorts whose t_hi lies on a recording-grid age with deaths recorded there"]
 measured_here = "only the deaths recorded in the bin [t_hi, t_hi + delta) change; their count is reported per cohort. Score test (results/score_window_002.json, 37b56bd): with t_hi at the median lifetime, v1's rule is unbiased against the simulator (|z| <= 1.06, R = 40) while SRK's window close (v033) is detected at |z| up to 11.1. results/t1_002.json reports each window cohort's D-107 rows and their summed change"
-dtheta_dex = "not measured in spec 002 (no fits); spec 006"
-claim_shape_changes = "not measured in spec 002; spec 006"
+dtheta_dex = "not measured in spec 002 (no fits) or spec 006b (profile_engine@1.0.0 refuses a window); measured where its capability lands ([T-ENGINE-WINDOW], downstream)"
+claim_shape_changes = "not measured in spec 002 (no fits) or spec 006b (profile_engine@1.0.0 refuses a window); measured where its capability lands ([T-ENGINE-WINDOW], downstream)"
 
 [[divergence]]
 id = "D-108"
@@ -430,8 +430,8 @@ regression_test = "tests/unit/engine/test_segments.py::test_a_window_past_the_la
 panel = "tests/unit/engine/test_segments.py"
 strata = ["segments whose window runs past the last observed age"]
 measured_here = "the survival after the last age differs (max |dS| > 1e-3 in the test configuration); the likelihood of data that end before the window's stop is unchanged"
-dtheta_dex = "not measured (no fits); spec 007"
-claim_shape_changes = "not measured; spec 007"
+dtheta_dex = "0 by construction (spec 007 T041): no likelihood, hence no fit, moves on data that end before the window's stop; only the survival beyond the last observed age differs, which no 007 output reports (FR-019)"
+claim_shape_changes = "0 by construction, as dtheta_dex (spec 007 T041)"
 
 [[divergence]]
 id = "D-111"
@@ -471,9 +471,9 @@ regression_test = "tests/parity/test_engine_t1_segments.py::test_off_grid_edges_
 [divergence.impact]
 panel = "tests/parity/test_engine_t1_segments.py"
 strata = ["segments whose edges are not exact grid nodes"]
-measured_here = "beta x 0.4 on (60, 120), n = 500, N = 300: at dt = 2^-8, 2^-10, 2^-12 of L the engine gives -3051.338, -3051.053, -3051.032 (converging) and fp_piecewise -3051.869, -3050.506, -3051.067 (oscillating with the edge's position in the step); on binary-exact edges the two agree to 2.5e-10 (24 configurations x 2 schemes)"
-dtheta_dex = "not measured (no fits); spec 007"
-claim_shape_changes = "not measured; spec 007"
+measured_here = "beta x 0.4 on (60, 120), n = 500, N = 300: at dt = 2^-8, 2^-10, 2^-12 of L the engine gives -3051.338, -3051.053, -3051.032 (converging) and fp_piecewise -3051.869, -3050.506, -3051.067 (oscillating with the edge's position in the step); on binary-exact edges the two agree to 2.5e-10 (24 configurations x 2 schemes). Nearest real stratum (spec 007 T040-T041, tests/acceptance/results/census_007.json at 4924bbe): ITP's recalibration run's stored models evaluated with edges snapped to its nodes against exact edges; its numbers are held back with that study, which is not yet published"
+dtheta_dex = "the fitted effect of the snap is measured by spec 007's parity plant (T051: exact edges on the census's three largest-shift arms)"
+claim_shape_changes = "spec 007's parity cell compares labels and interval ends at ITP's snapped edges only (T051); the exact-edge plant reports the moves"
 
 [[divergence]]
 id = "D-114"
@@ -496,7 +496,7 @@ legacy = "SRK fp_loglik: past the early stop S is held at S_k (< Gtol), so an in
 new = "identical in both numerics (ported as-is); FLOORED_DEATHS calls such deaths 'horizon' when they score the floor"
 source = "jax2 fp_jax.py:801-810 (B5) at 0ab67c0; sr-naveh review of the spec 002 seed"
 impact = "none: not fixed"
-downstream = ["spec 006: hazard fitting decides whether to floor these (jax2 B5)"]
+downstream = ["spec 007b (007b-full-process; Naveh 2026-11-23): h on the engine, scored on the hazard arm with D-213, this entry's engine-side twin, decides whether to floor these (jax2 B5); spec 006's W and H did not fit h on the engine, and spec 006b's profile_engine@1.0.0 refuses a hazard by name"]
 regression_test = "tests/unit/engine/test_asis_engine.py::test_d115_a_death_beyond_the_march_keeps_a_hazard_only_mass"
 
 [[divergence]]
@@ -508,7 +508,7 @@ legacy = "SRK _gh_nodes: P_k = P (1 + v z_k) with probabilists' Gauss-Hermite no
 new = "identical in both numerics (ported as-is, needed for T1 with fp_loglik_het_physical); the count is reported (Evaluator.nodes_dropped) and no gradient in v is given where a node is dropped. The library's shared heterogeneity definition is spec 004's (B21)"
 source = "SR_algorithms.pdf §5.1; sr-naveh review of the spec 002 seed, finding 7; re-tagged MODEL -> CODE at the sr-manager gate (specs/002-fp-engine/review/sr-manager_T064.md, condition 7): the jump comes from which quadrature nodes fall below -1/v, an artefact of the old code's quadrature, not of the SR model. The model half is D-117"
 impact = "none: not fixed"
-downstream = ["spec 004: the shared heterogeneity definition (B21)", "spec 006: fitting v (T-HETVAR)", "superseded as the default by D-401"]
+downstream = ["spec 004: the shared heterogeneity definition (B21), done: superseded as the default by D-401", "spec 007b (007b-full-process; Naveh 2026-11-23): fitting v ([T-HETVAR]); spec 006 did not, and spec 006b's profile_engine@1.0.0 refuses heterogeneity by name"]
 regression_test = "tests/unit/engine/test_mixture.py::test_dropped_nodes_are_labelled_and_the_v_gradient_refused_there"
 
 [[divergence]]
@@ -715,13 +715,13 @@ status = "diverged"
 legacy = "sraging engine (spec 002), numerics 'v1' and 'v033': S_obs = S e^{-H} is formed in linear space and an interval death scores clip(S_obs(t) - S_obs(t+delta), 0) on the S route; the cancellation-free bracket e^{-H(ts)} [m + S(t+delta)(-expm1(-h dl))] is used only where use_F holds (D-004)"
 new = "profile_jax2_h (as ported): hazard_interval_core(m, S_hi, h, dl) = m + S_hi (-expm1(-h dl)) is applied to the mass of whichever route _death_mass chose (m_F or m_S, both hazard-free survivals), and the factor e^{-ht} is applied in log space (log(core) - h t, floored at -700; censored terms log(S_i) - h t); exact deaths score log(p/L + h S_i) - h t. The two assemblies are equal in exact arithmetic and differ by rounding, and by underflow of e^{-ht} in the engine at large h t"
 source = "tests/oracle/jax2_3bc5775/mle_profile_jax2/fp_jax.py:700-715 (hazard_interval_core, hazard_exact_core), 801-850 (hw_parts: 826-830 the bracket on _death_mass's m, 834-836 the log-space e^{-ht}); src/sraging/engine/observation.py:196-232 (the engine's assembly); D-004; D-115"
-downstream = ["spec 006: impact on theta-hat and claim shapes is measured where the engine's hazard fitting is decided"]
+downstream = ["spec 007b (007b-full-process): measured where its capability lands, h on the engine scored on the hazard arm; spec 006b's profile_engine@1.0.0 refuses a hazard by name"]
 regression_test = "tests/unit/test_asis_defects.py::test_d212_hazard_bracket_on_both_routes"
 
 [divergence.impact]
 measured_here = "spec 003 acceptance: none (no side by side of jax2 against the engine in spec 003; the calibrators use their own ported numerics)"
-dtheta_dex = "not measured; spec 006"
-claim_shape_changes = "not measured; spec 006"
+dtheta_dex = "not measured: measured where its capability lands, spec 007b (007b-full-process: h on the engine, scored on the hazard arm)"
+claim_shape_changes = "not measured: measured where its capability lands, spec 007b (007b-full-process: h on the engine, scored on the hazard arm)"
 
 [[divergence]]
 id = "D-213"
@@ -731,14 +731,14 @@ status = "diverged"
 legacy = "sraging engine and SRK fp_loglik (D-115, ported as-is): past the early stop S is held at S_k (< Gtol), so an interval death there scores S_k (e^{-ht} - e^{-h(t+delta)}), and S_k jumps whenever the discrete stop index moves with theta (a sawtooth in theta; FD error 5.8e-5 vs 5.7e-6 without the hazard, jax2 B5)"
 new = "profile_jax2_h (as ported, B5): a death with t/L >= tau[k] (interval) or t/L > tau[k] (exact) has its core set to 0, so its term is the -700 floor, as the hazard-free path scores it; censored terms keep log S[k] - h t. The sawtooth is removed"
 source = "tests/oracle/jax2_3bc5775/mle_profile_jax2/fp_jax.py:801-831 (hw_parts, 'past' at 813, 820, 829-830; docstring 804-812), module docstring B5 (fp_jax.py:14-15); D-115"
-downstream = ["spec 006: hazard fitting decides whether the engine floors these (D-115)"]
+downstream = ["spec 007b (007b-full-process): measured where its capability lands, h on the engine scored on the hazard arm; spec 006b's profile_engine@1.0.0 refuses a hazard by name"]
 regression_test = "tests/unit/test_asis_defects.py::test_d213_hazard_death_past_the_stop_is_floored"
 
 [divergence.impact]
 measured_here = "spec 003 acceptance: none (no side by side against the engine in spec 003)"
 tester = "B5 post hoc (quoted in hw_parts' docstring): hazard-on FD error 5.8e-5 vs 5.7e-6 hazard-off at the same SR point with the sawtooth; the floor removes it"
-dtheta_dex = "not measured; spec 006"
-claim_shape_changes = "not measured; spec 006"
+dtheta_dex = "not measured: measured where its capability lands, spec 007b (007b-full-process: h on the engine, scored on the hazard arm)"
+claim_shape_changes = "not measured: measured where its capability lands, spec 007b (007b-full-process: h on the engine, scored on the hazard arm)"
 
 [[divergence]]
 id = "D-214"
@@ -748,13 +748,13 @@ status = "diverged"
 legacy = "sraging engine (spec 002): engine/grid.py graded_start has no backward-Euler prefix (the first step dt0 is a single step of the stepper's own start) and rounds the uniform tail UP (n = ceil((tau_max - t_last)/dt)); under numerics 'v033' the window conditions on log(min(max(S_lo, 1e-12), 1)), under 'v1' on the common log+ floor only (D-108; since spec 006 'v1' clips at 1e-12 too, so only the mesh differs)"
 new = "profile_jax2 and profile_jax2_h (as ported): early_schedule starts with nstart = 20 backward-Euler steps of dt0 (so the delta-start layer is 20 steps of 1e-8), grows by the ratio, and rounds the uniform tail DOWN (int((tau_max - Tg)/dt), so the last node is <= tau_max); a fit window conditions on -n log(clip(S_lo e^{-h lo}, 1e-12, 1)), the 1e-12 floor of v0.3.3 and SRK's _windowed_ll"
 source = "tests/oracle/jax2_3bc5775/mle_profile_jax2/fp_jax.py:445-475 (early_schedule: 456 the backward-Euler prefix, 463 the rounded-down tail), 840-848 (window conditioning, 847 the 1e-12 floor); src/sraging/engine/grid.py:169-180 (graded_start); D-108"
-downstream = ["spec 006: whether the engine adopts jax2's mesh or keeps its own is decided with the impact on theta-hat and claim shapes"]
+downstream = ["spec 006b: the engine keeps graded_start and adds jax2's mesh as GridPolicy('jax2-1.0.1'), node for node (T018); profile_engine's J configuration uses the latter"]
 regression_test = "tests/unit/test_asis_defects.py::test_d214_mesh_and_window_floor_vs_engine"
 
 [divergence.impact]
 measured_here = "spec 003 acceptance: none (no side by side against the engine in spec 003)"
-dtheta_dex = "not measured; spec 006"
-claim_shape_changes = "not measured; spec 006"
+dtheta_dex = "spec 006b (results/census_006b.json#d214): the two meshes differ on all 2,018 grids (node counts differ; the first node that differs is the third). ll_v1 on graded_start's mesh minus ll_v1 on early_schedule's mesh at J's stored theta-hat on medium pure 85 (theta-hat only, not the extent points): |delta| at most 2.65e-5 nats, median 2.1e-6. No fit was run (FR-017)"
+claim_shape_changes = "spec 006b: not fitted (the census delta above)"
 
 [[divergence]]
 id = "D-215"
@@ -764,8 +764,8 @@ status = "ported-as-is"
 legacy = "v0.3.3 box_for(kappa_max): eta, beta, epsilon in [1e-12, 1e3] and kappa in [1e-3, kappa_max], all in the cohort's raw time units; rho_beta = beta L, so the box on the dimensionless rho_beta is [1e-12 L, 1e3 L] and moves 365 times between a cohort in days and the same cohort in years (L the Kaplan-Meier mean). A fit that ends on this edge is box-limited and its label depends on the unit chosen (D-018)"
 new = "identical in jax2 (ported as-is): the same box_for; jax2 adds only the h box (D-211). Re-expressing a cohort in other time units changes which fits are box-limited and, with them, the open claim shapes"
 source = "tests/oracle/jax2_3bc5775/mle_profile_jax2/estimator.py:227-229 (box_for); src/sraging/compat/v033/estimator.py:67-69 (box_for); D-018; D-009"
-impact = "none: not fixed (box-limited labels depend on the time unit; the unit-free box is a spec 006 question). Spec 003 reports the box beside it in L_SR units for the jax2 names (FR-021: diagnostics.box_lsr, printed by fit-cohort)"
-downstream = ["spec 006: the box is expressed in dimensionless units there (UNVERIFIED: spec 006's scope is not written; the entry only records the dependence)"]
+impact = "none: not fixed (box-limited labels depend on the time unit; the unit-free box is re-homed, see downstream). Spec 003 reports the box beside it in L_SR units for the jax2 names (FR-021: diagnostics.box_lsr, printed by fit-cohort)"
+downstream = ["wiki task [T-UNITFREE-BOX] (Naveh 2026-11-23; no PHASE_PLAN row): measured where its capability lands, a profile_engine version with a unit-free box; spec 006b's profile_engine@1.0.0 keeps v0.3.3's box_for in raw time units (G1 needs it byte for byte); 007's joint maps across units are where it bites"]
 regression_test = "tests/unit/test_asis_defects.py::test_d215_raw_box_depends_on_time_unit"
 
 # ---- spec 004: samplers (one heterogeneity definition at a known cost; the Langevin engine) ---------------------------
@@ -779,14 +779,14 @@ kind = "likelihood"
 legacy = "spec 002's engine and SRK's fp_loglik_het_physical: Heterogeneity(v=, M=) meant 'normal_frac_sd', the parameter P(1 + vZ) on M probabilists' Gauss-Hermite nodes, the nodes with a non-positive value dropped and the weights renormalised (D-116, D-117), with M fixed by the caller and never checked: M = 11, the count in use, is 2-138 nats off at spread 0.2 on sharp and human cohorts (docs/planning/het_tradeoff/NOTE.md, finding 2)"
 new = "Heterogeneity(parameter=, sd=) is 'truncated_normal' by default: the parameter is P s with s = 1 + sd Z, Z standard normal truncated to s > 0 (gen-1's law, generator._het_z), on the M-node Gauss rule of the truncated measure (sraging.engine.quadrature: the discretized Stieltjes procedure on 4,000 Gauss-Legendre points, then Golub-Welsch), with M chosen per cohort by the checked ladder (sraging.engine.mixture: |l(M) - l(next rung)| < 0.05 nats, cap 192, HET_UNCONVERGED otherwise). 'normal_frac_sd' stays selectable by name, byte for byte; a spread given as v without the definition's name is refused (OD-8)"
 source = "spec 004 FR-001, FR-002 (Naveh, Da = (a), 2026-10-28); research R1-R3; docs/planning/het_tradeoff/NOTE.md; contracts/register-and-panel.md §1"
-downstream = ["spec 006"]
+downstream = ["spec 007b (007b-full-process): measured where its capability lands, heterogeneity as a gated calibrator version; spec 006b's profile_engine@1.0.0 refuses heterogeneity by name"]
 regression_test = "tests/unit/engine/test_quadrature.py::test_default_is_truncated_normal"
 
 [divergence.impact]
 measured_here = "results/d401_004.json (phase d401, T054): l(truncated_normal, sd 0.2, checked M 25-57) - l(normal_frac_sd, v 0.2, M 7) on spec 002's 4 heterogeneous T1 cohorts (xc, n 1,000 and 10,000) x 5 theta. Nearly all of it is M = 7's error, not the definition: a dev check (not an acceptance run, 2026-10-29) put normal_frac_sd at M 31, 64 and 128 within 0.012 nats of truncated_normal's checked value at the truth and at eta x 1.5 on het-k0.01-p00-c0-s0 and c1-s0, where P(s <= 0) = 3e-7"
 dloglik = "per cohort at fixed theta (results/d401_004.json#cohorts): truth +10.3 and +12.5 nats (n 1,000), +145 and +161 (n 10,000); beta x 1.5 +11.6 to +150; epsilon x 1.5 +0.1 to +43; eta x 1.5 +15,156 and +18,522 (n 1,000), +136,099 and +196,269 (n 10,000), where M = 7's nodes leave late deaths on the -700 floor; eta x 10: 0 (every death on the floor under both)"
-dtheta_dex = "none: no calibrator consumes engine heterogeneity until spec 006"
-claim_shape_changes = "none: no calibrator consumes engine heterogeneity until spec 006"
+dtheta_dex = "none: no calibrator consumes engine heterogeneity until spec 007b (007b-full-process: heterogeneity as a gated calibrator version)"
+claim_shape_changes = "none: no calibrator consumes engine heterogeneity until spec 007b (007b-full-process: heterogeneity as a gated calibrator version)"
 
 [[divergence]]
 id = "D-402"

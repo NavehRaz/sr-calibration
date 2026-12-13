@@ -11,14 +11,18 @@ by name ([Choosing a calibrator](#choosing-a-calibrator), with the default's sta
 
 What it does **not** do yet: external hazard (other than `profile_jax2_h`'s constant one), heterogeneous
 fits (spec 004 added heterogeneous evaluation and the Langevin sampler), fitting xc ≠ 1, interventions, MCMC
-([spec 001, "Not Covered"](specs/001-reference-fit/spec.md)); life and census tables and census-to-individual
-conversion and the QA screen ([spec 005, "Not Covered"](specs/005-data-plots-cli/spec.md));
-fitting per-individual entry ages ([spec 006, "Not Covered"](specs/006-calibrator-capabilities/spec.md)) and a
+(spec 001's "Not Covered"); life and census tables and census-to-individual
+conversion and the QA screen (spec 005's "Not Covered");
+fitting per-individual entry ages (spec 006's "Not Covered") and a
 validated leverage check for `profile_v033` (it runs since spec 006 but failed its validation; see the
 [worked example](#worked-example)). Known defects of
 v0.3.3 are kept on purpose and listed in the [divergence register](divergences/register.toml).
 
 ## Install (from a fresh clone)
+
+**To use sraging**, install it from the public release `NavehRaz/sr-calibration` (where it ships as
+`components/sraging/`) and follow the user guide: [install](docs/user/install.md), then the [tutorial](docs/user/tutorial.md).
+The rest of this section is the development route.
 
 You need macOS or Linux, [uv](https://docs.astral.sh/uv/) and Python 3.14.
 
@@ -158,8 +162,8 @@ The printout gains a `window:` line. `diagnostics["window"]` records `window_giv
   W and H; `fit-cohort` does so before it reads the CSV.
 
 **What spec 006's gate showed.** The cells are generated cohorts of the benchmark's library v6, with known truth
-(`tests/acceptance/results/`; counts the records hold only as lists are in
-`specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json`, built from them by the script beside it).
+(`tests/acceptance/results/`; counts the records hold only as lists were counted from them by a script in spec 006's
+design records, not released). <!-- evidence: specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json -->
 A1 and A2 split the window arm at n = 25,000. That split is the panel's, set before the run, not a measured change.
 
 - **A1**, gated: <!-- verify:tests/acceptance/results/a1_006.json:n_cohorts:d -->196<!-- /verify --> cohorts with n < 25,000, <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:truncation.a1_synthetic.eta.n_cohorts:d -->112<!-- /verify --> at SR parameter grids and <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:truncation.n_a1_real:d -->84<!-- /verify --> planted at real life tables
@@ -239,7 +243,7 @@ That count passes the collapse rule (cut <!-- verify:tests/acceptance/results/a2
   on an <!-- verify:tests/acceptance/results/gate_006/a2/window-real-Sweden_M_1910_hetro-c1-s1.json:cpu_model: -->AMD EPYC 9754 128-Core Processor<!-- /verify -->. A Mac refit of it found a θ̂ <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:host.mac_minus_wexac_loglik:.3f -->0.047<!-- /verify --> nats better, with η <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:host.eta_pc_apart:.0f -->5<!-- /verify --> % and κ
   <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:host.kappa_ratio:.0f -->5<!-- /verify -->× apart, both inside WEXAC's claims, and κ ≪ 1 on both (<!-- verify:specs/006-calibrator-capabilities/review/evidence/r4_refits_006.json:refits.window-real-Sweden_M_1910_hetro-c1-s1.wexac_theta.kappa:.2g -->0.0028<!-- /verify --> on WEXAC, <!-- verify:specs/006-calibrator-capabilities/review/evidence/r4_refits_006.json:refits.window-real-Sweden_M_1910_hetro-c1-s1.mac_theta.kappa:.2g -->0.014<!-- /verify --> on the Mac: saturated removal).
   The Mac refits behind the R-4 decisions, one per cell, all found a θ̂ inside WEXAC's claims (<!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:host.refits_inside_wexac_claims:d -->3<!-- /verify --> of <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:host.n_refits:d -->3<!-- /verify -->; their
-  own claims were not recorded; `specs/006-calibrator-capabilities/review/evidence/r4_refits_006.json`).
+  own claims were not recorded) <!-- evidence: specs/006-calibrator-capabilities/review/evidence/r4_refits_006.json -->.
   On a human life table, compare claims across machines, not θ̂.
 - **Leverage.** The check raised no flag on the <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:leverage.assessed_total:d -->209<!-- /verify --> fits it assessed (flags: <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:leverage.flags_total:d -->0<!-- /verify -->; <!-- verify:specs/006-calibrator-capabilities/review/evidence/windows_counts_006.json:leverage.slides_total:d -->52<!-- /verify --> of them were flat-valley
   slides), so it raised no false flag. It was not tested for detection on windows: no case was planted.
@@ -286,8 +290,7 @@ compared. Within one run every worker is a local process on the same machine. Ac
 tolerance, not bit for bit: the same in-process fits were bit-identical on two WEXAC CPU models (EPYC 9754 and 9634,
 three cohorts) and differed on a third (EPYC 7552, pilot P1): θ̂ by <!-- verify:specs/005-data-plots-cli/review/evidence/crossnode_005.json:pairs.epyc7552_vs_epyc9634.theta_max_rel:.1e -->7.2e-10<!-- /verify -->
 relative, the log-likelihood by <!-- verify:specs/005-data-plots-cli/review/evidence/crossnode_005.json:pairs.epyc7552_vs_epyc9634.loglik_abs:.1e -->2.2e-11<!-- /verify -->, and a claim end by
-<!-- verify:specs/005-data-plots-cli/review/evidence/crossnode_005.json:pairs.epyc7552_vs_epyc9634.claim_end_max_rel:.1e -->2.9e-05<!-- /verify --> relative (`review/evidence/crossnode_005.json` in
-`specs/005-data-plots-cli/`). On a Mac, worker invariance is tested only with the unit tests' stand-in calibrator. The
+<!-- verify:specs/005-data-plots-cli/review/evidence/crossnode_005.json:pairs.epyc7552_vs_epyc9634.claim_end_max_rel:.1e -->2.9e-05<!-- /verify --> relative (spec 005's design records, not released). On a Mac, worker invariance is tested only with the unit tests' stand-in calibrator. The
 worker count is recorded as provenance only.
 
 ## Reading the result
@@ -427,7 +430,7 @@ How to read it:
 
 ## Choosing a calibrator
 
-Four calibrators fit the same model. Choose one with `--calibrator NAME` (Python: `calibrator="NAME"`):
+Five calibrators fit the same model. Choose one with `--calibrator NAME` (Python: `calibrator="NAME"`):
 
 | Calibrator | What it is | For |
 |---|---|---|
@@ -435,6 +438,7 @@ Four calibrators fit the same model. Choose one with `--calibrator NAME` (Python
 | `profile_jax2` (the default) | `mle_profile_jax2` 1.0.1, the benchmark's successor (frozen at tag `mle_profile_jax2-1.0.1`, commit 6884fc8), ported bit for bit. It fixes registered defects of v0.3.3: wrong-basin optima on large, sharp cohorts (a smaller stale gap remains, below), early deaths scored by round-off, the censor-tie bias where its relabel fires, and claims that exclude points the fit itself evaluated. 1.0.1 adds a finer time step on sharp cohorts (below) and records jax2's `diagnostics["estimate"]`. It also gives combination claims (below). `profile_jax2@1.0.0` selects the previous version, unchanged | a cohort without external mortality |
 | `profile_jax2_h` | the same, with a constant external hazard h fitted beside the four SR parameters: the survival is the SR survival times e^(−h t). h is reported as a nuisance, not as a claim. Version 1.0.1 is usable, opt-in, and every fit carries a `note:` of its known limit on sharp hazard data (below). `profile_jax2_h@1.0.0` is not usable: the jax2 session reports it not validated on library v5, and sraging warns (`H_NOT_USABLE`) | a cohort with deaths not caused by ageing (accidents, infection) at a roughly constant rate |
 | `profile_jax2_w` | `profile_jax2` 1.0.1 conditioned on survival to the window's start, with h = 0 (version 1.0.1+w1; sraging's composition of jax2 1.0.1 with its window switch on, never run by jax2). Without a window it equals `profile_jax2` 1.0.1 float for float. Gated on windowed data in spec 006. At any n, read an upper end labelled box-limited or 'edge not found' as 'at least this'; it warns `W_LARGE_N` at 25,000 rows or more, the panel's split ([Fit a time range](#fit-a-time-range)) | a cohort observed over part of life (a time range), without external mortality |
+| `profile_engine` | sraging's own profile estimator, written on its engine, in J's configuration: J's grid, stages and four claims, with θ̂ moved to the best point the fit evaluated. Opt-in, by name (spec 006b, after its gate G3); no combination claims and no censor-tie relabel. [Below](#profile_engine-opt-in-spec-006b) | δ-recorded cohorts without censoring, a window or external deaths, like G3's (pure synthetic, medium), when you need the fit's own record; not for censored cohorts |
 
 **The default is `profile_jax2` 1.0.1** (spec 003g; Naveh's yes on 2026-10-28, after its gate). The benchmark moved its
 reference to jax2 1.0.0 on library v5 on 2026-10-13, and to 1.0.1 on library v6 on 2026-10-27 (tester f5dcc742). Spec
@@ -517,7 +521,7 @@ the survival fall to 0 past the mean, so each later death scores the −700 floo
 issue 13). 1.0.1 shrinks the time step wherever the binning-corrected coefficient of variation CV_c is below 0.05
 (`DT_RULE`). On the benchmark's library v6, <!-- verify:tests/acceptance/results/census_003b.json:in_scope.sraging.J:d -->290<!-- /verify --> of <!-- verify:tests/acceptance/results/census_003b.json:views.J:, -->2,408<!-- /verify --> cohorts are in that scope
 (`tests/acceptance/results/census_003b.json`); <!-- verify:specs/003b-jax2-101-port/review/evidence/census_scope.json:windowed:d -->52<!-- /verify --> of them are windowed
-(`specs/003b-jax2-101-port/review/evidence/census_scope.json`); spec 006 did not test `profile_jax2_w` on them.
+(spec 003b's records) <!-- evidence: specs/003b-jax2-101-port/review/evidence/census_scope.json -->; spec 006 did not test `profile_jax2_w` on them.
 Such fits cost much more: a full fit of a
 10,000-individual cohort in scope took <!-- verify:tests/acceptance/results/parity_003b.json:rows[10].port_cpu_s:,.0f -->19,654<!-- /verify --> CPU-seconds on this Mac, against <!-- verify:tests/acceptance/results/parity_003b.json:rows[8].port_cpu_s:,.0f -->1,850<!-- /verify --> for a
 full fit of a 10,000-individual cohort outside it (`parity_003b.json`), both without combination claims; with the
@@ -548,8 +552,8 @@ tested on:
   refit gains <!-- verify:tests/acceptance/results/itp_003b.json:delta_total:.2f -->5.42<!-- /verify --> nats, and the
   check cost <!-- verify:tests/acceptance/results/itp_003b.json:fits.ITP+age0.leverage.cost.share_of_fit:.0% -->3%<!-- /verify --> of that fit. Its refit equals 1.0.1's own fit of the cohort without that death
   (`tests/acceptance/results/itp_003b.json`).
-- **Nulls and planted outliers, pre-registered** (spec 003b, on 1.0.1, `tests/acceptance/results/ac11_003b.json`, read in
-  `specs/003b-jax2-101-port/review/evidence/ac11_reading.json`). No flag on <!-- verify:tests/acceptance/results/ac11_003b.json:nulls.held_out.per_set.all4.n:d -->12<!-- /verify --> held-out library
+- **Nulls and planted outliers, pre-registered** (spec 003b, on 1.0.1, `tests/acceptance/results/ac11_003b.json`)
+  <!-- evidence: specs/003b-jax2-101-port/review/evidence/ac11_reading.json -->. No flag on <!-- verify:tests/acceptance/results/ac11_003b.json:nulls.held_out.per_set.all4.n:d -->12<!-- /verify --> held-out library
   cohorts of 1,000 individuals (95 % upper bound <!-- verify:tests/acceptance/results/ac11_003b.json:nulls.held_out.per_set.all4.wilson[1]:.2f -->0.24<!-- /verify -->), on
   <!-- verify:tests/acceptance/results/ac11_003b.json:nulls.small_n.per_set.all4.n:d -->47<!-- /verify --> cohorts of 150 (<!-- verify:tests/acceptance/results/ac11_003b.json:nulls.small_n.per_set.all4.wilson[1]:.3f -->0.076<!-- /verify -->) or on
   <!-- verify:tests/acceptance/results/ac11_003b.json:nulls.twins.per_set.all4.n:d -->18<!-- /verify --> generated cohorts (<!-- verify:tests/acceptance/results/ac11_003b.json:nulls.twins.per_set.all4.wilson[1]:.2f -->0.18<!-- /verify -->). These cohorts sit where removal
@@ -576,7 +580,7 @@ tested on:
   <!-- verify:tests/acceptance/results/panel_003f.json:overhead.max:.0% -->27%<!-- /verify --> to a fit.
 - **g0**, recorded beside each drop, is the gain the same optimizer makes started at θ̂ on the full data. It was 0 on
   all <!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:n:d -->8<!-- /verify --> of 003b's pilot fits, because the estimator's own L-BFGS-B stopped at its first line search without a step
-  (<!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:abnormal_at_nit0:d -->8<!-- /verify --> of <!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:n:d -->8<!-- /verify -->, `specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json`): on ITP at a gradient norm of
+  (<!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:abnormal_at_nit0:d -->8<!-- /verify --> of <!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:n:d -->8<!-- /verify -->) <!-- evidence: specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json -->: on ITP at a gradient norm of
   <!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:itp_grad_norm:.2g -->0.0018<!-- /verify --> (the optimiser stopped at θ̂), on the human cohorts at <!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:human_grad_norm_range[0]:.0f -->10<!-- /verify -->–<!-- verify:specs/003b-jax2-101-port/review/evidence/pilot_lnsrch.json:human_grad_norm_range[1]:.0f -->642<!-- /verify --> (the optimiser could not
   move from θ̂, β at or near its box). So g0 cannot fail where it matters. On such human cohorts the label is `not_assessed` (next),
   not `no_flag`: the check could not see. There its two refits disagreed by up to
@@ -677,7 +681,7 @@ How to read it, beside the v0.3.3 fit above:
 on the pure cohorts of its J-MED set, where closed coverage did not change (η <!-- verify:specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json:section4_j_med_coverage.eta_covered:d -->44<!-- /verify --> and ε <!-- verify:specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json:section4_j_med_coverage.eps_covered:d -->45<!-- /verify -->
 of <!-- verify:specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json:section4_j_med_coverage.n:d -->48<!-- /verify -->; handoff §4). Censored, hazard and human coverage were not re-measured for 1.0.1, whose profile stage
 can move an end (the example above), so read what follows as 1.0.0's. The benchmark's validation of 1.0.0
-(`specs/003-calibrator/review/evidence/jax2_reference_notes.json`, from its reports) found:
+(from its reports) <!-- evidence: specs/003-calibrator/review/evidence/jax2_reference_notes.json --> found:
 
 - **95 % intervals cover a little less than 95 %**, even when the model is right: on valid pure cohorts the
   closed η intervals covered the truth <!-- verify:specs/003-calibrator/review/evidence/jax2_reference_notes.json:coverage_valid_pure_closed.eta:.3f -->0.892<!-- /verify --> of the time and ε <!-- verify:specs/003-calibrator/review/evidence/jax2_reference_notes.json:coverage_valid_pure_closed.epsilon:.3f -->0.909<!-- /verify --> (v0.3.3:
@@ -702,8 +706,8 @@ can move an end (the example above), so read what follows as 1.0.0's. The benchm
 - **Results depend on the machine**, as for v0.3.3: the benchmark's 1.0.0 claims differ between this Mac and
   its Linux cluster on <!-- verify:specs/003-calibrator/review/evidence/jax2_reference_notes.json:hosts.cohorts_differ:d -->17<!-- /verify --> of <!-- verify:specs/003-calibrator/review/evidence/jax2_reference_notes.json:hosts.cohorts:d -->17<!-- /verify --> cohorts compared, and <!-- verify:specs/003-calibrator/review/evidence/jax2_reference_notes.json:hosts.human_shape_changes:d -->3<!-- /verify --> of <!-- verify:specs/003-calibrator/review/evidence/jax2_reference_notes.json:hosts.human_records:d -->4<!-- /verify --> human records change shape.
 
-**1.0.1's known limits**, as jax2's handoff lists them (§6; the numbers are copied, with their lines, into
-`specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json`):
+**1.0.1's known limits**, as jax2's handoff lists them (§6; the numbers are copied, with their lines, into spec 003b's records)
+<!-- evidence: specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json -->:
 
 - **Human claims depend on the CPU** (issue 1): on human cohorts whose ends sit at the box, the same code and data on
   another CPU model flipped η's shape on <!-- verify:specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json:issues.1_host_dependent_human_claims.eta_flips:d -->4<!-- /verify -->, β's on <!-- verify:specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json:issues.1_host_dependent_human_claims.beta_flips:d -->3<!-- /verify --> and ε's on
@@ -732,6 +736,257 @@ can move an end (the example above), so read what follows as 1.0.0's. The benchm
   about <!-- verify:specs/003b-jax2-101-port/review/evidence/jax2_101_limits.json:issues.17_dt_rule_claim_limits.ulp_discontinuity_nats:g -->1<!-- /verify --> nat (issue 17c).
 - **`DT_RULE`'s own limits** (issue 17): the remaining grid error at the profile edges on sharp cohorts of ~10,000 is
   not measured, the scope's edge cases are in scope but untested, and nothing is claimed for CV_c ≥ 0.05.
+
+### `profile_engine` (opt-in, spec 006b)
+
+`profile_engine@1.0.0` is sraging's own profile-likelihood estimator, written on its engine rather than ported. In its
+J configuration it reproduces J's grid (the policy "jax2-1.0.1"), J's stages (the basin re-fit, the inner polish, the
+bracket bisection and the widening) and J's four per-parameter claims with J's labels, on the engine's own time march.
+It differs from J by design in four places:
+- re-centring;
+- the archive the widening reads;
+- the log-likelihood at θ̂'s exact log-parameters;
+- censor ties (below).
+
+It is registered by name and is never the default: `--calibrator profile_engine` (Python:
+`calibrator="profile_engine"`). It refuses by name:
+- a window (naming `profile_jax2_w` and `profile_jax2_h`);
+- an external hazard (naming `profile_jax2_h`);
+- heterogeneity (PHASE_PLAN row 007b);
+- entry ages and a per-row δ;
+- `SRK_DT_CEILING` set in the environment.
+
+**When to use it rather than J.** Use `profile_jax2`, the default, for results. On the cohorts G3 compared it gives the
+same four claims, plus the combination claims (η/ε, r̄/η), and on those cohorts removal can be read only from the
+combinations: no raw-β claim had an upper end set by the data. All
+<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.box_limited.beta.closed:d -->44<!-- /verify -->
+closed β claims and all
+<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.box_limited.beta_upper_bounds.n:d -->34<!-- /verify -->
+β upper bounds end at the κ box. Use `profile_engine` when you need one of these:
+
+- **The fit's own record**: the profile nodes with their full log-parameters, the κ ends as walk nodes, and a
+  `mechanisms:` line in the summary (re-fit, re-centring, inner polish, bisection, widening, Nelder–Mead fallbacks).
+- **The log-likelihood at θ̂'s exact log-parameters.** J's θ̂ carries none (issue 17c, above).
+- **θ̂ printed at the best point the fit evaluated.** When the fit has evaluated a point more than 0.01 nats above θ̂,
+  the engine moves θ̂ there (re-centring). J records the same point as `diagnostics["estimate"]["best_point"]`: on
+  G3 the engine's re-centred θ̂ matched it to within
+  <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.max_dex_from_j_best.eta:.2f -->0.02<!-- /verify -->
+  dex in η and ε. **This is not a better estimate.**
+  - On <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.kappa_ge_1_after:d -->17<!-- /verify -->
+    of the <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.n_engine_moved:d -->22<!-- /verify -->
+    re-centred G3 cohorts it moved κ from the box's lower edge to κ ≥ 1, although every cohort was planted at κ ≤
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.truth_kappa[1]:g -->0.0316<!-- /verify -->: the far end of the flat β–κ ridge.
+  - It moved η by up to
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.max_dex_eta:.2f -->0.58<!-- /verify -->
+    dex and ε by up to
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.max_dex_epsilon:.2f -->0.64<!-- /verify -->,
+    for gains of at most
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.gain_max_nats:.1f -->1.2<!-- /verify -->
+    nats.
+  - η ended further from the truth on
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.eta_further_from_truth:d -->14<!-- /verify -->
+    of them.
+
+  Report the claims, not θ̂.
+
+**What it costs.** On G3's cohorts the fit alone took a median of
+<!-- verify:tests/acceptance/results/g3_006b.json:report.cpu.r.median:.2f -->1.58<!-- /verify -->× J's stored CPU time
+(<!-- verify:tests/acceptance/results/g3_006b.json:report.cpu.r.min:.2f -->1.07<!-- /verify -->× to
+<!-- verify:tests/acceptance/results/g3_006b.json:report.cpu.r.max:.2f -->2.50<!-- /verify -->×). J's CPU time was
+measured on jax2's hosts, so this ratio mixes hosts. With the leverage check, the median is
+<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.cost.call_over_j_median:.2f -->1.92<!-- /verify -->×,
+or <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.cost.fit_cpu_s_median:,.0f -->1,265<!-- /verify -->
+WEXAC CPU-seconds per fit. Sharp cohorts were not timed. Like `profile_v033`, it gives no combination claims: a summary
+prints `note: … profile_engine gives none`, and `--combinations` and `--no-combinations` are ignored with a note.
+
+**What G1, G2 and G3 showed** (spec 006b; each gate's rules were committed before its run,
+`tests/acceptance/rules_006b.toml`):
+
+- **G1: the engine's walker reproduces v0.3.3's walk.** In the v033 configuration it equals `profile_v033` byte for
+  byte (status, θ̂, log-likelihood, claims and grid) on
+  <!-- verify:tests/acceptance/results/g1_006b.json:n_equal:d -->40<!-- /verify --> of
+  <!-- verify:tests/acceptance/results/g1_006b.json:n_cohorts:d -->40<!-- /verify --> cohorts of spec 001's panel,
+  each pair run side by side on WEXAC (`g1_006b.json`, at
+  <!-- verify:tests/acceptance/results/g1_006b.json:head:.7 -->d929700<!-- /verify -->). The v033 configuration is not
+  a registered name; it checks that the walker is a faithful port.
+  - The walker changed after G1, for the joint path (gated off on the one-cohort map) and an unreachable branch.
+  - G1 re-ran at the final source head: <!-- verify:tests/acceptance/results/g1_rerun_006b.json:n_equal:d -->40<!-- /verify --> of <!-- verify:tests/acceptance/results/g1_rerun_006b.json:n_cohorts:d -->40<!-- /verify --> equal, side by side on
+    WEXAC (`g1_rerun_006b.json`, at <!-- verify:tests/acceptance/results/g1_rerun_006b.json:head:.7 -->bf9465d<!-- /verify -->).
+- **G2: what v0.3.3's numerics cost a fit** (register D-004). Both arms run the same walker (the v033 configuration);
+  they differ only in the likelihood's numerics: v0.3.3's (v033) or the engine's (v1).
+  - **The census.** A fit-free census evaluated v1 − v033 at J's θ̂ and claim-extent points, and at v0.3.3's walk
+    nodes on spec 001's panel. It turned each difference into an estimated end move (2·spread·w/7.68 dex, which
+    assumes a quadratic profile in one basin). The estimate selects cohorts; it does not bound a fit (below).
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:census.n_above_cut:d -->22<!-- /verify -->
+    cohorts were above 0.0049 dex, all human life tables
+    (<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:census.n_above_cut_fittable:d -->21<!-- /verify -->
+    fittable).
+  - **Spec 001's panel (G2a: its 40 cohorts at v1, against G1's v033 run).**
+    - On the
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:census.g1_walk.n_nonhuman:d -->38<!-- /verify -->
+      non-human cohorts the numerics differ by at most
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:census.g1_walk.nonhuman_max_abs_delta_nats:.0e -->6e-08<!-- /verify -->
+      nats at v0.3.3's walk nodes, so their result is labelled
+      "<!-- verify:tests/acceptance/results/g2a_006b.json:label:s -->path noise under a 1e-10-nat perturbation<!-- /verify -->".
+      On the <!-- verify:tests/acceptance/results/g2a_006b.json:n_attributable:d -->25<!-- /verify --> cohorts
+      stale in neither arm, 0 of
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.eta.n_ends:d -->50<!-- /verify -->
+      η and 0 of
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.epsilon.n_ends:d -->50<!-- /verify -->
+      ε ends moved more than 0.0049 dex (largest
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.eta.max_dex:.4f -->0.0028<!-- /verify -->).
+      β moved
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.beta.n_above_0p0049:d -->4<!-- /verify -->
+      of its
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.beta.n_ends:d -->31<!-- /verify -->
+      ends beyond 0.0049 dex (largest
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.beta.max_dex:.3f -->0.040<!-- /verify -->),
+      and κ <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.kappa.n_above_0p01:d -->3<!-- /verify -->
+      of its <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.attributable_ends.kappa.n_ends:d -->4<!-- /verify -->
+      beyond 0.01: flat directions.
+    - Dropping stale cohorts drops the movers by construction, so the equal case G3 was judged against counts them:
+      <!-- verify:tests/acceptance/results/stored_006b.json:precondition.n_ends:d -->132<!-- /verify --> η and ε ends on
+      the <!-- verify:tests/acceptance/results/stored_006b.json:precondition.n_cohorts:d -->33<!-- /verify --> pure
+      synthetic cohorts, a share of
+      <!-- verify:tests/acceptance/results/stored_006b.json:precondition.share:.3f -->0.015<!-- /verify --> (upper 95 %
+      <!-- verify:tests/acceptance/results/stored_006b.json:precondition.upper95:.3f -->0.042<!-- /verify -->;
+      `stored_006b.json`). On all 40,
+      <!-- verify:tests/acceptance/results/g2a_006b.json:share_all_cohorts.k:d -->8<!-- /verify --> of
+      <!-- verify:tests/acceptance/results/g2a_006b.json:share_all_cohorts.n:d -->155<!-- /verify --> moved.
+    - On the panel's 2 human life tables the numerics differ by up to
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:census.g1_walk.human_max_abs_delta_nats[1]:,.0f -->1,984<!-- /verify -->
+      nats at those nodes, and v0.3.3's numerics changed the basin. θ̂ sat
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.human[0].v033_gap_nats:,.0f -->4,781<!-- /verify -->
+      and <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.human[1].v033_gap_nats:,.0f -->5,194<!-- /verify -->
+      nats below a point its own walk evaluated, against
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.human[0].v1_gap_nats:.2f -->0.04<!-- /verify -->
+      and <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2a.human[1].v1_gap_nats:.2f -->0.63<!-- /verify -->
+      at v1.
+  - **The census's human life tables (G2b).** The
+    <!-- verify:tests/acceptance/results/g2b_006b.json:n_cohorts:d -->10<!-- /verify --> with the largest estimates
+    were fitted at both numerics (`g2b_006b.json`; in its records the v033 arm is keyed `"J"`).
+    - On <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.basin.n:d -->7<!-- /verify -->,
+      v0.3.3's numerics left θ̂
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.basin.v033_gap_min:,.0f -->2,268<!-- /verify -->
+      to <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.basin.v033_gap_max:,.0f -->6,722<!-- /verify -->
+      nats below a point its own walk evaluated: a wrong basin. v1's θ̂ was within
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.basin.v1_gap_max:.2f -->1.03<!-- /verify -->
+      nats of its own.
+    - No Δθ̂ is attributed on a stale fit (FR-020), so these
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.basin.dtheta_dex_min:.1f -->3.4<!-- /verify -->–<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.basin.dtheta_dex_max:.1f -->5.8<!-- /verify -->-dex
+      moves are recorded as basin changes.
+    - On <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.both_stale.n:d -->2<!-- /verify -->
+      more, both arms were stale by
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.both_stale.gap_min:.2f -->0.10<!-- /verify -->–<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.both_stale.gap_max:.2f -->0.44<!-- /verify -->
+      nats.
+    - On the one attributable cohort,
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.attributable[0].cohort:s -->pure-real-Denmark_M_1900_homo-c0-s0<!-- /verify -->,
+      v1 moved θ̂ by
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.attributable[0].dtheta_dex.eta:.3f -->-0.024<!-- /verify -->
+      dex in η and
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.attributable[0].dtheta_dex.kappa:+.2f -->+0.11<!-- /verify -->
+      in κ. η's and ε's closed claims became lower bounds, under a census estimate of
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g2b.attributable[0].census_estimate_dex:.3f -->0.019<!-- /verify -->
+      dex.
+- **G3: the J configuration against J's stored claims**, on the
+  <!-- verify:tests/acceptance/results/g3_006b.json:n_cohorts:d -->85<!-- /verify --> medium pure benchmark cohorts:
+  the pure cohorts of the leading block of library v6's `main` group (the panel in `rules_006b.toml`), none from its
+  sharp group. They are synthetic and uncensored, with no hazard or heterogeneity: n of
+  <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.n_values[0]:,d -->1,000<!-- /verify --> (<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.count_by_n[0]:d -->43<!-- /verify --> cohorts) or
+  <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.n_values[1]:,d -->10,000<!-- /verify --> (<!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.count_by_n[1]:d -->42<!-- /verify -->), all planted at κ of
+  <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.truth_kappa[0]:g -->0.01<!-- /verify --> or <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.scope.truth_kappa[1]:g -->0.0316<!-- /verify -->. All eight rules
+  passed (`g3_006b.json`; the rules were frozen with Naveh's OK on 2026-11-22):
+  - **Interval ends.** <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.n_moved:d -->16<!-- /verify -->
+    of <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.n_ends:d -->338<!-- /verify --> η and ε ends moved
+    more than 0.0049 dex (share <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.share:.3f -->0.047<!-- /verify -->,
+    upper 95 % <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.upper95:.3f -->0.074<!-- /verify -->;
+    the rule allows 0.12). That is about three times G2a's pure path noise (0.015, above). None moved more than 0.1
+    dex (the largest <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.max_dex:.3f -->0.097<!-- /verify -->).
+    Of β's <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.beta.n_ends:d -->128<!-- /verify --> ends,
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-E.beta.n_moved:d -->4<!-- /verify --> moved more than
+    0.01 dex (the rule allows a share of 0.20).
+  - **Claims.** No claim changed shape
+    (<!-- verify:tests/acceptance/results/g3_006b.json:score.R-K.changes:d -->0<!-- /verify --> of
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-K.n_claims:d -->340<!-- /verify -->), and no cohort gained
+    or lost a coverage hit. The median width ratio to J is
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-W.params.eta.median_ratio:.3f -->1.000<!-- /verify -->
+    for η, β and ε. The engine declines no claim J makes.
+  - **Coverage, the same as J's cohort for cohort** (reported, not gated):
+    - Closed η intervals covered the truth on
+      <!-- verify:tests/acceptance/results/g3_006b.json:report.coverage.eta.engine.hits:d -->80<!-- /verify --> of
+      <!-- verify:tests/acceptance/results/g3_006b.json:report.coverage.eta.engine.n:d -->84<!-- /verify --> and ε on
+      <!-- verify:tests/acceptance/results/g3_006b.json:report.coverage.epsilon.engine.hits:d -->81<!-- /verify --> of
+      <!-- verify:tests/acceptance/results/g3_006b.json:report.coverage.epsilon.engine.n:d -->84<!-- /verify -->.
+      Their median widths are
+      <!-- verify:tests/acceptance/results/g3_006b.json:score.R-W.params.eta.engine_median_dex:.2f -->0.38<!-- /verify -->
+      and <!-- verify:tests/acceptance/results/g3_006b.json:score.R-W.params.epsilon.engine_median_dex:.2f -->0.43<!-- /verify -->
+      dex, against the data-ignoring null's
+      <!-- verify:tests/acceptance/results/g3_006b.json:score.R-W.params.eta.null_median_dex:.0f -->15<!-- /verify -->,
+      which covers all 85.
+    - On <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.box_limited.eta.box_limited:d -->29<!-- /verify -->
+      of those η claims and
+      <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.box_limited.epsilon.box_limited:d -->17<!-- /verify -->
+      of the ε claims, the upper end is a box's, not the data's. The claim's label says so.
+    - Every closed β claim's upper end is the κ box's, and its label says to read it as a lower bound. As a lower
+      bound it held on
+      <!-- verify:tests/acceptance/results/g3_006b.json:report.coverage.beta.engine.hits:d -->42<!-- /verify --> of
+      <!-- verify:tests/acceptance/results/g3_006b.json:report.coverage.beta.engine.n:d -->44<!-- /verify -->.
+    - κ has no claim on any of the 85, by either side, so G3 tests no κ claim.
+  - **The optimum.** θ̂'s log-likelihood is at most
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-L.worst_nats:.4f -->0.0098<!-- /verify --> nats below
+    the best point in J's record. No truth beats θ̂: the largest ll(truth) − ll(θ̂) is
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-T.worst_nats:.2f -->-0.12<!-- /verify --> nats.
+  - **Re-centring.** J's θ̂ sat more than 0.01 nats below its own best point on
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.n_j_gap_above_0p01:d -->23<!-- /verify -->
+    cohorts (by up to
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.j_gap_max:.1f -->1.2<!-- /verify -->
+    nats). The engine re-centred on
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.recentring.n_both:d -->22<!-- /verify -->
+    of them. On the other,
+    <!-- verify:tests/acceptance/results/g3_006b.json:report.recentring.j_only[0]:s -->pure-k0.01-p17-c0-s1<!-- /verify -->,
+    its MLE stage landed on J's best point directly. What the move does to θ̂ is under "When to use it", above.
+  - **Stages.** Where J's record shows a stage fired, the engine's fired too: bisection on
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-S.stages.bisect.n_engine_fired:d -->22<!-- /verify -->
+    of <!-- verify:tests/acceptance/results/g3_006b.json:score.R-S.stages.bisect.n_j_fired:d -->25<!-- /verify -->
+    cohorts, inner polish on
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-S.stages.inner_polish.n_engine_fired:d -->38<!-- /verify -->
+    of <!-- verify:tests/acceptance/results/g3_006b.json:score.R-S.stages.inner_polish.n_j_fired:d -->44<!-- /verify -->,
+    widening on
+    <!-- verify:tests/acceptance/results/g3_006b.json:score.R-S.stages.widen.n_engine_fired:d -->11<!-- /verify -->
+    of <!-- verify:tests/acceptance/results/g3_006b.json:score.R-S.stages.widen.n_j_fired:d -->12<!-- /verify -->.
+    The basin re-fit fired on
+    <!-- verify:specs/006b-profile-1-0/review/evidence/readme_006b.json:g3.refit_fired:d -->0<!-- /verify --> of
+    them; its only fit-level test is PC1, in the v033 configuration.
+  - **The leverage check** runs on the engine's own objective. On G3's synthetic cohorts it flagged
+    <!-- verify:tests/acceptance/results/g3_006b.json:report.leverage.flags:d -->0<!-- /verify --> of the
+    <!-- verify:tests/acceptance/results/g3_006b.json:report.leverage.n:d -->85<!-- /verify --> fits, as 003f's null
+    flagged <!-- verify:tests/acceptance/results/g3_006b.json:report.leverage.null_003f.median_drops.flags:d -->0<!-- /verify -->
+    of <!-- verify:tests/acceptance/results/g3_006b.json:report.leverage.null_003f.median_drops.n:d -->26<!-- /verify -->,
+    so a flag carries no caveat. On the ITP example with an added age-0 death (PC2) its label is
+    `<!-- verify:tests/acceptance/results/pc2_006b.json:label:s -->flag<!-- /verify -->` (`pc2_006b.json`). On human
+    life tables it inherits `check_v033`'s R-9 limitation ([T-V033-LEV-HUMAN]); it has not been measured there at v1.
+  - G3's rows ran at code digest a0763b1e. The source changed after it (T043's registration, T044's docstrings and
+    an unreachable branch); the results test reviews each change.
+
+**What `profile_engine` does not do yet:**
+
+- **Combination claims** (η/ε, r̄/η and the others). The fit's archive keeps every point it evaluated, so a later
+  version can compute them without extra solves. A stored FitResult does not carry the archive and cannot gain them.
+- **The censor-tie relabel.** A death recorded at the end-of-follow-up censoring age is scored over its whole recording
+  bin, as v0.3.3 does (D-006; `CENSOR_TIE` warns), while J re-reads it as censored. That relabel is what lifts η's
+  coverage on censored cohorts (above). Use `profile_jax2` for censored cohorts.
+- **External hazard, a fit window and heterogeneity**: use `profile_jax2_h` or `profile_jax2_w`. Heterogeneity
+  belongs to row 007b.
+- **Treatment effects between cohorts** (spec 007). The walker fits several cohorts with shared, nuisance and fixed
+  coordinates (`sraging.inference`, tested on known answers), but in 006b this is an internal interface: no
+  calibrator name, no FitResult, no CLI. Its joint walk is tested only on a duplicate cohort and a disjoint pair; partial sharing across
+  cohorts of unequal size is untested.
+- **Cohorts unlike G3's** were not compared with J:
+  - censored (where the censor ties differ), sharp, human, hazard, windowed and exact-time cohorts;
+  - the basin re-fit, which human life tables rely on, has never fired in the J configuration (PC1 tests it in the
+    v033 configuration).
+  - On human life tables at n ≥ 25,000 the engine's time march and J's differ by a small amount per individual that is
+    not yet explained ([T-ENGINE-HUMAN-MARCH-GAP]); compare with J there only after it is.
 
 ## The likelihood engine
 
@@ -776,7 +1031,7 @@ The example's results:
   see spec 004's section below). On this
   cohort, at θ̂, M = 7 is 0.04 nats from M = 41 and M = 81, which agree to 4e-4. On lifetimes as tight as the
   score test's (cv ≈ 4 %), M = 11 was 3–7 nats off per 2,000 deaths, while M = 41 and M = 81 agreed
-  (`specs/002-fp-engine/review/evidence/mixture_M.json`).
+  <!-- evidence: specs/002-fp-engine/review/evidence/mixture_M.json -->.
 - **The model's survival** at 1,000 days is <!-- verify:examples/results/engine_example.json:curves.S[2]:.3f -->0.211<!-- /verify -->.
 
 Every result records its grid and its numerics:
@@ -845,8 +1100,8 @@ Its limits:
 - **The benchmark's planned CV labels** came from SRK's coarse grid. Judge a generated cohort's CV against
   `tests/acceptance/results/point_table_full_003d.json`.
 
-The full list of limits, with numbers, is in the hand-off message,
-[`docs/planning/handoff_2026-10-14_generator_to_tester.md`](docs/planning/handoff_2026-10-14_generator_to_tester.md).
+The full list of limits, with numbers, is in the generator's hand-off message to the lab benchmark (2026-10-14), a
+planning record that is not part of the release.
 
 ## Heterogeneity, the Langevin engine and `engine=` (spec 004)
 
@@ -930,7 +1185,7 @@ X = simulate(p, n=2_000, key=7, dt=0.125, wall="reflect", record_ages=[40.0, 80.
 ```
 
 On the example's `p` (the ITP fit, in days) both samples read clean at n = 25,000
-(`specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json`):
+<!-- evidence: specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json -->:
 - **The clamp at dt 0.03125:** KS D <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json:rows[4].ks_D:.4f -->0.0062<!-- /verify --> against crit <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json:rows[4].crit_95:.4f -->0.0086<!-- /verify -->,
   step bias b̂ <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json:rows[4].bias_at_dt:.4f -->0.0076<!-- /verify -->, in <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json:rows[4].cpu_s:.0f -->21<!-- /verify --> CPU-s.
 - **Reflect at dt 0.125:** D <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json:rows[3].ks_D:.4f -->0.0036<!-- /verify -->, b̂ <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clamp_vs_reflect.json:rows[3].bias_at_dt:.4f -->0.0046<!-- /verify -->, in
@@ -959,7 +1214,7 @@ On the example's `p` (the ITP fit, in days) both samples read clean at n = 25,00
   not clean (Naveh 2026-11-05). `clean` does not certify that the step is converged: the crit is wide at small n, and
   b̂ is not a bound. At n = 2,000 the clamp at dt 4.0 on the example's `p` passes the KS (D
   <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json:rows[2].ks_D:.3f -->0.029<!-- /verify --> against crit <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json:rows[2].crit_95:.3f -->0.030<!-- /verify -->) with b̂
-  <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json:rows[2].bias_at_dt:.3f -->0.109<!-- /verify -->, so its clean now reads <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json:rows[2].clean: -->False<!-- /verify --> (`specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json`). For a measured step,
+  <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json:rows[2].bias_at_dt:.3f -->0.109<!-- /verify -->, so its clean now reads <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json:rows[2].clean: -->False<!-- /verify --> <!-- evidence: specs/004-samplers/review/evidence/sr_naveh_004/clean_vs_bias.json -->. For a measured step,
   use the table below.
 - **The observation.** Ages are recorded by the generator's own transform: on the δ grid, with its censoring and its
   window.
@@ -1018,7 +1273,7 @@ How well it agrees with FP:
 - **S4 (HR-6):** KS against FP passes on all
   <!-- verify:tests/acceptance/results/s4_004.json:verdicts[0].n_valid:d -->46<!-- /verify --> clamp rows and all
   <!-- verify:tests/acceptance/results/s4_004.json:verdicts[1].n_valid:d -->8<!-- /verify --> reflect rows, each at its
-  frozen step (`specs/004-samplers/review/evidence/sr_naveh_004/s4_aggregate.json`).
+  frozen step <!-- evidence: specs/004-samplers/review/evidence/sr_naveh_004/s4_aggregate.json -->.
   - **Coverage.** <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s4_aggregate.json:walls.clamp.borrowed:d -->42<!-- /verify --> of the clamp rows (η, β, ε, κ, and xc at cv 0.1 and 0.3) ran
     at their preset's xc sd 0.2 step, borrowed. The homogeneous clamp is one row, <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s4_aggregate.json:walls.clamp.homogeneous[0]: -->Jack_Russell/v0/clamp<!-- /verify -->.
     The <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s4_aggregate.json:walls.reflect.rows:d -->8<!-- /verify --> reflect rows are each preset's homogeneous row and its xc sd 0.2 row: no
@@ -1043,7 +1298,7 @@ How well it agrees with FP:
   - **Its margins are gen-1's, not the Langevin's.** At S5's configuration gen-1's 161-node law is
     <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:kl_per_individual:.2e -->4.70e-06<!-- /verify --> nats per individual from the converged FP mixture,
     <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:kl_over_plant_pct:.0f -->25<!-- /verify --> % of the plant's KL. At the pooled n that allows a score offset of up to
-    about <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:max_offset_se:.1f -->2.3<!-- /verify --> SE, the size of the twin's (`specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json`). Inferred, not measured [I]:
+    about <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:max_offset_se:.1f -->2.3<!-- /verify --> SE, the size of the twin's <!-- evidence: specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json -->. Inferred, not measured [I]:
     through the score's local quadratic approximation (a shift grows like √KL), S5 separates the Langevin from gen-1
     only to about half the planted shift (√ of that KL ratio,
     <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:sqrt_kl_over_plant:.2f -->0.50<!-- /verify -->).
@@ -1105,7 +1360,7 @@ FP's likelihood and curves refuse it.
   from the converged one (amendment A9 (a)), well inside that cell's margin below its crit.
   This is the pre-declared re-run at fresh keys (amendment A9). The first run failed one cell (xc+η, D
   <!-- verify:specs/004-samplers/review/evidence/multi_004_first_252ad3a.json:cells[0].D:.4g -->0.01112<!-- /verify -->), diagnosed as chance, about a 2 % event for a correct sampler
-  (`specs/004-samplers/review/evidence/multi_diag_2026-11-05/`).
+  <!-- evidence: specs/004-samplers/review/evidence/multi_diag_2026-11-05/ -->.
 
 ### `engine=`: FP, the generator or the Langevin
 
@@ -1143,7 +1398,7 @@ the generator's own caveat there.
 The limit also covers an analysis that pools replicate heterogeneous cohorts past n = 20,000 (Naveh 2026-11-05). At
 S5's configuration gen-1's law is <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:kl_per_individual:.2e -->4.70e-06<!-- /verify --> nats per individual from the converged mixture:
 <!-- verify:specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json:kl_at_20000_nats:.3f -->0.094<!-- /verify --> nats per 20,000 pooled individuals, already near FR-009's 0.1-nat bar
-(`specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json`).
+<!-- evidence: specs/004-samplers/review/evidence/sr_naveh_004/s5_binned_kl.json -->.
 
 ## Data: cohort sets, units, survival and cleaning (spec 005)
 
@@ -1291,6 +1546,186 @@ fig, data = plots.cleaning(report, cohort="LVP_M")
 fig, data = plots.overlay(result, cohort)             # result = sraging.fit_cohort(cohort, ...)
 ```
 
+## Comparing an arm with its control (opt-in, spec 007)
+
+`sraging.compare.compare` fits one treated arm against its own control under the SR model and says which SR parameters
+the treatment changed. It is opt-in: import it from `sraging.compare`. It is not re-exported from `sraging`, and there
+is no CLI command yet (008).
+
+```python
+from sraging.compare import compare
+res = compare(control, arm, window=(273.9375, None))              # an effect from t0 on; joint mode, the default
+res = compare(control, arm, window=(0, None))                     # chronic: from birth (A is left out)
+res = compare(control, arm, window=(t0, t1), intervals=["eta"])   # a finite window; eta's interval on request
+res.decision["verdict"]                    # "change" or "no change detected"
+res.decision["selected"], res.decision["equivalence_group"]
+res.effects                                # one claim per selected effect, with its label
+res.coverage                               # "coverage measured at: …" or "experimental"
+res.leverage["control"], res.leverage["arm"]
+```
+
+**What it fits.** The control keeps its four SR parameters θ_C (η, β, ε, κ). The arm has the same parameters, except
+that inside one window [t0, t1) each direction p (η, β, ε, κ or A) may be multiplied by m_p = e^δ_p, with δ_p inside
+ITP's box ln [0.05, 20]. After t1 the damage carries the effect forward. Both cohorts are fitted jointly, with θ_C
+shared, each cohort on its own time resolution δ. The family is the null, the five singles, the ten pairs and the ceiling (all five): 17
+hypotheses, or 12 for a chronic window. The comparator `compare_engine@1.0.0` is J's grid and stages without J's
+widening, which is refused on joint maps ("J minus widen").
+
+**The decision.** The omnibus test compares the ceiling with the null against χ²₅ (χ²₄ chronic). If it does not
+reject, the answer is "no change detected". If it does, closed testing by degrees of freedom picks the smallest change
+set the data need, and every set within 2 nats of it is reported as its equivalence group. Each selected effect then
+gets a profile interval of δ_p in its set's model, read at 3.8415, as a claim shape (closed, an upper or lower bound,
+or none) beside the box null. An end the profile does not cross inside the box is a bound at the box edge, never a
+value. The leverage check (003f's rule) runs on both cohorts in the reported model.
+
+**Joint and fixed mode.** Joint mode, the default, fits θ_C together with the effects. Fixed mode (`mode="fixed"`)
+holds the control at its control-alone θ̂_C, as ITP recal does. It exists for parity with ITP's runs. At the null
+cell's design it is wrong in the direction the rules required (below), so its results always say "experimental".
+
+**The "experimental" label.** The error rate and coverage were measured at one design only: the null cell's, a
+male-control ITP design (C2010_M's fit as the truth, n_C
+<!-- verify:tests/acceptance/results/gate_007/nullcell_design.json:truth.n_C:d -->300<!-- /verify -->, n_arm
+<!-- verify:tests/acceptance/results/gate_007/nullcell_design.json:truth.n_arm:d -->150<!-- /verify -->, t0
+<!-- verify:tests/acceptance/results/gate_007/nullcell_design.json:truth.window_days[0]:.4f -->273.9375<!-- /verify -->
+days, an open window, δ <!-- verify:tests/acceptance/results/gate_007/nullcell_design.json:truth.delta:g -->1<!-- /verify -->
+day).
+- **The measured label.** A joint comparison whose n_C, n_arm, window, δ and time unit equal these reads "measured at
+  a male-control ITP design, size 11/475" for its omnibus, and "coverage measured at: …" for a single's interval.
+  The label fires on a design built to the null cell's numbers.
+- **What the coverage label covers.** R-C counted every replicate, each single's interval computed whether or not the
+  decision selected it. That is the coverage of an interval asked for before the fit (`intervals=["eta"]`). An
+  interval printed because the decision selected its effect is conditional on the omnibus having rejected; its
+  coverage was not measured, and it carries the same label.
+- **What it does not check.** The match does not check the control itself, neither its parameters nor its
+  censoring. The labels say where the size and coverage were measured, at C2010_M's parameters; they do not say that
+  either holds for your control. A female ITP control is not covered even at these sizes: female controls can sit in
+  another regime of the parameters (row 007c).
+- **Everything else is "experimental".** Every other comparison says "not measured at this design" and
+  "experimental": another n, another t0, a finite window, another δ, a pair's or the ceiling's interval, and fixed
+  mode. That includes every real ITP arm: its p is asymptotic, and nobody has measured its error rate at your design.
+
+**What the known answers showed** (K1–K5, each rule committed before its run of record,
+`tests/acceptance/rules_007.toml`). K1's checks and K2's plant were corrected by Naveh's decision after their first
+runs failed:
+- K1 on the Mac failed because J's grid does not make a doubled cohort an exact duplicate.
+- K2 failed because the MLE stage found the right basin by itself from the planted start.
+- **K1**, exact answers: an arm that is its control with every individual repeated, so every true effect is 0.
+  <!-- verify:specs/007-interventions/review/evidence/readme_007.json:known.k1.n_pass:d -->14<!-- /verify --> of
+  <!-- verify:specs/007-interventions/review/evidence/readme_007.json:known.k1.n_cases:d -->14<!-- /verify --> cases
+  pass, chronic (δ̂ and Λ at 0) and windowed (the joint δ̂ at a brute-force profile's argmax). Both intervals match a
+  brute-force profile, after a planted misreading of the threshold failed first: δ_A's upper end walks to
+  <!-- verify:tests/acceptance/results/k1_007.json:intervals.iv_A_open.walk[1]:.5f -->0.02283<!-- /verify --> against
+  the brute force's <!-- verify:tests/acceptance/results/k1_007.json:intervals.iv_A_open.brute[1]:.5f -->0.02279<!-- /verify -->.
+- **K2**, the joint walk's re-fit: with the wrong basin's point planted as the MLE (a test hook), the re-fit fired and
+  climbed
+  <!-- verify:tests/acceptance/results/k2_007.json:refit.rounds[0].trigger_gain:,.0f -->1,397<!-- /verify --> nats.
+- **K3**, leverage on both cohorts: an age-0 death flagged in
+  <!-- verify:specs/007-interventions/review/evidence/readme_007.json:known.k3.n_flagged:d -->2<!-- /verify --> of
+  <!-- verify:specs/007-interventions/review/evidence/readme_007.json:known.k3.n_placements:d -->2<!-- /verify -->
+  placements (the arm, then the control).
+- **K4 and K5**, the segmented objective's bytes (a slot at m = 1 equals no slot) and the refusals by name:
+  <!-- verify:tests/acceptance/results/f0_007.json:groups.foundations.passed:d -->83<!-- /verify --> foundation tests
+  pass. K4's fitted part is K1's windowed cases.
+
+**What the null cell showed** (2026-12-05;
+<!-- verify:tests/acceptance/results/n1_007.json:rules.R-F.N:d -->475<!-- /verify --> replicates simulated with no
+effect at the design above, the rules frozen before the first):
+- **Omnibus size: R-F fails low (MODEL).**
+  <!-- verify:tests/acceptance/results/n1_007.json:rules.R-F.X:d -->11<!-- /verify --> of 475 rejected
+  (<!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.measured_size_pct:.1f -->2.3<!-- /verify -->
+  %), against a pass band of 15–33.
+  - **What it means.** At this design, with the SR model as the truth, E[Λ] is
+    <!-- verify:tests/acceptance/results/n1_007.json:reported.E_lambda_omnibus.joint.mean:.2f -->3.75<!-- /verify -->
+    (95 % CI <!-- verify:tests/acceptance/results/n1_007.json:reported.E_lambda_omnibus.joint.ci[0]:.2f -->3.49<!-- /verify -->–<!-- verify:tests/acceptance/results/n1_007.json:reported.E_lambda_omnibus.joint.ci[1]:.2f -->4.01<!-- /verify -->),
+    not 5. Each direction tested alone passes its coverage rule (R-C below; ε by one replicate), but the five together
+    resolve fewer than five independent directions, so χ²₅ is conservative here.
+  - **The β–κ ridge** is one such collinear pair. In
+    <!-- verify:tests/acceptance/results/n1_007.json:reported.kappa.beta_kappa_copy_rate:.3f -->0.562<!-- /verify --> of
+    the replicates Λ_κ equals Λ_β within 0.01: freeing κ gains what freeing β gains.
+  - **The artifact checked.** A ceiling fit that stops short would also lower Λ. The cross-mode check below sees such a
+    fit only when the joint ceiling falls below the fixed one. It caught
+    <!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.cross_mode.n_infeasible:d -->7<!-- /verify -->, and none moves the count; a shortfall that
+    stays above the fixed ceiling is invisible to it.
+  - **The simulated 95th percentile** of Λ is
+    <!-- verify:tests/acceptance/results/n1_007.json:reported.simulated_crit_95:.2f -->9.98<!-- /verify --> against
+    χ²₅'s <!-- verify:tests/acceptance/results/n1_007.json:reported.chi2_5_95:.2f -->11.07<!-- /verify -->.
+
+  State the measured size; never quote it as "α = 0.05". No bootstrap was built, because one is built only if the test
+  is too liberal.
+- **Coverage of δ = 0 by a single's interval: R-C passes (METHOD; the record reads CODE)** (cut 440 of 475): η
+  <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C.per.eta.covered:d -->451<!-- /verify -->, β
+  <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C.per.beta.covered:d -->446<!-- /verify -->, ε
+  <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C.per.epsilon.covered:d -->441<!-- /verify -->, A
+  <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C.per.A.covered:d -->451<!-- /verify -->; κ
+  <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C.per.kappa.covered:d -->445<!-- /verify -->, reported,
+  not gated. ε passes by one replicate. The record's CODE comes from a label rule added with N1's verdict code (T050),
+  after the freeze: it marks R-C CODE when any search check fails. The one that failed, cross-mode, failed only on the
+  ceiling, which R-C does not read. The null and the singles, which it does read, failed none of the checks
+  (cross-mode on <!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.cross_mode.n_single_infeasible:d -->0<!-- /verify --> singles). κ's line,
+  labelled by a rule without that condition, reads METHOD on the same replicates.
+- **The search (CODE).** R-T counted <!-- verify:tests/acceptance/results/n1_007.json:rules.R-T.n_violated:d -->0<!-- /verify -->
+  violations (a negative Λ, or a null fit below the truth's likelihood), at the first fit and after the refit. The
+  cross-mode check found the joint ceiling below the fixed ceiling in
+  <!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.cross_mode.n_infeasible:d -->7<!-- /verify -->
+  replicates, by <!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.cross_mode.shortfall_min_nats:.3f -->0.046<!-- /verify -->–<!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.cross_mode.shortfall_max_nats:.3f -->0.485<!-- /verify -->
+  nats. All 7 have joint Λ ≤
+  <!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.cross_mode.joint_lambda_max:.1f -->3.8<!-- /verify -->,
+  so raising each to the fixed fit leaves the count of 11 and every coverage unchanged.
+- **Fixed mode's defect shows (METHOD)**, in the direction the rules required (R-F0, R-C0).
+  - **Its single intervals** cover δ = 0 less often than 440, near the 89 % predicted: η
+    <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C0.per.eta.covered:d -->425<!-- /verify -->, β
+    <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C0.per.beta.covered:d -->423<!-- /verify -->, ε
+    <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C0.per.epsilon.covered:d -->413<!-- /verify -->. κ's
+    covers <!-- verify:tests/acceptance/results/n1_007.json:rules.R-C0.per.kappa.covered:d -->441<!-- /verify -->, not
+    inflated: the defect depends on the direction.
+  - **Its omnibus over-rejects by less than predicted.** It rejects
+    <!-- verify:tests/acceptance/results/n1_007.json:rules.R-F0.X:d -->46<!-- /verify --> of 475 at the joint's
+    simulated cut (<!-- verify:specs/007-interventions/review/evidence/readme_007.json:null_cell.fixed_X_vs_sim_pct:.1f -->9.7<!-- /verify -->
+    %), against the 15.7–19.4 % the rules predicted.
+- **Šidák over the five singles** (each at α
+  <!-- verify:tests/acceptance/results/n1_007.json:reported.sidak5.joint.alpha_per_test:.4f -->0.0102<!-- /verify -->): any single rejects in
+  <!-- verify:tests/acceptance/results/n1_007.json:reported.sidak5.joint.X:d -->14<!-- /verify --> of 475 replicates
+  in joint mode, and in <!-- verify:tests/acceptance/results/n1_007.json:reported.sidak5.fixed.X:d -->44<!-- /verify -->
+  in fixed mode.
+
+**Parity with ITP recal** (fixed mode in ITP's configuration, on that study's arms): the comparison and its numbers
+are held back with that study, which is not yet published. Parity is fixed mode by construction: it shows that 007 asks ITP's question ITP's way, not
+that the question is calibrated.
+
+**What it costs.** At the null cell's design, in WEXAC CPU-seconds per hypothesis (mean over 475): the joint ceiling
+<!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.joint_ceiling_mean_s:.0f -->688<!-- /verify -->,
+a joint single <!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.joint_single_mean_s_min:.0f -->59<!-- /verify -->–<!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.joint_single_mean_s_max:.0f -->110<!-- /verify -->,
+the joint null <!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.joint_null_mean_s:.0f -->80<!-- /verify -->
+and the control-alone fit
+<!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.control_alone_mean_s:.0f -->192<!-- /verify -->.
+The null cell's seven joint models and the control alone came to
+<!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.null_cell_family_mean_s:,.0f -->1,387<!-- /verify -->
+per comparison. One real default call took
+<!-- verify:tests/acceptance/results/e2e_007.json:reported.cpu_h.total:.2f -->0.75<!-- /verify --> WEXAC CPU-h
+(`e2e_007.json`, one ITP treated arm against its control; its result is held back with that study, which is not yet published).
+The family took
+<!-- verify:tests/acceptance/results/e2e_007.json:reported.cpu_h.family:.2f -->0.41<!-- /verify -->, of which the ten joint
+pairs <!-- verify:tests/acceptance/results/e2e_007.json:reported.cpu_h.pairs:.2f -->0.20<!-- /verify -->, and leverage on
+both cohorts <!-- verify:tests/acceptance/results/e2e_007.json:reported.cpu_h.leverage:.2f -->0.30<!-- /verify -->. Each
+interval of a selected effect is a walk: the null cell's δ_β walks took
+<!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.walk_mean_cpu_h:.2f -->1.33<!-- /verify --> CPU-h
+on average (at most <!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.walk_max_cpu_h:.2f -->2.25<!-- /verify -->,
+over <!-- verify:specs/007-interventions/review/evidence/readme_007.json:cost.walk_n:d -->7<!-- /verify --> walks). Run
+comparisons on the cluster.
+
+**What it does not do yet** (spec 007's Not Covered):
+- more than one arm per control (ITP's C2017 M has 8): refused, naming [T-INTERV-MULTIARM];
+- xc and h_ext effects, intermittent dosing, or more than one window;
+- composite directions, one effect column feeding several rows ([T-INTERV-COMPOSITE-DIRECTIONS]);
+- human cohorts at n ≥ 25,000 ([T-ENGINE-HUMAN-MARCH-GAP]);
+- heterogeneity (007b), entry ages and fit windows, and a per-row δ, each refused by name;
+- coverage at any design but the null cell's, and recovery of planted non-zero effects (the benchmark row);
+- combination claims (removal as β/(1+κ), ε/η). Where the control-alone β̂_C sits at its floor, a "β negligible in
+  control" line is printed instead;
+- survival curves or data-vs-fit overlays under segments, and the lifespan change each effect produces (008's report);
+- cages and overdispersion; misspecification, since the null cell's truth is the SR model itself; and a female-control
+  design (007c).
+
 ## Is it really the reference?
 
 Bit-identity with the frozen v0.3.3 oracle (`tests/oracle/v033`) is tested side by side — port and oracle in
@@ -1314,7 +1749,7 @@ cohorts: identical claims, identical likelihood values and gradients at six θ p
 arrays and warnings. Through the lab benchmark's own scoring, the port's records equal the stored v0.3.3
 records on <!-- verify:tests/acceptance/results/adapter.json:checks.adapter_claims_vs_stored.passed:d -->30<!-- /verify -->
 of <!-- verify:tests/acceptance/results/adapter.json:checks.adapter_claims_vs_stored.total:d -->30<!-- /verify -->
-quick-tier cohorts. How to rerun it: [quickstart](specs/001-reference-fit/quickstart.md); the results:
+quick-tier cohorts. How to rerun it: spec 001's quickstart (a design record, not released); the results:
 `tests/acceptance/results/`.
 
 **The 1.0.1 port against the frozen 1.0.1 code** (spec 003b, side by side on this Mac,
@@ -1332,7 +1767,7 @@ commit the benchmark named. `sraging.adapters.srbench.compare_v5(..., library="v
 run file and record once and checks it against a recorded sha256 (a run's keys must be the pinned keys). It refuses a
 missing library, a run labelled with another library, the `_h` port off v2, claims computed on another library for
 cohorts whose arrays differ, and a clone at another commit (`tests/acceptance/results/refusals_003e.json`; the pinned
-clone, the pins and how to rerun it: [quickstart](specs/003e-library-move/quickstart.md)). Through it
+clone, the pins and how to rerun it: spec 003e's quickstart, a design record not released). Through it
 the benchmark's own v5 score file is reproduced line for line
 (<!-- verify:tests/acceptance/results/known_answer_003e.json:lines_compared:d -->47<!-- /verify --> lines,
 <!-- verify:tests/acceptance/results/known_answer_003e.json:paired:,d -->1,776<!-- /verify --> paired cohorts). The
@@ -1373,7 +1808,7 @@ of <!-- verify:tests/acceptance/results/jcross_003e.json:mac_22.by_arm.all.close
 of <!-- verify:tests/acceptance/results/jcross_003e.json:wexac_118.by_arm.all.closed_points_dex.n:d -->281<!-- /verify -->
 (cluster), by up to <!-- verify:tests/acceptance/results/jcross_003e.json:wexac_118.by_arm.all.closed_points_dex.max:.2f -->0.21<!-- /verify -->
 dex; on pure-k0.01-p17-c0-s0 the two fits stop at opposite ends of the same β–κ ridge
-([review](specs/003e-library-move/review/sr-naveh_003e.md)): **compare shapes and intervals, not points.** The reference itself has only a lower bound for β on
+(spec 003e's review): **compare shapes and intervals, not points.** The reference itself has only a lower bound for β on
 <!-- verify:tests/acceptance/results/known_answer_003e.json:reference_composition.shapes.beta.lower_bound:d -->544<!-- /verify -->
 of its 1,776 cohorts (ε
 <!-- verify:tests/acceptance/results/known_answer_003e.json:reference_composition.shapes.epsilon.lower_bound:d -->141<!-- /verify -->,
@@ -1394,11 +1829,11 @@ host in the pinned environment.
 ## Documentation
 
 - Algorithms: [`docs/algorithms/main.pdf`](docs/algorithms/main.pdf) (the `profile_v033`, FP engine, `profile_jax2`,
-  its 1.0.1 port, cohort generator, heterogeneity, Langevin, Kaplan–Meier and statistics, units, cleaning, and fit
-  windows sections).
-- The design: [`specs/001-reference-fit/`](specs/001-reference-fit/), [`specs/003-calibrator/`](specs/003-calibrator/)
-  [`specs/003d-cohort-generator/`](specs/003d-cohort-generator/) and [`specs/003b-jax2-101-port/`](specs/003b-jax2-101-port/)
-  (spec, plan, contracts). Spec 005 (data, units, cleaning, plots, `fit-set`, `clean`):
-  [`specs/005-data-plots-cli/`](specs/005-data-plots-cli/). Spec 006 (fit windows, `profile_jax2_w`):
-  [`specs/006-calibrator-capabilities/`](specs/006-calibrator-capabilities/).
-- Principles: [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
+  its 1.0.1 port, cohort generator, heterogeneity, Langevin, Kaplan–Meier and statistics, units, cleaning, fit
+  windows, `profile_engine` and comparisons sections).
+- User guide: [install](docs/user/install.md), [tutorial](docs/user/tutorial.md),
+  [prepare your data](docs/user/prepare-data.md), [reading the report](docs/user/reading-the-report.md),
+  [troubleshooting](docs/user/troubleshooting.md).
+- The design records (each spec's specification, plan, contracts and reviews, specs 001 to 008) and the project's
+  principles are kept in the development repository and are not part of the release. Each section of this README names
+  the spec its feature comes from; the evidence files its verify markers cite are not released either.

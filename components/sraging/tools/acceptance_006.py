@@ -729,6 +729,11 @@ def bhist_elements(text) -> dict:
     return out
 
 
+#: LSF's history of an array, from every event log file (`-n 0`): plain `bhist -l` reads the current log only, and
+#: after it rotates a finished array is `No matching job found` (2026-11-23, spec 006b G3's wave 4 after a reboot)
+BHIST = "bhist -n 0 -l"
+
+
 def array_done(states: dict, n: int) -> bool:
     return sum(states.get(s, 0) for s in ("DONE", "EXIT")) >= n
 
@@ -746,7 +751,7 @@ def poll_array(job_id, n, *, remote=None, wait_s=None, retries=POLL_RETRIES) -> 
             live = any(s not in ("DONE", "EXIT") for s in states)
             if not live and sum(states.values()) < n:       # some or all purged by bjobs: LSF's history has them
                 hist = array_states(" ".join(st for st, _ in bhist_elements(
-                    remote(["ssh", WEXAC["host"], f"bhist -l {job_id} 2>/dev/null"])).values()))
+                    remote(["ssh", WEXAC["host"], f"{BHIST} {job_id} 2>/dev/null"])).values()))
                 states = {s: max(states.get(s, 0), hist.get(s, 0)) for s in ("DONE", "EXIT")
                           if states.get(s, 0) or hist.get(s, 0)}
             failed = 0
@@ -788,7 +793,7 @@ def lsf_cpu(job_id, *, remote=None) -> dict:
                 pass
     if not out:
         out = {i: cpu for i, (_st, cpu) in
-               bhist_elements(remote(["ssh", WEXAC["host"], f"bhist -l {job_id} 2>/dev/null"])).items()}
+               bhist_elements(remote(["ssh", WEXAC["host"], f"{BHIST} {job_id} 2>/dev/null"])).items()}
     return out
 
 

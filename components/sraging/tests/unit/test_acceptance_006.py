@@ -309,6 +309,25 @@ def test_a_partly_purged_array_is_read_from_lsfs_history():
     assert sum("bhist" in c for c in calls) == 3                          # 5 from history + 1 listed is not 6
 
 
+def test_lsfs_history_is_read_from_every_event_log():
+    """2026-11-23: spec 006b G3's poller died in a reboot; by morning LSF's event log had rotated, and `bhist -l`
+    (the current log only) answered `No matching job found` for wave 4's finished array, so the poller waited forever.
+    `bhist -n 0` searches every event log file."""
+    def remote(cmd):
+        if "bhist" in cmd[-1]:
+            return BHIST if " -n 0 " in f" {cmd[-1]} " else "No matching job found\n"
+        return "Job <614472> is not found\n"
+    calls = []
+
+    def counted(cmd):
+        calls.append(cmd[-1])
+        if len(calls) > 6:
+            raise AssertionError("the poller never read the rotated history")
+        return remote(cmd)
+    assert ACC.poll_array("614472", 2, remote=counted, wait_s=0) == {"DONE": 1, "EXIT": 1}
+    assert ACC.lsf_cpu("614472", remote=remote) == {1: 11017.3, 2: 12.5}
+
+
 def test_every_remote_call_carries_ssh_timeouts(monkeypatch):
     """2026-11-12: the VPN dropped and the poller's ssh hung on the dead connection; with keepalives it fails within a
     minute, as a counted failed poll."""
@@ -484,14 +503,16 @@ def test_006s_engine_files_are_spec_exempt_and_an_unlisted_one_stays_a_violation
     re-run's 40/40), never as violations; an engine file no spec names stays a violation."""
     assert dict(A3.SPEC_ENGINE_CHANGES["006"]) == {"src/sraging/engine/observation.py": "T034",
                                                    "src/sraging/engine/evaluator.py": "T034"}
-    lines = "M\tsrc/sraging/engine/observation.py\nM\tsrc/sraging/engine/evaluator.py\nM\tsrc/sraging/engine/grid.py\n"
+    # the unlisted twin: stepper_gen.py, which no spec names (grid.py was it until 006b listed grid.py, its T018)
+    lines = ("M\tsrc/sraging/engine/observation.py\nM\tsrc/sraging/engine/evaluator.py\n"
+             "M\tsrc/sraging/engine/stepper_gen.py\n")
     monkeypatch.setattr(A3, "git", lambda *a: lines if a[:2] == ("diff", "--name-status") else "")
     monkeypatch.setattr(A3, "docstring_only", lambda path, base: False)
     exempt = []
     bad = A3.untouched_problems(base="d604a97", spec_exempt_out=exempt)
     assert {e["path"] for e in exempt} == {"src/sraging/engine/observation.py", "src/sraging/engine/evaluator.py"}
     by = {e["path"]: e["spec"] for e in exempt}          # evaluator.py is 004's too: the first spec listing it names it
-    assert by["src/sraging/engine/observation.py"] == "006" and bad == ["M\tsrc/sraging/engine/grid.py"]
+    assert by["src/sraging/engine/observation.py"] == "006" and bad == ["M\tsrc/sraging/engine/stepper_gen.py"]
 
 
 # --------------------------------------------------------------------------------------- parity (R-7, R-8; T037)

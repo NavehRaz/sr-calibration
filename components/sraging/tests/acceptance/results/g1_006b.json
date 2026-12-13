@@ -1,0 +1,177 @@
+{
+ "phase": "g1",
+ "written_at": "2026-11-18T11:27:31Z",
+ "repo_head": "d929700fd25f9c5de12bf3a7351c836e808b1887",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_006b.toml": "3775b4813969bdadafde084f7a6ce1aa521caa32"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 12376.15533208847,
+ "cpu_s": {
+  "v033": 22816.218697,
+  "engine": 23343.278379,
+  "elements": 46234.591629
+ },
+ "status": "pass",
+ "n_cohorts": 40,
+ "n_rows": 40,
+ "n_equal": 40,
+ "unequal": [],
+ "errors": [],
+ "not_from_deploy": [],
+ "missing": [],
+ "hosts": [
+  "cn112.wexac.weizmann.ac.il",
+  "cn113.wexac.weizmann.ac.il",
+  "cn114.wexac.weizmann.ac.il",
+  "cn132.wexac.weizmann.ac.il",
+  "cn653.wexac.weizmann.ac.il",
+  "cn800.wexac.weizmann.ac.il",
+  "cn805.wexac.weizmann.ac.il",
+  "cn815.wexac.weizmann.ac.il",
+  "cn818.wexac.weizmann.ac.il",
+  "cn841.wexac.weizmann.ac.il"
+ ],
+ "cpu_models": [
+  "AMD EPYC 7702 64-Core Processor",
+  "AMD EPYC 9634 84-Core Processor",
+  "AMD EPYC 9754 128-Core Processor"
+ ],
+ "identity_view_equal": 40,
+ "r_host": {
+  "median": 1.6454470652731235,
+  "min": 0.918574300488086,
+  "max": 2.2727292180095024,
+  "n": 40,
+  "what": "profile_v033 fit CPU, WEXAC row / Mac claims record"
+ },
+ "head": "d929700fd25f9c5de12bf3a7351c836e808b1887",
+ "waves": [
+  {
+   "wave": 3,
+   "job_id": "46181",
+   "head": "d929700fd25f9c5de12bf3a7351c836e808b1887",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 19020.6,
+   "elements_cpu_s": 12056.402334999999,
+   "lsf_cpu_s": 19020.6,
+   "missing": []
+  },
+  {
+   "wave": 4,
+   "job_id": "49880",
+   "head": "d929700fd25f9c5de12bf3a7351c836e808b1887",
+   "n": 6,
+   "states": {
+    "DONE": 6
+   },
+   "element_cpu_s": 10657.1,
+   "elements_cpu_s": 8586.682598,
+   "lsf_cpu_s": 10657.1,
+   "missing": []
+  },
+  {
+   "wave": 5,
+   "job_id": "53607",
+   "head": "d929700fd25f9c5de12bf3a7351c836e808b1887",
+   "n": 4,
+   "states": {
+    "DONE": 4
+   },
+   "element_cpu_s": 11015.7,
+   "elements_cpu_s": 10986.309346000002,
+   "lsf_cpu_s": 11015.7,
+   "missing": []
+  }
+ ],
+ "stopped": false,
+ "unsubmitted": [],
+ "packed": {
+  "logs": "sraging_006b/d929700/g1/logs '*.out'",
+  "tree": "sraging_006b/d929700/g1"
+ },
+ "factor": 5.3482929866970075,
+ "price_cpu_h": 16.0,
+ "plan": [
+  [
+   "censor-k0.01-p05-c0-s0",
+   "censor-k0.01-p05-c1-s1",
+   "pure-k0.01-p02-c0-s1",
+   "pure-k0.01-p02-c1-s1",
+   "pure-k0.01-p01-c0-s1",
+   "pure-k0.01-p02-c0-s0",
+   "pure-k0.01-p03-c0-s1",
+   "pure-k0.01-p02-c1-s0",
+   "pure-k0.01-p04-c0-s0",
+   "pure-k0.01-p03-c1-s0"
+  ],
+  [
+   "pure-k0.01-p03-c0-s0",
+   "pure-k0.01-p04-c0-s1",
+   "pure-k0.01-p04-c1-s1",
+   "pure-k0.01-p03-c1-s1",
+   "pure-k0.01-p07-c0-s0",
+   "pure-k0.01-p06-c0-s0",
+   "pure-k0.01-p07-c0-s1",
+   "het-k0.01-p01-c1-s0",
+   "pure-k0.01-p00-c0-s1",
+   "censor-k0.0316-p05-c0-s1"
+  ],
+  [
+   "pure-k0.01-p15-c1-s0",
+   "pure-k0.01-p00-c0-s0",
+   "pure-k0.01-p06-c0-s1",
+   "pure-k0.01-p01-c0-s0",
+   "pure-k0.01-p01-c1-s1",
+   "pure-k0.01-p06-c1-s1",
+   "pure-k0.01-p00-c1-s1",
+   "pure-k0.01-p04-c1-s0",
+   "pure-k0.01-p00-c1-s0",
+   "pure-k0.01-p15-c1-s1"
+  ],
+  [
+   "pure-real-Denmark_F_1900_hetro-c0-s0",
+   "pure-k0.01-p06-c1-s0",
+   "pure-k0.01-p01-c1-s0",
+   "pure-real-Sweden_F_1910_homo-c0-s0",
+   "pure-k0.01-p05-c0-s0",
+   "pure-k0.01-p05-c1-s1"
+  ],
+  [
+   "realfull-real-mice_M-c1-s1",
+   "pure-k0.01-p05-c0-s1",
+   "pure-k2-p04-c0-s0",
+   "pure-k0.01-p05-c1-s0"
+  ]
+ ],
+ "pins": {
+  "uv_lock": "checked",
+  "oracle_freeze": "tests/oracle/v033/pip_freeze.txt"
+ },
+ "ledger": "tests/acceptance/results/gate_006b/g1_ledger.json",
+ "manifests_sha256": {
+  "tests/acceptance/rules_006b.toml": "2140d8fba9c2ce1b317eee86dfe6d60280fc3f31fe1875bb3897647adf5638c8"
+ },
+ "cap": {
+  "cap_cpu_h": 20.0,
+  "cpu_spent_h": 15.3823367,
+  "capped": false,
+  "where": "wexac"
+ }
+}

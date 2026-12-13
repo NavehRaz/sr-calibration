@@ -88,7 +88,7 @@ class Evaluator:
                 self._het_z, self._het_w = z, w / np.sqrt(2.0 * np.pi)
             elif "het_v" in self.layout.names:
                 raise UnsupportedOptionError("het_v", "het_v is 'normal_frac_sd''s spread; the truncated normal's sd "
-                                             "is not a free parameter in spec 004 (fitting sd is spec 006)")
+                                             "is not a free parameter in spec 004 (fitting sd is PHASE_PLAN row 007b)")
         self.fixed = self._fixed(fixed)
         self.grid = (grid or GridPolicy("v033")).grid(cohort, scheme)
         if cohort.window is not None and not np.any(np.asarray(cohort.ages) >= cohort.window[0]):
@@ -363,7 +363,7 @@ class Evaluator:
         """(value_fn, value_and_grad_fn) of the log vector in `self.layout` order."""
         if self._per_node:
             raise UnsupportedOptionError("objective", "a truncated-normal mixture is not one jitted program (per-node "
-                                         "programs folded on the host); use mixture_value. Spec 006 decides its "
+                                         "programs folded on the host); use mixture_value. PHASE_PLAN row 007b decides its "
                                          "calibrator interface")
         return self._value, self._vg
 

@@ -1,0 +1,57 @@
+{
+ "phase": "T",
+ "waves": [
+  {
+   "element_cpu_s": 4055.7,
+   "elements_cpu_s": 3906.8718034159997,
+   "head": "8950a08ce0ad70ec9a0fda32ea88a111f2f9900c",
+   "job_id": "425666",
+   "lsf_cpu_s": 4055.7,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 1
+  },
+  {
+   "element_cpu_s": 5329.2,
+   "elements_cpu_s": 5312.573772293001,
+   "head": "8950a08ce0ad70ec9a0fda32ea88a111f2f9900c",
+   "job_id": "425674",
+   "lsf_cpu_s": 5329.2,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 2
+  },
+  {
+   "element_cpu_s": 3106.5,
+   "elements_cpu_s": 3101.394476386,
+   "head": "bb0a191f484067ec8ca498d4a91a17297d6dae0c",
+   "job_id": "466952",
+   "lsf_cpu_s": 3106.5,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 1
+  },
+  {
+   "element_cpu_s": 4130.2,
+   "elements_cpu_s": 3860.663552475,
+   "head": "bb0a191f484067ec8ca498d4a91a17297d6dae0c",
+   "job_id": "466957",
+   "lsf_cpu_s": 4130.2,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 2
+  }
+ ]
+}

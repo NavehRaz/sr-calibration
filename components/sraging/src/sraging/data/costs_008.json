@@ -1,0 +1,26 @@
+{
+ "schema": "sraging.costs/1",
+ "note": "Measured on the public example by tools/acceptance_008.py refs (spec 008 T057; research R12): CPU and wall of the whole fit-cohort command.",
+ "entries": [
+  {
+   "calibrator": "profile_jax2@1.0.1",
+   "combinations": "none",
+   "cpu_s": 1820.4,
+   "wall_s": 1821.5,
+   "host": "Apple M5 Pro",
+   "n": 304,
+   "cohort": "the public example",
+   "record": "tests/acceptance/results/refs_008.json"
+  },
+  {
+   "calibrator": "profile_jax2@1.0.1",
+   "combinations": "lead",
+   "cpu_s": 5866.4,
+   "wall_s": 5898.4,
+   "host": "Apple M5 Pro",
+   "n": 304,
+   "cohort": "the public example",
+   "record": "tests/acceptance/results/refs_008.json"
+  }
+ ]
+}

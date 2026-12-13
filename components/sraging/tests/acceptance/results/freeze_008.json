@@ -1,0 +1,41 @@
+{
+ "schema": "sraging.freeze/1",
+ "task": "T064",
+ "spec": "008-interface-release",
+ "date": "2026-12-10",
+ "naveh_ok": "Naveh 2026-12-10 at T064 (spec.md Clarifications, Session 2026-12-10): 'Freeze it' (the draft [exit] after sr-naveh's T062 fixes, c3944a8) and 'Apply S7 as written'",
+ "rules": "tests/acceptance/rules_008.toml",
+ "rules_sha256": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4",
+ "frozen_rules_sha256": "06a68d25888098f7dbed556480a58f31da7ed05af78115d20266637cda394970",
+ "draft": "specs/008-interface-release/review/exit_draft_008.toml",
+ "draft_sha256": "19709ffa53f26735981458c31ba43739df4c6705f82da5a12665902c177ee88c",
+ "review": "specs/008-interface-release/review/sr-naveh_rules_008.md (FREEZE WITH EDITS; B1-B5, S1-S6, S8 applied, S7 on Naveh's answer, N1-N2 recorded)",
+ "re_registrations": [
+  {
+   "date": "2026-12-10",
+   "task": "T064 (T063's report fixes)",
+   "change": "caps.E 3.4 -> 4.8; caps.T 4.0 -> 5.9; budget.wexac 6.0 -> 8.0",
+   "naveh_ok": "Naveh 2026-12-10 at T064: 'Fix and re-run P1 and P2' (the report fixes change src/sraging/report/, so a new P2 and P1, over cells E and T) and 'Yes: E 4.8, T 5.9, WEXAC 8'",
+   "rules_sha256_before": "06a68d25888098f7dbed556480a58f31da7ed05af78115d20266637cda394970",
+   "rules_sha256_after": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3"
+  },
+  {
+   "date": "2026-12-10",
+   "task": "T064 (P1, P2 and P3 re-run at v0.2.0rc2)",
+   "change": "[exit.tau], [exit.references] and [exit.plants] from the re-run's records (refs_008.json, tau_008.json, plants_008.json); the session rules, tolerances and scoring unchanged",
+   "naveh_ok": "Naveh 2026-12-10 at T064: 'Fix and re-run P1 and P2' (T063's report fixes change src/sraging/report/, so a new P2, P1 and P3); at T057: 'Re-judge, no refit' (P2's record, labelled development by the harness's own ordering, bb0a191)",
+   "references": {
+    "nocomb": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833",
+    "lead": "36c5fe7dfc7939c1fc2eaa5e7f9aade7d65e12bbdf5178b8370ae243e54dd431"
+   },
+   "tau": {
+    "tau_dex": 0.001,
+    "tau_loglik": 0.0001,
+    "d_dex": 1.3563414342435262e-08,
+    "d_loglik": 1.468833943363279e-10
+   },
+   "rules_sha256_before": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3",
+   "rules_sha256_after": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4"
+  }
+ ]
+}

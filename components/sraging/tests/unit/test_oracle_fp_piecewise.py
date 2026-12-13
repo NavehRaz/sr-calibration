@@ -99,3 +99,16 @@ def test_piecewise_ops_and_build_segments():
         c = s.call("piecewise_curves", **kw)
         assert c["S"][0] == 1.0 and c["n_segments"] == 3
     assert OP.fingerprint() == before
+
+
+def test_the_snapshot_host_and_an_accepted_host_pass_and_another_is_refused():
+    """spec 006b T050 (Naveh 2026-11-23): the snapshot's own host, or one in ACCEPTED_HOSTS with its decision; any
+    other host is refused by name; MANIFEST keeps the snapshot's host."""
+    import oracle_fp_piecewise as OF
+    man = OF._read_manifest()["host"]
+    assert OF.host_problems(man["machine"], man["platform"]) == []
+    assert man["platform"] == "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+    for (machine, plat), why in OF.ACCEPTED_HOSTS.items():
+        assert OF.host_problems(machine, plat) == [] and "Naveh" in why
+    bad = OF.host_problems("arm64", "macOS-26.8.0-arm64-arm-64bit-Mach-O")                # the twin: not listed
+    assert len(bad) == 1 and "is not the snapshot host" in bad[0] and "ACCEPTED_HOSTS" in bad[0]

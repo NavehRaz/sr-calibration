@@ -1,0 +1,70 @@
+{
+ "phase": "g1-rerun",
+ "waves": [
+  {
+   "element_cpu_s": 6315.4,
+   "elements_cpu_s": 6281.177078,
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "job_id": "762134",
+   "lsf_cpu_s": 6315.4,
+   "missing": [],
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "wave": 1
+  },
+  {
+   "element_cpu_s": 8273.0,
+   "elements_cpu_s": 8237.208866,
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "job_id": "762834",
+   "lsf_cpu_s": 8273.0,
+   "missing": [],
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "wave": 2
+  },
+  {
+   "element_cpu_s": 9972.2,
+   "elements_cpu_s": 9934.897445,
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "job_id": "763560",
+   "lsf_cpu_s": 9972.2,
+   "missing": [],
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "wave": 3
+  },
+  {
+   "element_cpu_s": 7095.4,
+   "elements_cpu_s": 7074.473087,
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "job_id": "764441",
+   "lsf_cpu_s": 7095.4,
+   "missing": [],
+   "n": 6,
+   "states": {
+    "DONE": 6
+   },
+   "wave": 4
+  },
+  {
+   "element_cpu_s": 8299.7,
+   "elements_cpu_s": 8279.994595,
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "job_id": "766129",
+   "lsf_cpu_s": 8299.7,
+   "missing": [],
+   "n": 4,
+   "states": {
+    "DONE": 4
+   },
+   "wave": 5
+  }
+ ]
+}

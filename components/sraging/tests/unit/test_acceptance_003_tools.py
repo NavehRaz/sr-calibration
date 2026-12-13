@@ -425,6 +425,79 @@ def test_other_oracle_tools_stay_strict_even_additions_only(monkeypatch):
     assert other not in {p for p, *_ in A.SPEC_ORACLE_ADDITIONS["004"]}
 
 
+
+# ---- spec 006b T049 (Naveh 2026-11-23): the oracle tools' host check, accepted by check ------------------------------
+HOST_OLD = ('"""Oracle."""\nimport platform\n\nMANIFEST = "m.json"\n\n\n'
+            'def preflight() -> list[str]:\n    """Reasons."""\n    problems = []\n    x = 1\n'
+            '    if platform.machine() != "arm64" or platform.platform() != "macOS-26.5.2":\n'
+            '        problems.append("host")\n    return problems\n')
+HOST_NEW = ('"""Oracle."""\nimport platform\n\nMANIFEST = "m.json"\n'
+            'ACCEPTED_HOSTS = {("arm64", "macOS-26.7.3"): "Naveh 2026-11-23: by check"}\n\n\n'
+            'def host_problems(machine=None, plat=None) -> list[str]:\n    return []\n\n\n'
+            'def preflight() -> list[str]:\n    """Reasons."""\n    problems = []\n    x = 1\n'
+            '    problems += host_problems()\n    return problems\n')
+
+
+def _host_git(path, new_text):
+    """git as untouched_problems calls it, on HOST_OLD at BASE and `new_text` at HEAD, the diffs made by difflib (so
+    the additions-only rule sees the deleted lines, as on the real tools)."""
+    import difflib
+    old_l, new_l = HOST_OLD.splitlines(keepends=True), new_text.splitlines(keepends=True)
+    u0 = "".join(difflib.unified_diff(old_l, new_l, f"a/{path}", f"b/{path}", n=0))
+    plus = sum(1 for x in u0.splitlines() if x.startswith("+") and not x.startswith("+++"))
+    minus = sum(1 for x in u0.splitlines() if x.startswith("-") and not x.startswith("---"))
+
+    def git(*a, **k):
+        if a[0] == "diff" and "--name-status" in a:
+            return f"M\t{path}"
+        if a[0] == "diff" and "--numstat" in a:
+            return f"{plus}\t{minus}\t{path}"
+        if a[0] == "diff":
+            return u0
+        if a[0] == "merge-base":
+            return "BASE"
+        rev, _p = a[1].split(":", 1)
+        return HOST_OLD if rev == "BASE" else new_text
+    return git
+
+
+@pytest.mark.parametrize("path", ["tools/oracle_v033.py", "tools/oracle_fp_piecewise.py"])
+def test_an_oracle_tools_host_check_only_change_is_exempt_and_held_to_the_claims(monkeypatch, path):
+    monkeypatch.setattr(A, "git", _host_git(path, HOST_NEW))
+    assert A.oracle_host_problems(path, "BASE") == []
+    exempt = []
+    assert A.untouched_problems([], exempt) == []                                                  # the twin
+    assert [(e["path"], e["spec"], e["rule"]) for e in exempt] == [(path, "006b", "host-check-only")]
+    assert "Naveh 2026-11-23" in exempt[0]["decision"]
+    assert A.exempt_violations(exempt, _checks(40)) == [] and A.exempt_violations(exempt, _checks(39)) == [f"M\t{path}"]
+    assert A.untouched_problems() == [f"M\t{path}"]                                               # no collector: strict
+
+
+@pytest.mark.parametrize("new_text,why", [
+    (HOST_NEW.replace("    x = 1\n", "    x = 2\n"), "preflight"),                                # another line changed
+    (HOST_NEW.replace('MANIFEST = "m.json"', 'MANIFEST = "n.json"'), "other than preflight"),        # another statement
+    (HOST_NEW.replace("Naveh 2026-11-23: by check", "by check"), "Naveh"),                          # no decision named
+    (HOST_NEW.replace('("arm64", "macOS-26.7.3")', '"arm64"'), "(machine, platform)"),             # not a host pair
+    (HOST_NEW + "\n\ndef _extra():\n    return 1\n", "other than preflight"),                    # an added name
+])
+def test_an_oracle_tool_is_a_violation_unless_its_change_is_host_check_only(monkeypatch, new_text, why):
+    path = "tools/oracle_v033.py"
+    monkeypatch.setattr(A, "git", _host_git(path, new_text))
+    exempt = []
+    assert A.untouched_problems([], exempt) == [f"M\t{path}"] and exempt == []
+    probs = A.oracle_host_problems(path, "BASE")
+    assert any(why in r for r in probs), probs
+
+
+def test_the_two_oracle_tools_host_edits_on_this_branch_are_host_check_only():
+    """The real diffs from main (T049, T050): an oracle tool this branch changed changes its host check only. A tool the
+    branch left as main has it has no edit to check (spec 007: main at c6f9ed9 already carries 006b's host edits, and
+    oracle_host_problems, which reads the edit's additions, would name ACCEPTED_HOSTS as bound at the base)."""
+    base = A.merge_base()
+    for path in ("tools/oracle_v033.py", "tools/oracle_fp_piecewise.py"):
+        if A.git("diff", "--name-only", base, "HEAD", "--", path):
+            assert A.oracle_host_problems(path, base) == [], path
+
 # ------------------------------------------------------------------------------------------------ provenance
 def test_the_tool_fits_with_its_own_checkouts_src():
     """A run in a worktree must not import the main tree's sraging through the venv's editable install (found

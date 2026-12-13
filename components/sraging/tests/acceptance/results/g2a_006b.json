@@ -1,0 +1,3479 @@
+{
+ "phase": "g2a",
+ "written_at": "2026-11-18T16:37:51Z",
+ "repo_head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_006b.toml": "a4bef924ab4e924150f92228af15e2e084e38229"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 17660.468271017075,
+ "cpu_s": {
+  "elements": 21691.002351
+ },
+ "status": "pass",
+ "label": "path noise under a 1e-10-nat perturbation",
+ "n_cohorts": 40,
+ "missing_g2a": [],
+ "missing_g1": [],
+ "errors": [],
+ "pairs": [
+  {
+   "cohort": "pure-k0.01-p00-c0-s0",
+   "cluster_key": "k0.01|b0.1|e0.00398107",
+   "dloglik": 8.064268058660673e-06,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 0.0001761747293190683,
+    "beta": 0.00015026245913516843,
+    "epsilon": 0.0002483048109610938,
+    "kappa": -0.013195414196587173
+   },
+   "gap_nats": {
+    "J": 0.11322825047227525,
+    "engine": 0.11322026699008347
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p00-c0-s0",
+    "cluster_key": "k0.01|b0.1|e0.00398107",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019484023093646662,
+       "upper": 0.012253342468021561,
+       "point": 0.002463304078351587
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 192.62666057432259,
+       "point": 0.183802598916963
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.845146341113627e-05,
+       "upper": 0.01640877117511423,
+       "point": 0.0017163671061594388
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001948411565537841,
+       "upper": 0.012253137221944009,
+       "point": 0.002464303538352039
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 192.6276826597861,
+       "point": 0.18386620416668362
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.845170551952633e-05,
+       "upper": 0.016409030850215924,
+       "point": 0.0017173487075478038
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p00-c0-s1",
+   "cluster_key": "k0.01|b0.1|e0.00398107",
+   "dloglik": -3.9972292142920196e-10,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 8.285884255154317e-09,
+    "beta": 0.49700390162792496,
+    "epsilon": -2.803237923408496e-08,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.17680799980917072,
+    "engine": 0.17670622489367815
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p00-c0-s1",
+    "cluster_key": "k0.01|b0.1|e0.00398107",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019523308184211163,
+       "upper": 0.003325331313970968,
+       "point": 0.00019619969429309395
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 66.9980253412068,
+       "point": 2.035671607008876e-09
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.144084462177093e-05,
+       "upper": 0.0017376138978421767,
+       "point": 3.42470686032475e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019523291317896066,
+       "upper": 0.0033324274684653214,
+       "point": 0.00019619969803637884
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 66.96594972309482,
+       "point": 6.393101813972133e-09
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.144124207877967e-05,
+       "upper": 0.001736879087541259,
+       "point": 3.424706639270414e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p00-c1-s0",
+   "cluster_key": "k0.01|b0.1|e0.00398107",
+   "dloglik": 3.0231603886932135e-09,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 5.643138703749321e-09,
+    "beta": -0.4352454418208032,
+    "epsilon": 2.1588996147292294e-08,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.7135283466668625,
+    "engine": 0.7096218335827871
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p00-c1-s0",
+    "cluster_key": "k0.01|b0.1|e0.00398107",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019546691098605118,
+       "upper": 0.0011030932370768973,
+       "point": 0.00019573932509949857
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 30.224030861993658,
+       "point": 1.7333195095323936e-08
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.842562714238708e-05,
+       "upper": 0.000345446006527676,
+       "point": 3.938321754772791e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001954669473254688,
+       "upper": 0.001102891453947389,
+       "point": 0.0001957393276428976
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 30.220259154707556,
+       "point": 6.362578937513427e-09
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.842562160960428e-05,
+       "upper": 0.0003454473313092726,
+       "point": 3.938321950548742e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p00-c1-s1",
+   "cluster_key": "k0.01|b0.1|e0.00398107",
+   "dloglik": 1.1386873666197062e-09,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 3.908362887630086e-09,
+    "beta": -0.12357336739471161,
+    "epsilon": -2.4511853450108425e-07,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.11712790645105997,
+    "engine": 0.11711794820803334
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p00-c1-s1",
+    "cluster_key": "k0.01|b0.1|e0.00398107",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019508033198036817,
+       "upper": 0.001522569402410724,
+       "point": 0.00019540751751604833
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 38.87488749316332,
+       "point": 2.2978199803810887e-08
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.756179311567862e-05,
+       "upper": 0.0005178587945777438,
+       "point": 3.861173140428439e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019508031544433527,
+       "upper": 0.001521681952401184,
+       "point": 0.00019540751927458666
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 38.90398408644404,
+       "point": 1.728791561703248e-08
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.756243110696208e-05,
+       "upper": 0.0005174977184862001,
+       "point": 3.8611709611586715e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p01-c0-s0",
+   "cluster_key": "k0.01|b0.1|e0.0158489",
+   "dloglik": -2.5011104298755527e-11,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 4.496275481478683e-08,
+    "beta": 2.3899024413375316e-07,
+    "epsilon": 7.056885994220225e-08,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.08965458656984993,
+    "engine": 0.08493111534653508
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p01-c0-s0",
+    "cluster_key": "k0.01|b0.1|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018510416753311578,
+       "upper": 0.0022560791992983966,
+       "point": 0.0002306950568356759
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 70.74042004731467,
+       "point": 0.002593028550977156
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00014187444910738456,
+       "upper": 0.004631747074401147,
+       "point": 0.00019946884365700174
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001851041008690254,
+       "upper": 0.00239055745359149,
+       "point": 0.00023069508071966763
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 70.75107232979133,
+       "point": 0.002593029977909164
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00014187444870449636,
+       "upper": 0.004147902521864196,
+       "point": 0.00019946887606885733
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p01-c0-s1",
+   "cluster_key": "k0.01|b0.1|e0.0158489",
+   "dloglik": -6.45741238258779e-11,
+   "dtheta_dex": {
+    "eta": -4.340805887794549e-09,
+    "beta": 0.13529058180468698,
+    "epsilon": -1.1842340971602222e-08,
+    "kappa": -0.08820888053462446
+   },
+   "dtheta_dex_measured": {
+    "eta": -4.340805887794549e-09,
+    "beta": 0.13529058180468698,
+    "epsilon": -1.1842340971602222e-08,
+    "kappa": -0.08820888053462446
+   },
+   "gap_nats": {
+    "J": 2.014530764427036e-10,
+    "engine": 3.2741809263825417e-10
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p01-c0-s1",
+    "cluster_key": "k0.01|b0.1|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018586006439606472,
+       "upper": 0.0014173080159887055,
+       "point": 0.00018782619954173878
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 47.75454605979162,
+       "point": 6.5914377928459326e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00012643681579113626,
+       "upper": 0.0019354623471221919,
+       "point": 0.00013768851918395986
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018586006439670158,
+       "upper": 0.0014173081460229398,
+       "point": 0.00018782619766440184
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 47.89743369367378,
+       "point": 9.000585039177765e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00012643681577955066,
+       "upper": 0.0019354623416738864,
+       "point": 0.00013768851542946968
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p01-c1-s0",
+   "cluster_key": "k0.01|b0.1|e0.0158489",
+   "dloglik": -3.754394128918648e-09,
+   "dtheta_dex": {
+    "eta": 3.299457946253674e-06,
+    "beta": 0.008403341721563472,
+    "epsilon": 4.092558337778039e-06,
+    "kappa": 0.00281119953116605
+   },
+   "dtheta_dex_measured": {
+    "eta": 3.299457946253674e-06,
+    "beta": 0.008403341721563472,
+    "epsilon": 4.092558337778039e-06,
+    "kappa": 0.00281119953116605
+   },
+   "gap_nats": {
+    "J": 0.00010922798537649214,
+    "engine": 5.590517685050145e-05
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p01-c1-s0",
+    "cluster_key": "k0.01|b0.1|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018697756775800165,
+       "upper": 0.0006027213451322982,
+       "point": 0.00018769377549213118
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 15.667815823986587,
+       "point": 4.332672868537432e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00014478023525946477,
+       "upper": 0.0005885226892722206,
+       "point": 0.00014883322431891673
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018697756873305678,
+       "upper": 0.0006027176622404636,
+       "point": 0.00018769520146021799
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 15.580040110660773,
+       "point": 4.417323861847784e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0001447802352978293,
+       "upper": 0.0005868800925157418,
+       "point": 0.00014883462685002976
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p01-c1-s1",
+   "cluster_key": "k0.01|b0.1|e0.0158489",
+   "dloglik": 7.3196133598685265e-09,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 5.438974123362019e-06,
+    "beta": 2.0425234166803934e-05,
+    "epsilon": 7.372916465545668e-06,
+    "kappa": -1.946998027430823e-07
+   },
+   "gap_nats": {
+    "J": 0.31561379350023344,
+    "engine": 0.3157276261263178
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "kappa"
+   ],
+   "row": {
+    "cohort": "pure-k0.01-p01-c1-s1",
+    "cluster_key": "k0.01|b0.1|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018805740741234124,
+       "upper": 0.0008726603939093814,
+       "point": 0.00025918539604956667
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 7.792261897952792e-05,
+       "upper": 23.443917778824414,
+       "point": 0.004281268544126122
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00015093185337819998,
+       "upper": 0.000919645246032474,
+       "point": 0.00022323720827942644
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 296.0380335991904,
+       "point": 0.0012799752462539628
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018805574525475254,
+       "upper": 0.0008726620824188118,
+       "point": 0.0002591886420302282
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 7.785286871502383e-05,
+       "upper": 23.36924955971315,
+       "point": 0.004281469900515734
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0001509320363273694,
+       "upper": 0.0009196378838368456,
+       "point": 0.00022324099815778875
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p02-c0-s0",
+   "cluster_key": "k0.01|b0.1|e0.0316228",
+   "dloglik": 9.458744898438454e-11,
+   "dtheta_dex": {
+    "eta": 1.5888259336025671e-10,
+    "beta": -0.1429314765417867,
+    "epsilon": 2.3551141685609546e-08,
+    "kappa": -0.003154217542920455
+   },
+   "dtheta_dex_measured": {
+    "eta": 1.5888259336025671e-10,
+    "beta": -0.1429314765417867,
+    "epsilon": 2.3551141685609546e-08,
+    "kappa": -0.003154217542920455
+   },
+   "gap_nats": {
+    "J": 4.383764462545514e-10,
+    "engine": 3.406057658139616e-10
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p02-c0-s0",
+    "cluster_key": "k0.01|b0.1|e0.0316228",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017715457183825137,
+       "upper": 0.0007776111513186917,
+       "point": 0.00017981854858631883
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 22.18300205247714,
+       "point": 2.244789866144949e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.000246706496150363,
+       "upper": 0.0014883941867527416,
+       "point": 0.0002681118898683932
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017715457183311374,
+       "upper": 0.00077762303845193,
+       "point": 0.00017981854865210378
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 22.577453394458942,
+       "point": 1.615266613458581e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0002467064961513324,
+       "upper": 0.001488373171236675,
+       "point": 0.0002681119044077013
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p02-c0-s1",
+   "cluster_key": "k0.01|b0.1|e0.0316228",
+   "dloglik": -1.1868905858136714e-10,
+   "dtheta_dex": {
+    "eta": 5.058217689334415e-09,
+    "beta": 0.0,
+    "epsilon": 1.7253176867763737e-08,
+    "kappa": 0.0003186122314658267
+   },
+   "dtheta_dex_measured": {
+    "eta": 5.058217689334415e-09,
+    "beta": 0.0,
+    "epsilon": 1.7253176867763737e-08,
+    "kappa": 0.0003186122314658267
+   },
+   "gap_nats": {
+    "J": 3.242348611820489e-10,
+    "engine": 4.611138137988746e-10
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p02-c0-s1",
+    "cluster_key": "k0.01|b0.1|e0.0316228",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017593682060713852,
+       "upper": 0.00045708075036831453,
+       "point": 0.0001785773088335779
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 7.088314006169101,
+       "point": 1.000000000000001e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00024492922795262597,
+       "upper": 0.0008548385496573377,
+       "point": 0.0002661800568398854
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017593682060883774,
+       "upper": 0.0004571507837476762,
+       "point": 0.00017857731091346367
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 7.08831400593633,
+       "point": 1.000000000000001e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00024492922795151,
+       "upper": 0.0008549864110920238,
+       "point": 0.00026618006741439625
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p02-c1-s0",
+   "cluster_key": "k0.01|b0.1|e0.0316228",
+   "dloglik": 4.3655745685100555e-10,
+   "dtheta_dex": {
+    "eta": -8.514556362796633e-08,
+    "beta": -9.052169550604815e-07,
+    "epsilon": -9.702827748717882e-08,
+    "kappa": -1.12795323977543e-08
+   },
+   "dtheta_dex_measured": {
+    "eta": -8.514556362796633e-08,
+    "beta": -9.052169550604815e-07,
+    "epsilon": -9.702827748717882e-08,
+    "kappa": -1.12795323977543e-08
+   },
+   "gap_nats": {
+    "J": 2.6348716346547008e-06,
+    "engine": 2.6355337467975914e-06
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p02-c1-s0",
+    "cluster_key": "k0.01|b0.1|e0.0316228",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017979893502123535,
+       "upper": 0.0002688983856453071,
+       "point": 0.00019996143449348282
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.9908129796291676,
+       "point": 0.001193421018997967
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0002866032790364323,
+       "upper": 0.0005062054685945185,
+       "point": 0.0003294812073387641
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001797989447065456,
+       "upper": 0.00026886847527702977,
+       "point": 0.0001999613952900665
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.990812155489314,
+       "point": 0.0011934185315065065
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0002866032836888529,
+       "upper": 0.0005061945247225737,
+       "point": 0.0003294811337274433
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p02-c1-s1",
+   "cluster_key": "k0.01|b0.1|e0.0316228",
+   "dloglik": -1.1154043022543192e-08,
+   "dtheta_dex": {
+    "eta": 2.9614403821444816e-09,
+    "beta": 0.7041697179897701,
+    "epsilon": -5.364450859173203e-08,
+    "kappa": -0.0032866071949553214
+   },
+   "dtheta_dex_measured": {
+    "eta": 2.9614403821444816e-09,
+    "beta": 0.7041697179897701,
+    "epsilon": -5.364450859173203e-08,
+    "kappa": -0.0032866071949553214
+   },
+   "gap_nats": {
+    "J": 3.8853613659739494e-09,
+    "engine": 1.514126779511571e-08
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p02-c1-s1",
+    "cluster_key": "k0.01|b0.1|e0.0316228",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017931081742747645,
+       "upper": 0.00021121833200439706,
+       "point": 0.0001801809317156692
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.2863380126600588,
+       "point": 4.950508304861593e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00028057858714424574,
+       "upper": 0.0003547684142859175,
+       "point": 0.00028809969228241455
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00017931081742445434,
+       "upper": 0.00021121821562280075,
+       "point": 0.00018018093294431729
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.2925376107771995,
+       "point": 2.505067954581706e-11
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0002805785871127324,
+       "upper": 0.00035476505690049435,
+       "point": 0.00028809965669604145
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p03-c0-s0",
+   "cluster_key": "k0.01|b0.1|e0.0630957",
+   "dloglik": 3.1650415621697903e-10,
+   "dtheta_dex": {
+    "eta": -4.537949139762044e-09,
+    "beta": -0.32908818063713674,
+    "epsilon": 2.0013565858127683e-08,
+    "kappa": 0.008113412201788746
+   },
+   "dtheta_dex_measured": {
+    "eta": -4.537949139762044e-09,
+    "beta": -0.32908818063713674,
+    "epsilon": 2.0013565858127683e-08,
+    "kappa": 0.008113412201788746
+   },
+   "gap_nats": {
+    "J": 3.305153950350359e-05,
+    "engine": 3.267019110353431e-05
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p03-c0-s0",
+    "cluster_key": "k0.01|b0.1|e0.0630957",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016227263982338113,
+       "upper": 0.00033243893886666497,
+       "point": 0.00016595162783191917
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 7.023635337019268,
+       "point": 9.93664034281244e-11
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005190658141940092,
+       "upper": 0.0012417498845808757,
+       "point": 0.0005619920998183522
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016227263961970337,
+       "upper": 0.0003324129544092033,
+       "point": 0.00016595162609788828
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 7.000263236104811,
+       "point": 4.6574841987393745e-11
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005190658142183687,
+       "upper": 0.00124192739674962,
+       "point": 0.0005619921257166002
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p03-c0-s1",
+   "cluster_key": "k0.01|b0.1|e0.0630957",
+   "dloglik": -6.912159733474255e-11,
+   "dtheta_dex": {
+    "eta": -1.7014593820199492e-11,
+    "beta": -1.2633461275658816e-10,
+    "epsilon": -1.893244828576004e-11,
+    "kappa": 6.556655310539616e-12
+   },
+   "dtheta_dex_measured": {
+    "eta": -1.7014593820199492e-11,
+    "beta": -1.2633461275658816e-10,
+    "epsilon": -1.893244828576004e-11,
+    "kappa": 6.556655310539616e-12
+   },
+   "gap_nats": {
+    "J": 7.942792763060424e-06,
+    "engine": 7.942873708088882e-06
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p03-c0-s1",
+    "cluster_key": "k0.01|b0.1|e0.0630957",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016064551920047323,
+       "upper": 0.0003771830968841387,
+       "point": 0.00019046742261028053
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 9.040563891382028,
+       "point": 0.001789752112145662
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005963723460778517,
+       "upper": 0.0016221742616421941,
+       "point": 0.0007477169488369922
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016064551920081112,
+       "upper": 0.0003771826904593154,
+       "point": 0.00019046742260281848
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 9.040563892101524,
+       "point": 0.0017897521116250299
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005963723460904407,
+       "upper": 0.0016221065461967288,
+       "point": 0.0007477169488043965
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p03-c1-s0",
+   "cluster_key": "k0.01|b0.1|e0.0630957",
+   "dloglik": -3.2014213502407074e-10,
+   "dtheta_dex": {
+    "eta": -1.7681348419997952e-07,
+    "beta": -1.9137105601254153e-06,
+    "epsilon": -1.4582306792730989e-07,
+    "kappa": 3.669768616956326e-08
+   },
+   "dtheta_dex_measured": {
+    "eta": -1.7681348419997952e-07,
+    "beta": -1.9137105601254153e-06,
+    "epsilon": -1.4582306792730989e-07,
+    "kappa": 3.669768616956326e-08
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p03-c1-s0",
+    "cluster_key": "k0.01|b0.1|e0.0630957",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016539984420268372,
+       "upper": 0.00021254502658992822,
+       "point": 0.00018111939611209425
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.057336362261536,
+       "point": 0.000991987271407683
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005615979607094212,
+       "upper": 0.0007661282948727263,
+       "point": 0.0006264757177871232
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016539984625689856,
+       "upper": 0.0002125455232949582,
+       "point": 0.00018111932237331493
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.057337524063884,
+       "point": 0.0009919829002438452
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005615979582581774,
+       "upper": 0.0007661294150696581,
+       "point": 0.0006264755074353927
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p03-c1-s1",
+   "cluster_key": "k0.01|b0.1|e0.0630957",
+   "dloglik": -4.511093720793724e-10,
+   "dtheta_dex": {
+    "eta": -9.376811700987136e-11,
+    "beta": -3.1260588166525555e-09,
+    "epsilon": -8.604457724678054e-11,
+    "kappa": 2.2923857468558626e-09
+   },
+   "dtheta_dex_measured": {
+    "eta": -9.376811700987136e-11,
+    "beta": -3.1260588166525555e-09,
+    "epsilon": -8.604457724678054e-11,
+    "kappa": 2.2923857468558626e-09
+   },
+   "gap_nats": {
+    "J": 0.0047503677633358166,
+    "engine": 0.00475036811985774
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p03-c1-s1",
+    "cluster_key": "k0.01|b0.1|e0.0630957",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016565059278689765,
+       "upper": 0.00020022954456749845,
+       "point": 0.00017124681318514293
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.4516891714969433,
+       "point": 0.00031757846336306016
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005654632246683972,
+       "upper": 0.0007157353877148003,
+       "point": 0.0005956057169752389
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00016565059279738194,
+       "upper": 0.00020022945078790747,
+       "point": 0.0001712468131481692
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.4516891716514395,
+       "point": 0.00031757846107712516
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0005654632246599174,
+       "upper": 0.0007157372193671719,
+       "point": 0.0005956057168572345
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p04-c0-s0",
+   "cluster_key": "k0.01|b0.1|e0.251189",
+   "dloglik": 5.093170329928398e-11,
+   "dtheta_dex": {
+    "eta": -1.81200757214649e-09,
+    "beta": -1.9992977064565956e-10,
+    "epsilon": -2.7655851068591225e-09,
+    "kappa": 1.7916702874581722e-10
+   },
+   "dtheta_dex_measured": {
+    "eta": -1.81200757214649e-09,
+    "beta": -1.9992977064565956e-10,
+    "epsilon": -2.7655851068591225e-09,
+    "kappa": 1.7916702874581722e-10
+   },
+   "gap_nats": {
+    "J": 4.235238247929374e-05,
+    "engine": 4.235301548760617e-05
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p04-c0-s0",
+    "cluster_key": "k0.01|b0.1|e0.251189",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.366175504498462e-05,
+       "upper": 0.00012224001955984834,
+       "point": 0.00010040254876307572
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.343619821977838,
+       "point": 1.034511398237168e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0023155502284460537,
+       "upper": 0.002871251842788319,
+       "point": 0.0024770498218773785
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.36615718018508e-05,
+       "upper": 0.00012223991636310978,
+       "point": 0.000100402548344166
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.3436198216575541,
+       "point": 1.0345113977609252e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0023155502304650515,
+       "upper": 0.0028712461739422925,
+       "point": 0.0024770498061035375
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p04-c0-s1",
+   "cluster_key": "k0.01|b0.1|e0.251189",
+   "dloglik": -1.355147105641663e-10,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 6.433992856838766e-13,
+    "beta": 2.7722486007589088e-11,
+    "epsilon": -2.5442333713883177e-12,
+    "kappa": -2.482791246920391e-11
+   },
+   "gap_nats": {
+    "J": 0.024102677126393246,
+    "engine": 0.02410267734558147
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p04-c0-s1",
+    "cluster_key": "k0.01|b0.1|e0.251189",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.401222023241834e-05,
+       "upper": 0.00013578633511709693,
+       "point": 0.00010037164237097663
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.203135230099595,
+       "point": 1.0108479477246645e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0021670913344068823,
+       "upper": 0.0029286552130219994,
+       "point": 0.0023190769381416184
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.401222023094941e-05,
+       "upper": 0.00013578609131630466,
+       "point": 0.00010037164237112533
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.203135230115629,
+       "point": 1.0108479477891904e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0021670913410314916,
+       "upper": 0.0029286552130207925,
+       "point": 0.0023190769381280325
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p04-c1-s0",
+   "cluster_key": "k0.01|b0.1|e0.251189",
+   "dloglik": -2.1827872842550278e-10,
+   "dtheta_dex": {
+    "eta": -2.2206214823335268e-07,
+    "beta": -2.2898056777198726e-05,
+    "epsilon": -1.2497598912580735e-07,
+    "kappa": -6.30144491422288e-05
+   },
+   "dtheta_dex_measured": {
+    "eta": -2.2206214823335268e-07,
+    "beta": -2.2898056777198726e-05,
+    "epsilon": -1.2497598912580735e-07,
+    "kappa": -6.30144491422288e-05
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p04-c1-s0",
+    "cluster_key": "k0.01|b0.1|e0.251189",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.55223353396179e-05,
+       "upper": 0.0001118309105549716,
+       "point": 0.00010267043478126597
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.9674733475034292,
+       "point": 0.0009237259673364973
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.002334397398343836,
+       "upper": 0.0026261766148012095,
+       "point": 0.0024640555410851447
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.552233615776139e-05,
+       "upper": 0.00011183091044520765,
+       "point": 0.00010267038228414148
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.9674755385205075,
+       "point": 0.0009236772654235476
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0023343974116161064,
+       "upper": 0.0026272095408128777,
+       "point": 0.0024640548320092825
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p04-c1-s1",
+   "cluster_key": "k0.01|b0.1|e0.251189",
+   "dloglik": 8.003553375601768e-10,
+   "dtheta_dex": {
+    "eta": -1.7124863123887352e-07,
+    "beta": -2.8254863723084737e-06,
+    "epsilon": -6.017290027152177e-08,
+    "kappa": 6.863630966407048e-06
+   },
+   "dtheta_dex_measured": {
+    "eta": -1.7124863123887352e-07,
+    "beta": -2.8254863723084737e-06,
+    "epsilon": -6.017290027152177e-08,
+    "kappa": 6.863630966407048e-06
+   },
+   "gap_nats": {
+    "J": 0.0045165869378251955,
+    "engine": 0.00451659552345518
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p04-c1-s1",
+    "cluster_key": "k0.01|b0.1|e0.251189",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.768536019134283e-05,
+       "upper": 0.00011443558602609934,
+       "point": 0.00010503020262281753
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.0021594840813675,
+       "point": 0.0006570239103927621
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0023183076817243874,
+       "upper": 0.0026149422362850877,
+       "point": 0.0024512947859162784
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 9.768540061189664e-05,
+       "upper": 0.00011443558651415075,
+       "point": 0.0001050301612078891
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.0021599620317787,
+       "point": 0.0006570196358598274
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.002318307650905916,
+       "upper": 0.0026149450564880968,
+       "point": 0.0024512944462815084
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p05-c0-s0",
+   "cluster_key": "k0.01|b1.0926|e0.00199526",
+   "dloglik": -9.094947017729282e-13,
+   "dtheta_dex": {
+    "eta": -5.262598493195566e-07,
+    "beta": -1.7395904389061589e-06,
+    "epsilon": 7.826294778234342e-07,
+    "kappa": -5.605634542465495e-06
+   },
+   "dtheta_dex_measured": {
+    "eta": -5.262598493195566e-07,
+    "beta": -1.7395904389061589e-06,
+    "epsilon": 7.826294778234342e-07,
+    "kappa": -5.605634542465495e-06
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p05-c0-s0",
+    "cluster_key": "k0.01|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001979944122527581,
+       "upper": 0.03471789918382476,
+       "point": 0.004327254661577204
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.435409533562628,
+       "point": 0.47249320693480906
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 8.229602849059122e-06,
+       "upper": 0.01895713236033182,
+       "point": 0.0007161868085290212
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019799444027040144,
+       "upper": 0.03467435860850973,
+       "point": 0.004327249417994563
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.416578549985629,
+       "point": 0.47249131434106606
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 8.229602781752616e-06,
+       "upper": 0.018957128637769983,
+       "point": 0.0007161880991496401
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p05-c0-s1",
+   "cluster_key": "k0.01|b1.0926|e0.00199526",
+   "dloglik": -9.549694368615746e-12,
+   "dtheta_dex": {
+    "eta": 5.580767482781085e-10,
+    "beta": 7.536982891927404e-10,
+    "epsilon": 6.15062952671677e-09,
+    "kappa": 0.0
+   },
+   "dtheta_dex_measured": {
+    "eta": 5.580767482781085e-10,
+    "beta": 7.536982891927404e-10,
+    "epsilon": 6.15062952671677e-09,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p05-c0-s1",
+    "cluster_key": "k0.01|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00030777900125016544,
+       "upper": 0.006920652418336644,
+       "point": 0.0010454350541703444
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.021252808581362376,
+       "upper": 103.39874895529472,
+       "point": 28.2693923152315
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 1.9711248450270792e-05,
+       "upper": 0.0014257883208316695,
+       "point": 6.058146843303862e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00030777347345049865,
+       "upper": 0.006922345529305447,
+       "point": 0.0010454350555137485
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.0215874724674045,
+       "upper": 103.11485202060996,
+       "point": 28.26939236429174
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 1.97112484977036e-05,
+       "upper": 0.0014287362091073346,
+       "point": 6.058146929101446e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p05-c1-s0",
+   "cluster_key": "k0.01|b1.0926|e0.00199526",
+   "dloglik": -1.5861587598919868e-09,
+   "dtheta_dex": {
+    "eta": -2.2128356005728686e-05,
+    "beta": -7.1608068433157405e-06,
+    "epsilon": -2.8778988576284714e-05,
+    "kappa": 2.6563395042322506e-05
+   },
+   "dtheta_dex_measured": {
+    "eta": -2.2128356005728686e-05,
+    "beta": -7.1608068433157405e-06,
+    "epsilon": -2.8778988576284714e-05,
+    "kappa": 2.6563395042322506e-05
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p05-c1-s0",
+    "cluster_key": "k0.01|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00039396349153552555,
+       "upper": 0.005309365244724612,
+       "point": 0.0013689053080058213
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.0568530081686149,
+       "upper": 81.95136381040123,
+       "point": 0.33961367131419223
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 2.545978688557439e-05,
+       "upper": 0.0009150769510859929,
+       "point": 0.0001027827401449323
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 0.04716875635752306,
+       "upper": null,
+       "point": 1.7857424098222656
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0003926866933332429,
+       "upper": 0.0053108327875955085,
+       "point": 0.001368835560740882
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.057168305412506795,
+       "upper": 81.95138612429297,
+       "point": 0.3396080716854749
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 2.5459795152869958e-05,
+       "upper": 0.0009150790638306357,
+       "point": 0.00010277592936233449
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 0.04687306905857002,
+       "upper": null,
+       "point": 1.785851637163994
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p05-c1-s1",
+   "cluster_key": "k0.01|b1.0926|e0.00199526",
+   "dloglik": 0.0013365678132686298,
+   "dtheta_dex": {
+    "eta": 0.004747835493131002,
+    "beta": 0.007602390068391205,
+    "epsilon": 0.004395393789634477,
+    "kappa": 0.002137027295057437
+   },
+   "dtheta_dex_measured": {
+    "eta": 0.004747835493131002,
+    "beta": 0.007602390068391205,
+    "epsilon": 0.004395393789634477,
+    "kappa": 0.002137027295057437
+   },
+   "gap_nats": {
+    "J": 0.00021664278756361455,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p05-c1-s1",
+    "cluster_key": "k0.01|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.000660591999873365,
+       "upper": 0.001531592126832404,
+       "point": 0.0009839854078387254
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.4383817538053632,
+       "upper": 42.8760438838615,
+       "point": 26.240989024208645
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 4.083266167924233e-05,
+       "upper": 9.862505194379836e-05,
+       "point": 5.7903048802304826e-05
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 3.0369791324867608,
+       "upper": null,
+       "point": 298.5274198665427
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0006606639117214903,
+       "upper": 0.0015218482409015213,
+       "point": 0.000994801642228465
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.4002821939822908,
+       "upper": 42.879948385292174,
+       "point": 26.70438555406909
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 4.0856665172752114e-05,
+       "upper": 9.860255591339629e-05,
+       "point": 5.8492047671271446e-05
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 3.152189039911665,
+       "upper": null,
+       "point": 299.99999999999994
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p06-c0-s0",
+   "cluster_key": "k0.01|b1.0926|e0.0158489",
+   "dloglik": -5.275069270282984e-11,
+   "dtheta_dex": {
+    "eta": -8.065986743598376e-09,
+    "beta": 0.11538294217266236,
+    "epsilon": -9.544514034879489e-08,
+    "kappa": -0.020308731803636054
+   },
+   "dtheta_dex_measured": {
+    "eta": -8.065986743598376e-09,
+    "beta": 0.11538294217266236,
+    "epsilon": -9.544514034879489e-08,
+    "kappa": -0.020308731803636054
+   },
+   "gap_nats": {
+    "J": 3.346940502524376e-10,
+    "engine": 3.5697667044587433e-10
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p06-c0-s0",
+    "cluster_key": "k0.01|b1.0926|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001918737748905309,
+       "upper": 0.0021976895033488163,
+       "point": 0.00019330536731605686
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 53.329274067188344,
+       "point": 4.350383016539716e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.412290343059289e-05,
+       "upper": 0.002052489917502445,
+       "point": 6.993941345652445e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019187377487672088,
+       "upper": 0.0021976895709816015,
+       "point": 0.0001933053637258696
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 53.30035031601852,
+       "point": 5.674275747494406e-12
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.412290339114162e-05,
+       "upper": 0.0020524900584092324,
+       "point": 6.993939808590226e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p06-c0-s1",
+   "cluster_key": "k0.01|b1.0926|e0.0158489",
+   "dloglik": -7.945936886244453e-08,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 2.1411709097051677e-07,
+    "beta": 1.3090056822740644e-06,
+    "epsilon": 3.8497582492510873e-07,
+    "kappa": 0.00022487226597511575
+   },
+   "gap_nats": {
+    "J": 0.039885934749236185,
+    "engine": 0.03924046503152567
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p06-c0-s1",
+    "cluster_key": "k0.01|b1.0926|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019300420174264807,
+       "upper": 0.007344916729879971,
+       "point": 0.0015618319559198913
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 144.74569250860267,
+       "point": 0.10637036668230761
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.474533191841683e-05,
+       "upper": 0.01260258499455141,
+       "point": 0.0014236843064542458
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019300416172731832,
+       "upper": 0.007344916803545956,
+       "point": 0.001561832725938879
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 144.77390569686054,
+       "point": 0.10637068729339078
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.474528090073212e-05,
+       "upper": 0.012602584758806771,
+       "point": 0.001423685568464946
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p06-c1-s0",
+   "cluster_key": "k0.01|b1.0926|e0.0158489",
+   "dloglik": -5.393048922996968e-07,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 8.370937923608951e-08,
+    "beta": 6.006108826199097e-06,
+    "epsilon": 4.910180399120231e-07,
+    "kappa": 0.0006043082479569528
+   },
+   "gap_nats": {
+    "J": 0.12565211313267355,
+    "engine": 0.1190867095356225
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p06-c1-s0",
+    "cluster_key": "k0.01|b1.0926|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019263228811428683,
+       "upper": 0.0013070362493976988,
+       "point": 0.00021742897353886192
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 35.77386459957723,
+       "point": 0.0013744714741451163
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.584489368989223e-05,
+       "upper": 0.0006859511543923245,
+       "point": 7.84377845742099e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019263228803384288,
+       "upper": 0.0013070363369737394,
+       "point": 0.00021742901544785894
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 35.76600071427461,
+       "point": 0.0013744904826351607
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.584472310454383e-05,
+       "upper": 0.0006859998368093353,
+       "point": 7.843787325686791e-05
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p06-c1-s1",
+   "cluster_key": "k0.01|b1.0926|e0.0158489",
+   "dloglik": -3.128661774098873e-10,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 4.6568213774280125e-06,
+    "beta": 1.0507235224799862e-05,
+    "epsilon": 6.970274672219701e-06,
+    "kappa": 3.666279989061773e-08
+   },
+   "gap_nats": {
+    "J": 0.01757284367340617,
+    "engine": 0.023097009732737206
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p06-c1-s1",
+    "cluster_key": "k0.01|b1.0926|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019274476749629895,
+       "upper": 0.0015611682963391476,
+       "point": 0.000373493968761946
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 39.611697503298856,
+       "point": 0.01114936590527159
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.541263063395053e-05,
+       "upper": 0.001155396883405413,
+       "point": 0.00016721580499945437
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019274555866011068,
+       "upper": 0.0015608799401807113,
+       "point": 0.0003734979736574618
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 39.586579306551386,
+       "point": 0.011149635654099188
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 6.541259361337432e-05,
+       "upper": 0.0011553970282411642,
+       "point": 0.00016721848877622857
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p07-c0-s0",
+   "cluster_key": "k0.01|b0.492388|e0.0316228",
+   "dloglik": 5.606852937489748e-08,
+   "dtheta_dex": {
+    "eta": -1.0772541083328976e-07,
+    "beta": -3.117191447675456e-05,
+    "epsilon": -2.7391729631355396e-07,
+    "kappa": -0.0013429385983637274
+   },
+   "dtheta_dex_measured": {
+    "eta": -1.0772541083328976e-07,
+    "beta": -3.117191447675456e-05,
+    "epsilon": -2.7391729631355396e-07,
+    "kappa": -0.0013429385983637274
+   },
+   "gap_nats": {
+    "J": 1.2779767985193757e-05,
+    "engine": 1.2724266071018064e-05
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p07-c0-s0",
+    "cluster_key": "k0.01|b0.492388|e0.0316228",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018151780238906374,
+       "upper": 0.0012587732768690413,
+       "point": 0.00018710183865828676
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 38.324835200233245,
+       "point": 0.00019511002837077634
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.00018367336460504164,
+       "upper": 0.0022883872979523375,
+       "point": 0.00020386430959256165
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018151780261193486,
+       "upper": 0.0012587732624906999,
+       "point": 0.00018710179224825675
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 35.36956415811303,
+       "point": 0.00019509602465876184
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.000183673365145998,
+       "upper": 0.0022882479508585063,
+       "point": 0.0002038641810117364
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p07-c0-s1",
+   "cluster_key": "k0.01|b0.492388|e0.0316228",
+   "dloglik": -3.533386916387826e-10,
+   "dtheta_dex": {
+    "eta": 6.589316080550256e-08,
+    "beta": 0.04657273021957467,
+    "epsilon": 6.772889160790104e-08,
+    "kappa": -0.028986910332955945
+   },
+   "dtheta_dex_measured": {
+    "eta": 6.589316080550256e-08,
+    "beta": 0.04657273021957467,
+    "epsilon": 6.772889160790104e-08,
+    "kappa": -0.028986910332955945
+   },
+   "gap_nats": {
+    "J": 5.229594535194337e-10,
+    "engine": 8.199094736482948e-10
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p07-c0-s1",
+    "cluster_key": "k0.01|b0.492388|e0.0316228",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018289166932633082,
+       "upper": 0.0010721257139175394,
+       "point": 0.0001853398275134557
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 31.82801956145435,
+       "point": 2.476210848874572e-11
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0001996596682699298,
+       "upper": 0.0019197992782762306,
+       "point": 0.0002171523716961925
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00018289166893227922,
+       "upper": 0.0010721292171947928,
+       "point": 0.00018533985563407083
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 31.952579492400822,
+       "point": 2.7565149500569417e-11
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0001996596683078905,
+       "upper": 0.0019197992859127117,
+       "point": 0.0002171524055614411
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k2-p04-c0-s0",
+   "cluster_key": "k2|b0.1|e0.125893",
+   "dloglik": -6.002665031701326e-11,
+   "dtheta_dex": {
+    "eta": 2.3714170110873936e-09,
+    "beta": 8.230405339865482e-09,
+    "epsilon": 1.0943458088349542e-09,
+    "kappa": -7.235138721995836e-09
+   },
+   "dtheta_dex_measured": {
+    "eta": 2.3714170110873936e-09,
+    "beta": 8.230405339865482e-09,
+    "epsilon": 1.0943458088349542e-09,
+    "kappa": -7.235138721995836e-09
+   },
+   "gap_nats": {
+    "J": 1.1719732356141321e-05,
+    "engine": 1.1719719623215497e-05
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k2-p04-c0-s0",
+    "cluster_key": "k2|b0.1|e0.125893",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00013929996342086938,
+       "upper": 0.00017759218546881437,
+       "point": 0.0001429503290525747
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.6834399421067492,
+       "point": 1.0123200062761062e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0011985017955005953,
+       "upper": 0.0015495284719327053,
+       "point": 0.0012622889743339838
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00013929996341947404,
+       "upper": 0.00017759391349035387,
+       "point": 0.00014295032983313916
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 1.6834399355010417,
+       "point": 1.0123200254607941e-06
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0011985017954724388,
+       "upper": 0.0015526527655678186,
+       "point": 0.0012622889775147303
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "realfull-real-mice_M-c1-s1",
+   "cluster_key": "real|mice_M",
+   "dloglik": 5.547917680814862e-11,
+   "dtheta_dex": {
+    "eta": -3.394307543911689e-07,
+    "beta": -5.935125386520945e-07,
+    "epsilon": -4.1636085862647747e-07,
+    "kappa": -5.031223584588621e-07
+   },
+   "dtheta_dex_measured": {
+    "eta": -3.394307543911689e-07,
+    "beta": -5.935125386520945e-07,
+    "epsilon": -4.1636085862647747e-07,
+    "kappa": -5.031223584588621e-07
+   },
+   "gap_nats": {
+    "J": 0.0022047224028938217,
+    "engine": 0.0022047143029340077
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "realfull-real-mice_M-c1-s1",
+    "cluster_key": "real|mice_M",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 4.1518415519836656e-06,
+       "upper": 1.2027875761931854e-05,
+       "point": 6.173597886463427e-06
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.001389503782697141,
+       "upper": 4.9077351885560825,
+       "point": 0.0030274809459013095
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.000340620519977917,
+       "upper": 0.0011663731105509257,
+       "point": 0.0005402533033853692
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 4.151841542039305e-06,
+       "upper": 1.2028563349651696e-05,
+       "point": 6.1735930613775545e-06
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.0013895037207580483,
+       "upper": 4.9077353871049,
+       "point": 0.0030274768085089433
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0003406205085901034,
+       "upper": 0.001166403991486063,
+       "point": 0.0005402527854413685
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Sweden_F_1910_homo-c0-s0",
+   "cluster_key": "real|Sweden_F_1910_homo",
+   "dloglik": 4781.494783101021,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 2.913493162905174,
+    "beta": 3.3183983485134867,
+    "epsilon": 3.4371648548749327,
+    "kappa": -1.8632104999330625
+   },
+   "gap_nats": {
+    "J": 4781.211072670063,
+    "engine": 0.04418292036280036
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "beta"
+   ],
+   "row": {
+    "cohort": "pure-real-Sweden_F_1910_homo-c0-s0",
+    "cluster_key": "real|Sweden_F_1910_homo",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 2.4843054416298798e-06,
+       "upper": null,
+       "point": 4.62712914852618e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.12912223908955708,
+       "upper": null,
+       "point": 9.860976010015036e-05
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.6748122073558376e-06,
+       "upper": 3.6762432259870005e-06,
+       "point": 3.675561470559552e-06
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.0013527484087137573,
+       "point": 0.20789042823530152
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 2.568797461250918e-06,
+       "upper": 7.754186001726044e-06,
+       "point": 3.7914452085782197e-06
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.1347205798680447,
+       "upper": 108.93734025283837,
+       "point": 0.2052665820199339
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.006670455789311991,
+       "upper": 0.016369405538733308,
+       "point": 0.010057465354725062
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 70.74291682430763,
+       "point": 0.002848550964039522
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Denmark_F_1900_hetro-c0-s0",
+   "cluster_key": "real|Denmark_F_1900_hetro",
+   "dloglik": 5209.015998298419,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 3.609001222696632,
+    "beta": 4.076124416653886,
+    "epsilon": 4.1381524481324865,
+    "kappa": -1.52376442411777
+   },
+   "gap_nats": {
+    "J": 5193.9311785439495,
+    "engine": 0.6259731939062476
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "beta"
+   ],
+   "row": {
+    "cohort": "pure-real-Denmark_F_1900_hetro-c0-s0",
+    "cluster_key": "real|Denmark_F_1900_hetro",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 3.640250591600359e-08,
+       "upper": null,
+       "point": 7.057909389420056e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.20413331543565974,
+       "upper": null,
+       "point": 0.00012325930405436116
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 5.2490727715405e-06,
+       "upper": 5.260548501235124e-06,
+       "point": 4.876853181718568e-06
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.02015530559267627,
+       "point": 0.20720199278683185
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 1.3591996043162272e-05,
+       "upper": 7.762370052113376e-05,
+       "point": 2.868648265457229e-05
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.6430937455135908,
+       "upper": 4.873648059821365,
+       "point": 1.4687373121994503
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.03408800532658775,
+       "upper": 0.9941488368396452,
+       "point": 0.06703353608056303
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.7345425580857037,
+       "point": 0.006203395973928605
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "censor-k0.0316-p05-c0-s1",
+   "cluster_key": "k0.0316|b1.0926|e0.00199526",
+   "dloglik": 0.0008966610996594682,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 0.00636112543216627,
+    "beta": 4.337775261419014,
+    "epsilon": 0.013033370449131228,
+    "kappa": -5.477121254719663
+   },
+   "gap_nats": {
+    "J": 12.898064343463602,
+    "engine": 12.315649653959326
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "censor-k0.0316-p05-c0-s1",
+    "cluster_key": "k0.0316|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019947547097835203,
+       "upper": 0.00040313679173074765,
+       "point": 0.00020002144685325933
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.0103490955287766,
+       "point": 7.180259326510966e-09
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.0648382901614889,
+       "upper": null,
+       "point": 5.646386434910651e-06
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00019947597307537327,
+       "upper": 0.0004093433181792925,
+       "point": 0.00020297272850150404
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.01964925669419138,
+       "point": 0.00015628431414380396
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.03740085580873176,
+       "upper": null,
+       "point": 5.8184052723682685e-06
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "het-k0.01-p01-c1-s0",
+   "cluster_key": "k0.01|b0.1|e0.0158489",
+   "dloglik": 7.516064215451479e-09,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 9.683992416945483e-09,
+    "beta": 2.4177614386147202e-08,
+    "epsilon": 1.718607327576954e-08,
+    "kappa": 2.2505764368095633e-06
+   },
+   "gap_nats": {
+    "J": 2.123054613439308,
+    "engine": 2.123054608120583
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "het-k0.01-p01-c1-s0",
+    "cluster_key": "k0.01|b0.1|e0.0158489",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0008780667320359714,
+       "upper": 0.0019852035290227965,
+       "point": 0.0010591863366124126
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.09883949757949127,
+       "upper": 70.52277051833966,
+       "point": 0.07225329251845766
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.002135382439473873,
+       "upper": 0.007336943517515593,
+       "point": 0.0038834729608122395
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 0.08619253766025735,
+       "upper": null,
+       "point": 0.0015554234589616274
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0008780667037314716,
+       "upper": 0.0019851562848554366,
+       "point": 0.001059186360230379
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.10387945293605076,
+       "upper": 70.54863365688247,
+       "point": 0.07225329654087187
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.002129069480075578,
+       "upper": 0.007336943509160404,
+       "point": 0.0038834731144905725
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 0.0861915375634809,
+       "upper": null,
+       "point": 0.0015554315194104755
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p15-c1-s0",
+   "cluster_key": "k0.01|b1425.1|e7.94328",
+   "dloglik": 0.00022299011470749974,
+   "dtheta_dex": {
+    "eta": 0.0009753542182787586,
+    "beta": 0.001480501360686338,
+    "epsilon": 0.001472205200746266,
+    "kappa": 0.0
+   },
+   "dtheta_dex_measured": {
+    "eta": 0.0009753542182787586,
+    "beta": 0.001480501360686338,
+    "epsilon": 0.001472205200746266,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p15-c1-s0",
+    "cluster_key": "k0.01|b1425.1|e7.94328",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0006482634628859423,
+       "upper": 0.0010231766193341408,
+       "point": 0.0007609893267672672
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.030054701750068236,
+       "upper": 0.0581992124942989,
+       "point": 0.037968702755912465
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.590296493685459e-05,
+       "upper": 7.011601615745307e-05,
+       "point": 4.477958286834781e-05
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.04672013422080281,
+       "point": 0.0010000000000000002
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0006482372403712016,
+       "upper": 0.0010231661463795422,
+       "point": 0.0007627003046251575
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.03004611142600784,
+       "upper": 0.058514494480524516,
+       "point": 0.03809835818887678
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.5942392793843515e-05,
+       "upper": 7.015920077331967e-05,
+       "point": 4.493163775806071e-05
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.04836517892469019,
+       "point": 0.0010000000000000002
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-k0.01-p15-c1-s1",
+   "cluster_key": "k0.01|b1425.1|e7.94328",
+   "dloglik": -6.752683111699298e-05,
+   "dtheta_dex": {
+    "eta": -4.8558085817350274e-05,
+    "beta": -7.902460718825255e-05,
+    "epsilon": -1.3424157339389805e-05,
+    "kappa": 0.0
+   },
+   "dtheta_dex_measured": {
+    "eta": -4.8558085817350274e-05,
+    "beta": -7.902460718825255e-05,
+    "epsilon": -1.3424157339389805e-05,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 0.0,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-k0.01-p15-c1-s1",
+    "cluster_key": "k0.01|b1425.1|e7.94328",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0005381998898089522,
+       "upper": 0.0008608998659731466,
+       "point": 0.0006446671064299462
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.0221863912973174,
+       "upper": 0.045520202163736846,
+       "point": 0.029294039750621143
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 2.608446324491475e-05,
+       "upper": 5.271070499064956e-05,
+       "point": 3.386667415036945e-05
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.07085258806818745,
+       "point": 0.0010000000000000002
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.000538375240771844,
+       "upper": 0.0008609062609130877,
+       "point": 0.0006445950307945837
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.022183854198528592,
+       "upper": 0.04552036510813157,
+       "point": 0.029288709866226323
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 2.610424467690923e-05,
+       "upper": 5.271094452218595e-05,
+       "point": 3.386562733868986e-05
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.07366160180775037,
+       "point": 0.0010000000000000002
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "censor-k0.01-p05-c0-s0",
+   "cluster_key": "k0.01|b1.0926|e0.00199526",
+   "dloglik": -4.001776687800884e-11,
+   "dtheta_dex": {
+    "eta": -2.0382647329069276e-10,
+    "beta": 0.14270372312867158,
+    "epsilon": -2.182240266643115e-08,
+    "kappa": 0.0
+   },
+   "dtheta_dex_measured": {
+    "eta": -2.0382647329069276e-10,
+    "beta": 0.14270372312867158,
+    "epsilon": -2.182240266643115e-08,
+    "kappa": 0.0
+   },
+   "gap_nats": {
+    "J": 1.0504663805477321e-10,
+    "engine": 1.4370016288012266e-10
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [],
+   "row": {
+    "cohort": "censor-k0.01-p05-c0-s0",
+    "cluster_key": "k0.01|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001994044390317388,
+       "upper": 0.00020049917606238313,
+       "point": 0.00019996078276696163
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.36450334958905,
+       "point": 1.574745233534637e-10
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 4.751612729050524e-06,
+       "upper": 1.6524597395505903e-05,
+       "point": 5.561790509349092e-06
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.0001994044390319772,
+       "upper": 0.00020049917606438476,
+       "point": 0.00019996078267311447
+      },
+      "beta": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.366733894581224,
+       "point": 2.1873285702620174e-10
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 4.751612789044824e-06,
+       "upper": 1.652459505757249e-05,
+       "point": 5.561790229880588e-06
+      },
+      "kappa": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "censor-k0.01-p05-c1-s1",
+   "cluster_key": "k0.01|b1.0926|e0.00199526",
+   "dloglik": -0.000139028637931915,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 0.001904154571711257,
+    "beta": 0.004014643408477418,
+    "epsilon": 0.0028081819879361117,
+    "kappa": -0.00024356361463558822
+   },
+   "gap_nats": {
+    "J": 0.0472177807278058,
+    "engine": 0.05086361489156843
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "censor-k0.01-p05-c1-s1",
+    "cluster_key": "k0.01|b1.0926|e0.00199526",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00037414460984515666,
+       "upper": 0.0004892146903245513,
+       "point": 0.00041965447316932923
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.010335545473962877,
+       "upper": 0.018092827511315347,
+       "point": 0.013368028815974542
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 1.8622338879759448e-05,
+       "upper": 2.7322262087273146e-05,
+       "point": 2.178392579577011e-05
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.019273735116084028,
+       "point": 0.0012424653425931777
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00037410953767222225,
+       "upper": 0.0004893355097835123,
+       "point": 0.0004214984784921089
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.010331624320020523,
+       "upper": 0.018093461073420587,
+       "point": 0.013492176581091472
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 1.8622449404689544e-05,
+       "upper": 2.7343135053877992e-05,
+       "point": 2.1925238736648144e-05
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.019254411766024857,
+       "point": 0.0012417687311463892
+      }
+     }
+    }
+   }
+  }
+ ],
+ "n_pairs": 40,
+ "n_attributable": 25,
+ "excluded_stale": [
+  "pure-k0.01-p00-c0-s0",
+  "pure-k0.01-p00-c0-s1",
+  "pure-k0.01-p00-c1-s0",
+  "pure-k0.01-p00-c1-s1",
+  "pure-k0.01-p01-c0-s0",
+  "pure-k0.01-p01-c1-s1",
+  "pure-k0.01-p04-c0-s1",
+  "pure-k0.01-p06-c0-s1",
+  "pure-k0.01-p06-c1-s0",
+  "pure-k0.01-p06-c1-s1",
+  "pure-real-Sweden_F_1910_homo-c0-s0",
+  "pure-real-Denmark_F_1900_hetro-c0-s0",
+  "censor-k0.0316-p05-c0-s1",
+  "het-k0.01-p01-c1-s0",
+  "censor-k0.01-p05-c1-s1"
+ ],
+ "excluded_why": {
+  "pure-k0.01-p00-c0-s0": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p00-c0-s1": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p00-c1-s0": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p00-c1-s1": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p01-c0-s0": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p01-c1-s1": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p04-c0-s1": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p06-c0-s1": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p06-c1-s0": "stale: a gap above 0.01 nats",
+  "pure-k0.01-p06-c1-s1": "stale: a gap above 0.01 nats",
+  "pure-real-Sweden_F_1910_homo-c0-s0": "stale: a gap above 0.01 nats",
+  "pure-real-Denmark_F_1900_hetro-c0-s0": "stale: a gap above 0.01 nats",
+  "censor-k0.0316-p05-c0-s1": "stale: a gap above 0.01 nats",
+  "het-k0.01-p01-c1-s0": "stale: a gap above 0.01 nats",
+  "censor-k0.01-p05-c1-s1": "stale: a gap above 0.01 nats"
+ },
+ "tolerance_dex": 0.0049,
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 20261117
+ },
+ "share": {
+  "share": 0.0,
+  "k": 0,
+  "n": 100,
+  "lo95": 0.0,
+  "upper95": 0.0,
+  "se_cluster": 0.0,
+  "se_binomial": 0.0,
+  "design_effect": NaN
+ },
+ "share_all_cohorts": {
+  "share": 0.05161290322580645,
+  "k": 8,
+  "n": 155,
+  "lo95": 0.01098901098901099,
+  "upper95": 0.109375,
+  "se_cluster": 0.029794713787992436,
+  "se_binomial": 0.01777076458253292,
+  "design_effect": 2.811034712221784
+ },
+ "dloglik_max_abs": 5209.015998298419,
+ "dtheta_dex_max_abs": {
+  "eta": 0.004747835493131002,
+  "beta": 0.7041697179897701,
+  "epsilon": 0.004395393789634477,
+  "kappa": 0.08820888053462446
+ },
+ "n_shape_changes": 5,
+ "shape_changes": {
+  "pure-k0.01-p01-c1-s1": [
+   "kappa"
+  ],
+  "pure-real-Sweden_F_1910_homo-c0-s0": [
+   "eta",
+   "beta"
+  ],
+  "pure-real-Denmark_F_1900_hetro-c0-s0": [
+   "eta",
+   "beta"
+  ]
+ },
+ "precondition": {
+  "passed": true,
+  "share": 0.0,
+  "upper95": 0.0,
+  "n_ends": 100,
+  "design_effect": NaN,
+  "alternative": null
+ },
+ "g1_heads": [
+  "d929700fd25f9c5de12bf3a7351c836e808b1887"
+ ],
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "waves": [
+  {
+   "wave": 1,
+   "job_id": "66448",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 3612.5,
+   "elements_cpu_s": 2839.881529,
+   "lsf_cpu_s": 3612.5,
+   "missing": []
+  },
+  {
+   "wave": 2,
+   "job_id": "81116",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 3860.854525,
+   "elements_cpu_s": 3860.854525,
+   "lsf_cpu_s": 571.0,
+   "missing": []
+  },
+  {
+   "wave": 3,
+   "job_id": "100449",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 6795.1,
+   "elements_cpu_s": 5279.658,
+   "lsf_cpu_s": 6795.1,
+   "missing": []
+  },
+  {
+   "wave": 4,
+   "job_id": "107419",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 6,
+   "states": {
+    "DONE": 6
+   },
+   "element_cpu_s": 5476.6,
+   "elements_cpu_s": 5213.294898,
+   "lsf_cpu_s": 5476.6,
+   "missing": []
+  },
+  {
+   "wave": 5,
+   "job_id": "108252",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 4,
+   "states": {
+    "DONE": 4
+   },
+   "element_cpu_s": 4527.9,
+   "elements_cpu_s": 4497.313399000001,
+   "lsf_cpu_s": 4527.9,
+   "missing": []
+  }
+ ],
+ "stopped": false,
+ "unsubmitted": [],
+ "packed": {
+  "logs": "sraging_006b/1c27b62/g2a/logs '*.out'",
+  "tree": "sraging_006b/1c27b62/g2a"
+ },
+ "factor": 2.6741464933485037,
+ "price_cpu_h": 8.0,
+ "plan": [
+  [
+   "censor-k0.01-p05-c0-s0",
+   "censor-k0.01-p05-c1-s1",
+   "pure-k0.01-p02-c0-s1",
+   "pure-k0.01-p02-c1-s1",
+   "pure-k0.01-p01-c0-s1",
+   "pure-k0.01-p02-c0-s0",
+   "pure-k0.01-p03-c0-s1",
+   "pure-k0.01-p02-c1-s0",
+   "pure-k0.01-p04-c0-s0",
+   "pure-k0.01-p03-c1-s0"
+  ],
+  [
+   "pure-k0.01-p03-c0-s0",
+   "pure-k0.01-p04-c0-s1",
+   "pure-k0.01-p04-c1-s1",
+   "pure-k0.01-p03-c1-s1",
+   "pure-k0.01-p07-c0-s0",
+   "pure-k0.01-p06-c0-s0",
+   "pure-k0.01-p07-c0-s1",
+   "het-k0.01-p01-c1-s0",
+   "pure-k0.01-p00-c0-s1",
+   "censor-k0.0316-p05-c0-s1"
+  ],
+  [
+   "pure-k0.01-p15-c1-s0",
+   "pure-k0.01-p00-c0-s0",
+   "pure-k0.01-p06-c0-s1",
+   "pure-k0.01-p01-c0-s0",
+   "pure-k0.01-p01-c1-s1",
+   "pure-k0.01-p06-c1-s1",
+   "pure-k0.01-p00-c1-s1",
+   "pure-k0.01-p04-c1-s0",
+   "pure-k0.01-p00-c1-s0",
+   "pure-k0.01-p15-c1-s1"
+  ],
+  [
+   "pure-real-Denmark_F_1900_hetro-c0-s0",
+   "pure-k0.01-p06-c1-s0",
+   "pure-k0.01-p01-c1-s0",
+   "pure-real-Sweden_F_1910_homo-c0-s0",
+   "pure-k0.01-p05-c0-s0",
+   "pure-k0.01-p05-c1-s1"
+  ],
+  [
+   "realfull-real-mice_M-c1-s1",
+   "pure-k0.01-p05-c0-s1",
+   "pure-k2-p04-c0-s0",
+   "pure-k0.01-p05-c1-s0"
+  ]
+ ],
+ "configuration": "gate_006b.g2_v1_configuration",
+ "ledger": "tests/acceptance/results/gate_006b/g2a_ledger.json",
+ "manifests_sha256": {
+  "tests/acceptance/rules_006b.toml": "0b3b62da213b5bf7baa7e54b733f6c2ebbc4bfcd5ec43c9957012b25b926e353"
+ },
+ "cap": {
+  "cap_cpu_h": 10.0,
+  "cpu_spent_h": 6.744833244722223,
+  "capped": false,
+  "where": "wexac"
+ }
+}

@@ -1,0 +1,2059 @@
+{
+ "phase": "census",
+ "written_at": "2026-12-10T14:39:11Z",
+ "repo_head": "3bdc1f3bb1ccf90aef3a135613792635af692b4b",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_008.toml": "ca9a58dcb1e9579015847638d1666a072f5c5f63"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 9.275880336761475,
+ "cpu_s": 2.21066,
+ "status": "pass",
+ "n_flagged_i": 246,
+ "undecided_i": [],
+ "open_ii_v": {},
+ "manifest": {
+  "path": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_methods_release/VERSIONS.toml",
+  "sha256": "17fd658454cb170f3798b813c579eeb3ab2c064a1c9ddad1a168f01c05a9d14f"
+ },
+ "census": {
+  "schema": "sraging.census/1",
+  "base": "v0.1.1",
+  "head": "HEAD",
+  "head_commit": "3bdc1f3bb1ccf90aef3a135613792635af692b4b",
+  "manifest": "VERSIONS.toml",
+  "manifest_sha256": "17fd658454cb170f3798b813c579eeb3ab2c064a1c9ddad1a168f01c05a9d14f",
+  "n_files": 389,
+  "files": [
+   "NOTICE",
+   "README.md",
+   "divergences/register.toml",
+   "docs/algorithms/main.pdf",
+   "docs/algorithms/main.tex",
+   "docs/algorithms/sections/check_report.tex",
+   "docs/algorithms/sections/heterogeneity.tex",
+   "docs/algorithms/sections/interventions.tex",
+   "docs/algorithms/sections/profile_engine.tex",
+   "docs/user/install.md",
+   "docs/user/prepare-data.md",
+   "docs/user/reading-the-report.md",
+   "docs/user/troubleshooting.md",
+   "docs/user/tutorial.md",
+   "examples/data/SOURCE.md",
+   "examples/results/itp_c2016_het3_control_female_ref_lead.json",
+   "examples/results/itp_c2016_het3_control_female_ref_nocomb.json",
+   "examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json",
+   "pyproject.toml",
+   "src/sraging/__init__.py",
+   "src/sraging/calibrators/profile_engine.py",
+   "src/sraging/check.py",
+   "src/sraging/cli.py",
+   "src/sraging/compare/__init__.py",
+   "src/sraging/compare/claims.py",
+   "src/sraging/compare/decide.py",
+   "src/sraging/compare/effects.py",
+   "src/sraging/compare/engine.py",
+   "src/sraging/compare/family.py",
+   "src/sraging/compare/fixed.py",
+   "src/sraging/compare/leverage.py",
+   "src/sraging/compare/registry.py",
+   "src/sraging/compare/result.py",
+   "src/sraging/compare/run.py",
+   "src/sraging/compare/scope.py",
+   "src/sraging/data/costs_008.json",
+   "src/sraging/engine/evaluator.py",
+   "src/sraging/engine/grid.py",
+   "src/sraging/fingerprint.py",
+   "src/sraging/inference/__init__.py",
+   "src/sraging/inference/coords.py",
+   "src/sraging/inference/leverage.py",
+   "src/sraging/inference/objective.py",
+   "src/sraging/inference/stages.py",
+   "src/sraging/inference/walker.py",
+   "src/sraging/registry.py",
+   "src/sraging/report/__init__.py",
+   "src/sraging/report/content.py",
+   "src/sraging/report/figures.py",
+   "src/sraging/report/render.py",
+   "tests/acceptance/results/census_006b.json",
+   "tests/acceptance/results/census_008.json",
+   "tests/acceptance/results/claims-001_003.json",
+   "tests/acceptance/results/claims_008.json",
+   "tests/acceptance/results/closure_008_start.json",
+   "tests/acceptance/results/f0_008.json",
+   "tests/acceptance/results/freeze_008.json",
+   "tests/acceptance/results/g1_006b.json",
+   "tests/acceptance/results/g1_rerun_006b.json",
+   "tests/acceptance/results/g2a_006b.json",
+   "tests/acceptance/results/g2b_006b.json",
+   "tests/acceptance/results/g3_006b.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/censor-k0.01-p05-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/censor-k0.01-p05-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/censor-k0.0316-p05-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/het-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p07-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p07-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p15-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p15-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-k2-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-real-Denmark_F_1900_hetro-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/pure-real-Sweden_F_1910_homo-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1-rerun/realfull-real-mice_M-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1-rerun_ledger.json",
+   "tests/acceptance/results/gate_006b/g1/censor-k0.01-p05-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/censor-k0.01-p05-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/censor-k0.0316-p05-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/het-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p07-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p07-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p15-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k0.01-p15-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1/pure-k2-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-real-Denmark_F_1900_hetro-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/pure-real-Sweden_F_1910_homo-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g1/realfull-real-mice_M-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g1_ledger.json",
+   "tests/acceptance/results/gate_006b/g2a/censor-k0.01-p05-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/censor-k0.01-p05-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/censor-k0.0316-p05-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/het-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p07-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p07-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p15-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p15-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-k2-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-real-Denmark_F_1900_hetro-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/pure-real-Sweden_F_1910_homo-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2a/realfull-real-mice_M-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2a_ledger.json",
+   "tests/acceptance/results/gate_006b/g2b/censor-real-Denmark_F_1890_hetro-c0-s1__v1.json",
+   "tests/acceptance/results/gate_006b/g2b/censor-real-Denmark_M_1890_hetro-c0-s1__v1.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_F_1900_hetro-c0-s0__v1.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_F_1900_hetro-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_M_1890_homo-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_M_1900_homo-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-Sweden_F_1910_hetro-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-Sweden_F_1910_homo-c0-s0__v1.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-combined_human_F-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g2b/pure-real-combined_human_F-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g2b_ledger.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c0-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c1-s0.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c1-s1.json",
+   "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p02-c0-s0.json",
+   "tests/acceptance/results/gate_006b/g3_ledger.json",
+   "tests/acceptance/results/gate_006b/pc1/pure-real-Denmark_M_1900_hetro-c2-s0.json",
+   "tests/acceptance/results/gate_006b/pc1_ledger.json",
+   "tests/acceptance/results/gate_006b/pc2/itp_plus_age0.json",
+   "tests/acceptance/results/gate_006b/pc2_ledger.json",
+   "tests/acceptance/results/gate_008/C_ledger.json",
+   "tests/acceptance/results/gate_008/T_ledger.json",
+   "tests/acceptance/results/gate_008/mac_ledger.jsonl",
+   "tests/acceptance/results/gate_008/tau/epyc7702.json",
+   "tests/acceptance/results/gate_008/tau/epyc9634.json",
+   "tests/acceptance/results/ids_006b.json",
+   "tests/acceptance/results/pc1_006b.json",
+   "tests/acceptance/results/pc2_006b.json",
+   "tests/acceptance/results/pilot_006b.json",
+   "tests/acceptance/results/plants_008.json",
+   "tests/acceptance/results/refs_008.json",
+   "tests/acceptance/results/shim_006b.json",
+   "tests/acceptance/results/stored_006b.json",
+   "tests/acceptance/results/t001_008.json",
+   "tests/acceptance/results/tau_008.json",
+   "tests/acceptance/results/unchanged_006b.json",
+   "tests/acceptance/rules_006b.toml",
+   "tests/acceptance/rules_008.toml",
+   "tests/acceptance/test_results_006b.py",
+   "tests/acceptance/test_results_008.py",
+   "tests/data/SOURCE.md",
+   "tests/data/comparison_fixture_008.json",
+   "tests/parity/test_engine_t1_segments_007.py",
+   "tests/unit/engine/test_reference_diffusion.py",
+   "tests/unit/engine/test_reference_mp_scheme.py",
+   "tests/unit/test_acceptance_003_tools.py",
+   "tests/unit/test_acceptance_006.py",
+   "tests/unit/test_acceptance_006b.py",
+   "tests/unit/test_acceptance_008.py",
+   "tests/unit/test_api_refusals.py",
+   "tests/unit/test_check.py",
+   "tests/unit/test_check_plants.py",
+   "tests/unit/test_cli.py",
+   "tests/unit/test_cli_006b.py",
+   "tests/unit/test_cli_check.py",
+   "tests/unit/test_cli_compare.py",
+   "tests/unit/test_cli_cost_line.py",
+   "tests/unit/test_cli_report.py",
+   "tests/unit/test_compare_claims.py",
+   "tests/unit/test_compare_leverage.py",
+   "tests/unit/test_compare_refusals.py",
+   "tests/unit/test_compare_run.py",
+   "tests/unit/test_comparison_result.py",
+   "tests/unit/test_coords_006b.py",
+   "tests/unit/test_decide.py",
+   "tests/unit/test_docs_008.py",
+   "tests/unit/test_effects.py",
+   "tests/unit/test_family.py",
+   "tests/unit/test_fingerprint.py",
+   "tests/unit/test_fixed_mode.py",
+   "tests/unit/test_g1_compare.py",
+   "tests/unit/test_gate_008.py",
+   "tests/unit/test_grid_jax2_policy.py",
+   "tests/unit/test_inference_layer.py",
+   "tests/unit/test_known_007.py",
+   "tests/unit/test_labsheet_008.py",
+   "tests/unit/test_ledger_007.py",
+   "tests/unit/test_ledger_008.py",
+   "tests/unit/test_leverage_engine.py",
+   "tests/unit/test_objective_006b.py",
+   "tests/unit/test_oracle_fp_piecewise.py",
+   "tests/unit/test_oracle_v033_hosts.py",
+   "tests/unit/test_panel_003d.py",
+   "tests/unit/test_profile_engine.py",
+   "tests/unit/test_reading_key_008.py",
+   "tests/unit/test_readme.py",
+   "tests/unit/test_register.py",
+   "tests/unit/test_release_008.py",
+   "tests/unit/test_report_content.py",
+   "tests/unit/test_report_render.py",
+   "tests/unit/test_report_verify.py",
+   "tests/unit/test_rules_006b.py",
+   "tests/unit/test_segmented_objective.py",
+   "tests/unit/test_sessions_008.py",
+   "tests/unit/test_stages_006b.py",
+   "tests/unit/test_version_008.py",
+   "tests/unit/test_walker_006b.py",
+   "tests/unit/test_walker_007.py",
+   "tools/acceptance_003.py",
+   "tools/acceptance_006.py",
+   "tools/acceptance_006b.py",
+   "tools/acceptance_008.py",
+   "tools/evidence_006b.py",
+   "tools/exit_draft_008.py",
+   "tools/gate_006b.py",
+   "tools/gate_008.py",
+   "tools/known_007.py",
+   "tools/labsheet_008.py",
+   "tools/ledger_007.py",
+   "tools/ledger_008.py",
+   "tools/ledger_run.py",
+   "tools/ledger_run_008.py",
+   "tools/make_comparison_fixture_008.py",
+   "tools/oracle_fp_piecewise.py",
+   "tools/oracle_v033.py",
+   "tools/plants_008.py",
+   "tools/reading_key_008.py",
+   "tools/release_008.py",
+   "tools/rules_006b.py",
+   "tools/sessions_008.py",
+   "tools/shim_006b.py",
+   "tools/verify_readme.py",
+   "uv.lock"
+  ],
+  "flagged": {
+   "i": [
+    {
+     "file": "docs/algorithms/main.pdf",
+     "pattern": "docs/algorithms/main.pdf",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "docs/algorithms/sections/interventions.tex",
+     "pattern": "interventions.tex",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "src/sraging/compare/engine.py",
+     "pattern": "recal/",
+     "where": "content",
+     "line": 46
+    },
+    {
+     "file": "src/sraging/inference/coords.py",
+     "pattern": "R2",
+     "where": "content",
+     "line": 24
+    },
+    {
+     "file": "tests/acceptance/results/census_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/census_008.json",
+     "pattern": "R2",
+     "where": "content",
+     "line": 1017
+    },
+    {
+     "file": "tests/acceptance/results/census_008.json",
+     "pattern": "2026-11-11_J100",
+     "where": "content",
+     "line": 1035
+    },
+    {
+     "file": "tests/acceptance/results/census_008.json",
+     "pattern": "itp_analysis",
+     "where": "content",
+     "line": 1065
+    },
+    {
+     "file": "tests/acceptance/results/census_008.json",
+     "pattern": "recal/",
+     "where": "content",
+     "line": 1011
+    },
+    {
+     "file": "tests/acceptance/results/census_008.json",
+     "pattern": "Rapa",
+     "where": "content",
+     "line": 331
+    },
+    {
+     "file": "tests/acceptance/results/census_008.json",
+     "pattern": "C2009",
+     "where": "content",
+     "line": 331
+    },
+    {
+     "file": "tests/acceptance/results/g1_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/g1_rerun_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/g2a_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/g2b_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/g3_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/censor-k0.01-p05-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/censor-k0.01-p05-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/censor-k0.0316-p05-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/het-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p00-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p01-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p02-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p03-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p04-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p05-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p06-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p07-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p07-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p15-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k0.01-p15-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-k2-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-real-Denmark_F_1900_hetro-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/pure-real-Sweden_F_1910_homo-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun/realfull-real-mice_M-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1-rerun_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/censor-k0.01-p05-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/censor-k0.01-p05-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/censor-k0.0316-p05-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/het-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p00-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p01-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p02-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p03-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p04-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p05-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p06-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p07-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p07-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p15-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k0.01-p15-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-k2-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-real-Denmark_F_1900_hetro-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/pure-real-Sweden_F_1910_homo-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1/realfull-real-mice_M-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g1_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/censor-k0.01-p05-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/censor-k0.01-p05-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/censor-k0.0316-p05-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/het-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p00-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p01-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p02-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p03-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p04-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p05-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p06-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p07-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p07-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p15-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k0.01-p15-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-k2-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-real-Denmark_F_1900_hetro-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/pure-real-Sweden_F_1910_homo-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a/realfull-real-mice_M-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2a_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/censor-real-Denmark_F_1890_hetro-c0-s1__v1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/censor-real-Denmark_M_1890_hetro-c0-s1__v1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_F_1900_hetro-c0-s0__v1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_F_1900_hetro-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_M_1890_homo-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-Denmark_M_1900_homo-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-Sweden_F_1910_hetro-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-Sweden_F_1910_homo-c0-s0__v1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-combined_human_F-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b/pure-real-combined_human_F-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g2b_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p01-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p02-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p03-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p04-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p06-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p07-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p08-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p09-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p11-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p12-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p13-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p14-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p16-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p17-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p18-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p19-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p20-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p21-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p22-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.01-p23-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c0-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c1-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p01-c1-s1.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3/pure-k0.0316-p02-c0-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/g3_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/pc1/pure-real-Denmark_M_1900_hetro-c2-s0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/pc1_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/pc2/itp_plus_age0.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/gate_006b/pc2_ledger.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/ids_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/pc1_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/pc2_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/pilot_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/shim_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/stored_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/acceptance/results/unchanged_006b.json",
+     "pattern": "006b records",
+     "where": "path",
+     "line": null
+    },
+    {
+     "file": "tests/unit/test_release_008.py",
+     "pattern": "R2",
+     "where": "content",
+     "line": 73
+    },
+    {
+     "file": "tests/unit/test_release_008.py",
+     "pattern": "2026-11-11_J100",
+     "where": "content",
+     "line": 74
+    },
+    {
+     "file": "tests/unit/test_release_008.py",
+     "pattern": "itp_analysis",
+     "where": "content",
+     "line": 75
+    },
+    {
+     "file": "tests/unit/test_release_008.py",
+     "pattern": "recal/",
+     "where": "content",
+     "line": 76
+    },
+    {
+     "file": "tests/unit/test_release_008.py",
+     "pattern": "Rapa",
+     "where": "content",
+     "line": 77
+    },
+    {
+     "file": "tests/unit/test_release_008.py",
+     "pattern": "C2009",
+     "where": "content",
+     "line": 77
+    },
+    {
+     "file": "tools/acceptance_008.py",
+     "pattern": "R2",
+     "where": "content",
+     "line": 622
+    },
+    {
+     "file": "tools/acceptance_008.py",
+     "pattern": "Rapa",
+     "where": "content",
+     "line": 558
+    },
+    {
+     "file": "tools/acceptance_008.py",
+     "pattern": "C2009",
+     "where": "content",
+     "line": 558
+    },
+    {
+     "file": "tools/make_comparison_fixture_008.py",
+     "pattern": "R2",
+     "where": "content",
+     "line": 3
+    },
+    {
+     "file": "tools/make_comparison_fixture_008.py",
+     "pattern": "Rapa",
+     "where": "content",
+     "line": 21
+    },
+    {
+     "file": "tools/make_comparison_fixture_008.py",
+     "pattern": "C2009",
+     "where": "content",
+     "line": 21
+    },
+    {
+     "file": "tools/release_008.py",
+     "pattern": "R2",
+     "where": "content",
+     "line": 34
+    },
+    {
+     "file": "tools/release_008.py",
+     "pattern": "2026-11-11_J100",
+     "where": "content",
+     "line": 36
+    },
+    {
+     "file": "tools/release_008.py",
+     "pattern": "itp_analysis",
+     "where": "content",
+     "line": 36
+    },
+    {
+     "file": "tools/release_008.py",
+     "pattern": "recal/",
+     "where": "content",
+     "line": 37
+    },
+    {
+     "file": "tools/release_008.py",
+     "pattern": "Rapa",
+     "where": "content",
+     "line": 37
+    },
+    {
+     "file": "tools/release_008.py",
+     "pattern": "C2009",
+     "where": "content",
+     "line": 37
+    }
+   ],
+   "ii": [],
+   "iii": [],
+   "iv": [],
+   "v": []
+  },
+  "decided_by": "Naveh 2026-12-09 (T043): 'Hold back 007's evidence (Recommended)'; README, interventions.tex, main.pdf and the register ship edited to quote no R2 number"
+ },
+ "decisions": {
+  "docs/algorithms/sections/interventions.tex": "release",
+  "docs/algorithms/main.pdf": "release"
+ },
+ "group_decisions": {
+  "r2-results": "exclude",
+  "007-synthetic": "exclude",
+  "007-tools": "exclude",
+  "006b-records": "release",
+  "008-code": "release",
+  "citations": "release"
+ },
+ "groups": {
+  "008-code": 5,
+  "006b-records": 237,
+  "citations": 2,
+  "r2-results": 2
+ },
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4"
+ },
+ "cap": {
+  "cap_cpu_h": 3.5,
+  "cpu_spent_h": 0.001848053888888889,
+  "capped": false,
+  "where": "mac",
+  "cell": "B"
+ }
+}

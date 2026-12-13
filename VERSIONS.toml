@@ -22,8 +22,8 @@ preprint = "TBD"                       # bioRxiv DOI once posted
 id      = "sraging"
 kind    = "code"
 repo    = "~/code/sraging"
-ref     = "v0.1.1"                     # tag 2026-11-25: commit d368157 (PR #14). src/ identical to v0.1.0 (33213ce); study counts and the tests' and tools' path defaults removed (Naveh, 2026-11-25)
-paths   = ["src", "pyproject.toml", "uv.lock", "README.md", "docs/algorithms", "examples", "divergences", "tests", "tools"]   # docs/planning and specs are internal process, not released; tools/ holds the test and acceptance harnesses the tests import
+ref     = "v0.2.0rc2"                  # release candidate 2026-12-10: commit 5e90e5e (local tag, not pushed), spec 008; sent by the sraging session (manifest change 20261210-151758; Naveh T054: the methods session edits). Released 0.1.0 had "v0.1.1" (d368157)
+paths   = ["src", "pyproject.toml", "uv.lock", "README.md", "docs/algorithms", "docs/user", "NOTICE", "examples", "divergences", "tests", "tools"]   # docs/planning and specs are internal process, not released; tools/ holds the test and acceptance harnesses the tests import
 # tests: Naveh 2026-11-23 ("the tests and their results should be easily accessible"). Left out: the data-cleaning
 # tests of spec 005 and the project inventory, which name or pin the studies' unpublished files.
 exclude = ["tests/acceptance/cleaning_records_005.toml", "tests/acceptance/rules_005.toml",
@@ -32,7 +32,17 @@ exclude = ["tests/acceptance/cleaning_records_005.toml", "tests/acceptance/rules
            "tests/acceptance/results/unchanged_005.json", "tests/acceptance/results/units_005.json",
            "tests/acceptance/results/workers_005.json", "tests/acceptance/results/p5_inventory_004.json",
            "tests/acceptance/test_results_005.py", "tests/unit/test_p5_inventory_004.py", "tools/p5_inventory_004.py",
-           "**/__pycache__/**"]
+           "**/__pycache__/**",
+           # spec 007's evidence and the ITP R2 results are held back (Naveh 2026-12-09, census T043), and spec 008's
+           # CLI compare record, which ran on the Rapamycin arm (sraging's rc2 manifest change, 20261210-151758)
+           "tests/acceptance/results/gate_007/**", "tests/acceptance/results/*_007.json",
+           "tests/acceptance/results/*_007_*.json", "tests/acceptance/rules_007.toml",
+           "tests/acceptance/test_results_007.py",
+           "tools/acceptance_007.py", "tools/census_007.py", "tools/e2e_007.py", "tools/gate_007.py",
+           "tools/nullcell_007.py", "tools/parity_007.py", "tools/evidence_007.py",
+           "tests/unit/test_census_007.py", "tests/unit/test_parity_007.py", "tests/unit/test_acceptance_007.py",
+           "tests/unit/test_e2e_007.py", "tests/unit/test_gate_007.py", "tests/unit/test_nullcell_007.py",
+           "tests/acceptance/results/compare_cli_008.json", "tests/acceptance/results/gate_008/compare_cli/**"]
 dest    = "components/sraging"
 include = true
 note    = "likelihood engine, default calibrator profile_jax2 1.0.1 (port), leverage check, cohort generator, CLI, tests and their stored results"

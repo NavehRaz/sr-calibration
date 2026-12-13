@@ -82,6 +82,27 @@ def fingerprint(root=SNAP) -> dict:
     return out
 
 
+#: hosts other than the snapshot's on which byte identity is claimed, each by its own check and decision:
+#: (machine, platform) -> why. MANIFEST.json (tests/oracle, never edited) keeps the snapshot's own host.
+ACCEPTED_HOSTS = {
+    ("arm64", "macOS-26.7.3-arm64-arm-64bit-Mach-O"):
+        "Naveh 2026-11-23 (spec 006b, T050; the rule tools/oracle_v033.py's ACCEPTED_HOSTS follows): the same Mac after "
+        "the restart's macOS update (26.5.2 -> 26.7.3), accepted by check: spec 002's engine parity tests against this "
+        "oracle must pass byte for byte on it, and any byte change fails them",
+}
+
+
+def host_problems(machine=None, plat=None) -> list[str]:
+    """The host part of `preflight`: [] on the snapshot's host or an ACCEPTED_HOSTS one, else the reason."""
+    man = _read_manifest()
+    machine = platform.machine() if machine is None else machine
+    plat = platform.platform() if plat is None else plat
+    if (machine, plat) == (man["host"]["machine"], man["host"]["platform"]) or (machine, plat) in ACCEPTED_HOSTS:
+        return []
+    return [f"host {machine} {plat} is not the snapshot host {man['host']['machine']} {man['host']['platform']} "
+            f"(byte identity is claimed only there and on ACCEPTED_HOSTS)"]
+
+
 def preflight(worker: bool = False) -> list[str]:
     """Every reason the oracle would not be valid here (empty = valid). `worker=True` also checks that
     THIS process (the one about to import SRK) has its bytecode redirected."""
@@ -116,9 +137,7 @@ def preflight(worker: bool = False) -> list[str]:
         if os.environ.get(var):
             problems.append(f"{var} is set ({os.environ[var]!r}): it changes the oracle's numerics")
     # hostname deliberately not compared (macOS assigns it from the network; see tools/oracle_v033.py)
-    if platform.machine() != man["host"]["machine"] or platform.platform() != man["host"]["platform"]:
-        problems.append(f"host {platform.machine()} {platform.platform()} is not the snapshot host "
-                        f"{man['host']['machine']} {man['host']['platform']}")
+    problems += host_problems()                 # the snapshot's host, or one accepted by check (ACCEPTED_HOSTS)
     return problems
 
 

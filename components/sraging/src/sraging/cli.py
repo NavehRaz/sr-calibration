@@ -1,5 +1,6 @@
 """`sraging fit-cohort` (T034; contracts/cli.md), and spec 005's `fit-set` and `clean` (specs/005-data-plots-cli/
-contracts/cli.md).
+contracts/cli.md); spec 008's `--version`, cost line, data fingerprint and profile_engine provenance line
+(specs/008-interface-release/contracts/cli.md).
 
 fit-cohort's exit codes: 0 fit completed (warnings may have fired) | 2 usage error | 3 CSV refused | 4 unsupported
 calibrator, option or runtime | 5 the fit failed (status error:*; JSON still written if requested).
@@ -26,7 +27,9 @@ class _Parser(argparse.ArgumentParser):
 
 def build_parser() -> argparse.ArgumentParser:
     from sraging import registry
+    import sraging
     p = _Parser(prog="sraging", description="The SR (saturating-removal) ageing model.")
+    p.add_argument("--version", action="version", version=f"sraging {sraging.__version__}")
     sub = p.add_subparsers(dest="command", required=True, parser_class=_Parser)
     f = sub.add_parser("fit-cohort", help=f"fit one cohort (default calibrator {registry.DEFAULT})",
                        description=f"Fit one survival cohort (CSV: age, event) with a calibrator (default "
@@ -42,16 +45,106 @@ def build_parser() -> argparse.ArgumentParser:
                    help="fit the time range [LO, HI] (HI may be inf), as the tester's window rule applies it; only "
                         "profile_jax2_w (h = 0) and profile_jax2_h (h fitted) fit a window (spec 006)")
     f.add_argument("--calibrator", default=registry.DEFAULT, help=f"NAME[@VERSION] (default {registry.DEFAULT}; also "
-                                                                    "profile_jax2_h, profile_v033)")
+                                                                    "profile_jax2_h, profile_jax2_w (fits a window), "
+                                                                    "profile_v033, profile_engine (opt-in, spec 006b))")
     cg = f.add_mutually_exclusive_group()
     cg.add_argument("--combinations", choices=("lead", "all"), default=None,
                     help="jax2 calibrators: 'lead' (the default, the frozen lead group) or 'all' (all six); "
-                         "profile_v033 gives none")
+                         "profile_v033 and profile_engine give none")
     cg.add_argument("--no-combinations", action="store_true",
-                    help="skip the combination claims (jax2 calibrators; profile_v033 gives none)")
+                    help="skip the combination claims (jax2 calibrators; profile_v033 and profile_engine give none)")
     _add_fit_set(sub)
     _add_clean(sub)
+    _add_compare(sub)
+    for mod in _plugins():
+        mod.add_parser(sub)
     return p
+
+
+def _add_compare(sub):
+    """spec 008 FR-011 (research R11): a thin wrapper over spec 007's sraging.compare.compare."""
+    from sraging.compare.scope import EXPERIMENTAL_LINE
+    q = sub.add_parser("compare", help="compare a treated arm with its own control (experimental, spec 007)",
+                       description=f"{EXPERIMENTAL_LINE}. Reads both CSVs as cohorts with the same data options, calls "
+                                   "sraging.compare.compare and prints its decision, effects and coverage label; "
+                                   "--json writes the ComparisonResult.")
+    q.add_argument("--control", required=True, help="the control's CSV (age, event)")
+    q.add_argument("--arm", required=True, help="the treated arm's CSV (age, event)")
+    g = q.add_mutually_exclusive_group(required=True)
+    g.add_argument("--delta", type=float, help="recording resolution, in the ages' units (> 0), for both cohorts")
+    g.add_argument("--continuous", action="store_true", help="the ages are exact, continuous times")
+    q.add_argument("--time-unit", required=True, help="the ages' unit, for both cohorts")
+    q.add_argument("--window", nargs="+", type=float, required=True, metavar="T",
+                   help="T0 [T1]: the treatment window; T1 omitted for an open window, T0 0 for chronic")
+    q.add_argument("--mode", choices=("joint", "fixed"), default="joint",
+                   help="joint (the default: the control's parameters fitted with the arm) or fixed (held at the "
+                        "control-alone fit, as ITP recal)")
+    q.add_argument("--json", help="write the ComparisonResult JSON here")
+
+
+def _main_compare(args) -> int:
+    """`sraging compare`: two Cohorts, sraging.compare.compare, the decision printed, the result written (FR-011)."""
+    import sraging.compare as C
+    from sraging.cohort import Cohort
+    from sraging.compare.scope import EXPERIMENTAL_LINE, scoped
+    from sraging.errors import CohortDataError, CohortSpecError, UnsupportedOptionError
+    w = args.window
+    if len(w) > 2 or (len(w) == 2 and not w[1] > w[0]):
+        build_parser().error(f"argument --window: give T0 or T0 T1 with T1 > T0, got {' '.join(f'{x:g}' for x in w)}")
+    window = (w[0], w[1] if len(w) == 2 else None)
+    try:
+        import os
+        cohorts = [Cohort.from_csv(path, delta=args.delta, continuous=args.continuous, time_unit=args.time_unit,
+                                   name=os.path.splitext(os.path.basename(path))[0])      # each named by its file stem
+                   for path in (args.control, args.arm)]
+    except (CohortDataError, CohortSpecError, OSError) as ex:
+        print(f"sraging: CSV refused: {ex}", file=sys.stderr)
+        return 3
+    print(EXPERIMENTAL_LINE, flush=True)
+    try:
+        res = C.compare(cohorts[0], cohorts[1], window=window, mode=args.mode)
+    except UnsupportedOptionError as ex:
+        print(f"sraging: {ex}", file=sys.stderr)
+        return 4
+    except Exception as ex:  # noqa: BLE001 -- reported by name, exit 5
+        print(f"sraging: the comparison failed: {type(ex).__name__}: {ex}", file=sys.stderr)
+        return 5
+    dec = res.decision or {}
+    om = dec.get("omnibus") or {}
+    print(f"decision: {dec.get('verdict')} · selected {', '.join(dec.get('selected') or []) or 'none'} · "
+          f"equivalence group {', '.join(dec.get('equivalence_group') or []) or 'none'}")
+    print(f"omnibus: Lambda {_fmt(om.get('Lambda'))} on {om.get('df')} df, p {_fmt(om.get('p'))} "
+          f"({scoped(om.get('calibration_source') or 'not measured')})")
+    for e in res.effects or []:                # compare.claims.effect_claim: delta = log m, ends in delta
+        print(f"effect delta_{e.get('direction')}: {e.get('shape')} [{_fmt(e.get('lo')) or 'box'}, "
+              f"{_fmt(e.get('hi')) or 'box'}] (delta-hat {_fmt(e.get('delta_hat'))}, m {_fmt(e.get('m_hat'))}; box "
+              f"null {_fmt((e.get('null_box') or [None])[0])} to {_fmt((e.get('null_box') or [None, None])[1])}) "
+              f"{e.get('label') or ''}".rstrip())
+    print(f"coverage: {scoped(res.coverage)}")
+    if args.json:
+        res.to_json(args.json)
+        print(f"-> {args.json}")
+    return 0 if res.status == "ok" else 5
+
+
+#: spec 008's subcommands defined by their own modules: each module has add_parser(subparsers) and main(args) -> int
+#: (contracts/cli.md). A module not built yet is absent from the parser; any other import error propagates.
+SUBCOMMAND_MODULES = {"check": "sraging.check", "report": "sraging.report"}
+
+
+def _plugins() -> list:
+    import importlib
+    out = []
+    for name in SUBCOMMAND_MODULES.values():
+        try:
+            m = importlib.import_module(name)
+        except ModuleNotFoundError as ex:
+            if ex.name != name:
+                raise
+            continue
+        if hasattr(m, "add_parser"):
+            out.append(m)
+    return out
 
 
 def _add_input(q, *, cage):
@@ -155,16 +248,71 @@ def _print_result(r, args, out):
     else:
         print("RESULT ok — warning checks NOT RUN — this result has not been checked for the known "
               "v0.3.3 failure signatures", file=out)
+    print(provenance_line(r), file=out)
+
+
+def provenance_line(r) -> str:
+    """The run's provenance line. For profile_engine, whose J grid has no single dt (dt and dt_ceiling are None), the
+    grid's policy and mesh summary are printed instead ([T-ENGINE-CLI-PROVENANCE], spec 008 FR-013); every other
+    calibrator's line is unchanged."""
     p = r.provenance
     pk, g = p.get("package", {}), p.get("grid", {})
-    print(f"provenance: sraging {pk.get('version')} @ {str(pk.get('git_sha'))[:12]}"
-          f"{' (dirty)' if pk.get('dirty') else ''} · numerics {p.get('numerics')} · engine {p.get('engine')} · "
-          f"grid N={g.get('N')} dt={g.get('dt')} tau_max={g.get('tau_max')} dt_ceiling={g.get('dt_ceiling')}",
-          file=out)
+    head = (f"provenance: sraging {pk.get('version')} @ {str(pk.get('git_sha'))[:12]}"
+            f"{' (dirty)' if pk.get('dirty') else ''} · numerics {p.get('numerics')} · engine {p.get('engine')} · ")
+    if (p.get("calibrator") or {}).get("name") == "profile_engine" and g.get("policy"):
+        m = g.get("mesh") or {}
+        if m.get("kind") == "graded":
+            mesh = (f"graded mesh {m.get('n_nodes')} nodes, dt {_fmt(m.get('dt_min'))} to {_fmt(m.get('dt_max'))}, "
+                    f"tau_end {_fmt(m.get('tau_end'))}")
+        elif m.get("kind") == "uniform":
+            mesh = f"uniform mesh dt {_fmt(m.get('dt'))}"
+        else:
+            mesh = "mesh not recorded"
+        return (head + f"grid N={g.get('N')} · grid policy {g.get('policy')} (v{g.get('policy_version')}) · {mesh} · "
+                       f"tau_max={g.get('tau_max')}")
+    return head + (f"grid N={g.get('N')} dt={g.get('dt')} tau_max={g.get('tau_max')} "
+                   f"dt_ceiling={g.get('dt_ceiling')}")
+
+
+#: spec 008 FR-013, research R12: measured costs on the public example, written from P2's records
+COSTS_RESOURCE = "data/costs_008.json"
+NOT_MEASURED = "cost: not measured for this calibrator and mode"
+_MODE_TEXT = {"none": "without combinations", "lead": "with lead combinations", "all": "with all combinations"}
+
+
+def _load_costs() -> dict:
+    import importlib.resources
+    import json
+    try:
+        return json.loads(importlib.resources.files("sraging").joinpath(COSTS_RESOURCE).read_text())
+    except (FileNotFoundError, OSError, ValueError):
+        return {"entries": []}
+
+
+def cost_line(name: str, version: str, mode: str, costs: dict) -> str:
+    """The line printed before a fit: the measured cost of `name@version` in combinations `mode` ("none", "lead",
+    "all") on the public example, or that it is not measured (a prediction for another cohort is not a measurement)."""
+    want = f"{name}@{version}"
+    e = next((x for x in costs.get("entries") or () if x.get("calibrator") == want and x.get("combinations") == mode),
+             None)
+    if e is None:
+        return NOT_MEASURED
+    return (f"cost: {want} {_MODE_TEXT[mode]} took {e['cpu_s']:,.0f} CPU-s ({e['wall_s'] / 60.0:.0f} min) on "
+            f"{e['cohort']} (n {e['n']}, {e['host']}); your cohort's cost depends on its size and your machine.")
+
+
+def _combinations_mode(name: str, combos) -> str:
+    """The combinations mode a fit-cohort call runs: none for calibrators without combinations or --no-combinations,
+    lead by default for the jax2 calibrators."""
+    if name in NO_COMBINATIONS or combos is False:
+        return "none"
+    return combos or "lead"
 
 
 #: spec 006 (FR-024): profile_v033 runs its own leverage check; a v033 result without the block predates it
 V033_LEVERAGE_LINE = "leverage: NOT RUN (a profile_v033 result written before spec 006)"
+#: calibrators that give no combination claims: a combination flag is ignored with a note (spec 003 FR-018; 006b)
+NO_COMBINATIONS = ("profile_v033", "profile_engine")
 
 
 def window_refused(calibrator: str):
@@ -199,11 +347,13 @@ def window_line(r):
 
 
 def _leverage_line(r):
-    """Spec 003f: the leverage check's one line for a jax2 result, and since spec 006 (FR-024) for profile_v033's own;
-    a result without the block says it was not run ("no warnings fired" must not read as "the leverage check
-    passed"); None for anything else."""
-    v033 = ((r.provenance or {}).get("calibrator") or {}).get("name") == "profile_v033"
-    if (r.provenance or {}).get("numerics") != "jax2" and not v033:
+    """Spec 003f: the leverage check's one line for a jax2 result, since spec 006 (FR-024) for profile_v033's own and
+    since spec 006b for profile_engine's (`inference.leverage.check_engine`, the same block); a result without the
+    block says it was not run ("no warnings fired" must not read as "the leverage check passed"); None for anything
+    else."""
+    name = ((r.provenance or {}).get("calibrator") or {}).get("name")
+    v033 = name == "profile_v033"
+    if (r.provenance or {}).get("numerics") != "jax2" and name not in ("profile_v033", "profile_engine"):
         return None
     b = (r.diagnostics or {}).get("leverage")
     if b is None:
@@ -234,6 +384,9 @@ def _print_jax2(r, out):
     for n in (r.diagnostics or {}).get("notes") or []:        # spec 003b: notes are not warnings
         if n.get("code") != "SHARP_COHORT_LIMIT":              # printed on the DT_RULE line (spec 003g N2)
             print(f"note: {n.get('message')}", file=out)
+    if ((r.provenance or {}).get("calibrator") or {}).get("name") == "profile_engine":
+        _print_engine(r, out)
+        return
     if r.mechanisms is None and r.nuisance is None:
         return
     assumption = (r.diagnostics or {}).get("assumptions")
@@ -282,6 +435,28 @@ def _print_jax2(r, out):
         print(f"L_SR = {_fmt(lsr['L_SR'])} {lsr.get('time_unit') or ''} (the SR mean lifetime at theta-hat); box in "
               f"L_SR units: " + ", ".join(f"{sym[p]} in [{_fmt(v[0])}, {_fmt(v[1])}]" for p, v in bl.items() if p in sym),
               file=out)
+    _print_gap(r, out)
+
+
+def _print_engine(r, out):
+    """Spec 006b (contracts/cli.md): profile_engine's stages, its no-combinations note and the gap (its leverage line
+    is `_leverage_line`'s)."""
+    import sraging
+    m = r.mechanisms
+    if m is not None:
+        rf = m.get("refit") or {}
+        refit = f"fired ({rf.get('rounds')} rounds)" if rf.get("fired") else "not fired"
+        widened = ", ".join(m.get("widened") or []) or "none"
+        recentred = "re-centred" if m.get("recentred") else "not re-centred"
+        print(f"mechanisms: N={m.get('N')} · re-fit {refit} · {recentred}"
+              f" · inner polish improved {m.get('inner_polish_improved', 0)}"
+              f" · bisected nodes {m.get('bisect_nodes', 0)} · widened {widened}"
+              f" · Nelder-Mead fallbacks {m.get('n_fallback', 0)}", file=out)
+    print("note: " + sraging.NO_COMBINATIONS_NOTE.format(name="profile_engine"), file=out)
+    _print_gap(r, out)
+
+
+def _print_gap(r, out):
     if r.gap_nats:
         print(f"gap: the best point the fit evaluated beats theta-hat by {r.gap_nats:.3g} nats "
               f"({'above' if r.gap_nats > 1.92 else 'below'} the 1.92-nat threshold)", file=out)
@@ -293,8 +468,13 @@ def main(argv=None) -> int:
     from sraging.cohort import Cohort
 
     args = build_parser().parse_args(argv)
+    if args.command in SUBCOMMAND_MODULES:     # spec 008: check, report
+        import importlib
+        return importlib.import_module(SUBCOMMAND_MODULES[args.command]).main(args)
     if args.delta is not None and not (math.isfinite(args.delta) and args.delta > 0):
         build_parser().error(f"argument --delta: must be a finite number > 0, got {args.delta!r}")
+    if args.command == "compare":
+        return _main_compare(args)
     if args.command == "fit-set":
         return _main_fit_set(args)
     if args.command == "clean":
@@ -311,10 +491,17 @@ def main(argv=None) -> int:
         print(f"sraging: CSV refused: {ex}", file=sys.stderr)
         return 3
     combos = False if args.no_combinations else args.combinations
-    if combos is not None and name == "profile_v033":
+    if combos is not None and name in NO_COMBINATIONS:
         flag = "--no-combinations" if args.no_combinations else f"--combinations {args.combinations}"
-        print(f"note: {flag} ignored: profile_v033 gives no combination claims", file=sys.stderr)
+        print(f"note: {flag} ignored: {name} gives no combination claims", file=sys.stderr)
         combos = None
+    try:                                       # spec 008 FR-013: the measured cost, before the fit starts
+        from sraging import registry
+        resolved = registry.get(name, version or None).version
+    except Exception:  # noqa: BLE001 -- an unknown calibrator is refused by the fit itself, by name
+        resolved = None
+    if resolved is not None:
+        print(cost_line(name, resolved, _combinations_mode(name, combos), _load_costs()), file=sys.stderr, flush=True)
     try:
         r = _fit(cohort, name, version or None, combos)
     except (UnknownCalibratorError, UnsupportedOptionError, RuntimeConfigError) as ex:
@@ -328,6 +515,10 @@ def main(argv=None) -> int:
         return 5
     if r.theta_hat is not None and args.time_unit != r.theta_hat.time_unit:
         r = dataclasses.replace(r, theta_hat=dataclasses.replace(r.theta_hat, time_unit=args.time_unit))
+    if isinstance(r.cohort, dict):             # spec 008 FR-010: the data fingerprint, written by the CLI only
+        from sraging.fingerprint import data_sha256
+        sha, unit = data_sha256(cohort.ages, cohort.events, args.time_unit)
+        r = dataclasses.replace(r, cohort={**r.cohort, "data_sha256": sha, "data_unit": unit})
     _print_result(r, args, sys.stdout)
     if args.json:
         r.to_json(args.json)

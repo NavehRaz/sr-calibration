@@ -58,6 +58,27 @@ def _freeze():
     return out
 
 
+#: hosts other than the snapshot's on which byte identity is claimed, each by its own check and decision:
+#: (machine, platform) -> why. MANIFEST.json (tests/oracle, never edited) keeps the snapshot's own host.
+ACCEPTED_HOSTS = {
+    ("arm64", "macOS-26.7.3-arm64-arm-64bit-Mach-O"):
+        "Naveh 2026-11-23 (spec 006b, T049): the same Mac after the restart's macOS update (26.5.2 -> 26.7.3), "
+        "accepted by check: spec 001's claims re-run on it must give 40/40 equal bytes against the records made on "
+        "26.5.2, and any byte change fails it (tests/acceptance/results/claims-001_003.json)",
+}
+
+
+def host_problems(machine=None, plat=None) -> list[str]:
+    """The host part of `preflight`: [] on the snapshot's host or an ACCEPTED_HOSTS one, else the reason."""
+    man = json.load(open(MANIFEST))
+    machine = platform.machine() if machine is None else machine
+    plat = platform.platform() if plat is None else plat
+    if (machine, plat) == (man["host"]["machine"], man["host"]["platform"]) or (machine, plat) in ACCEPTED_HOSTS:
+        return []
+    return [f"host {machine} {plat} is not the snapshot host {man['host']['machine']} {man['host']['platform']} "
+            f"(byte identity is claimed only there and on ACCEPTED_HOSTS)"]
+
+
 def preflight() -> list[str]:
     """Every reason the side-by-side comparison would not be valid in this process (empty = valid)."""
     problems = []
@@ -95,9 +116,7 @@ def preflight() -> list[str]:
     # "naveh-mac", gethostname() now says "MC06268844" on the same machine -- MANIFEST.json was born on
     # this filesystem 2 s after its own `created` stamp, in the repo whose initial commit was made here).
     # The stable identity, the hardware UUID, is recorded in every acceptance result (host_identity()).
-    if platform.machine() != man["host"]["machine"] or platform.platform() != man["host"]["platform"]:
-        problems.append(f"host {platform.machine()} {platform.platform()} is not the snapshot host "
-                        f"{man['host']['machine']} {man['host']['platform']} (byte identity is claimed only there)")
+    problems += host_problems()                 # the snapshot's host, or one accepted by check (ACCEPTED_HOSTS)
     return problems
 
 

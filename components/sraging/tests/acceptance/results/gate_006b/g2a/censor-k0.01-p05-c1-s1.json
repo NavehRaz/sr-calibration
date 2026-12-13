@@ -1,0 +1,184 @@
+{
+ "cell": "g2a",
+ "cohort_id": "censor-k0.01-p05-c1-s1",
+ "configuration": {
+  "exceptions": "swallow",
+  "grid": {
+   "policy": "v033",
+   "version": 1
+  },
+  "ll_source": "scipy",
+  "name": "v033@v1",
+  "numerics": "v1",
+  "order": [
+   "eta",
+   "beta",
+   "epsilon",
+   "kappa"
+  ],
+  "stages": {
+   "bisect": false,
+   "inner_polish": false,
+   "recentre": false,
+   "refit": false,
+   "widen": false
+  }
+ },
+ "cpu_model": "AMD EPYC 9754 128-Core Processor",
+ "cpu_s": 259.377292,
+ "element_cpu_s": 261.780558,
+ "fit_cpu_s": 244.74394960200001,
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "host": "cn812.wexac.weizmann.ac.il",
+ "lsf_index": "2",
+ "lsf_jobid": "66448",
+ "n": 10000,
+ "role": "censor_tie",
+ "side": {
+  "claims": {
+   "beta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.528bf248d6831p-7",
+    "n_components": 1,
+    "point": "0x1.ba1c94957563ep-7",
+    "shape": "closed",
+    "upper": "0x1.287179e53c0e2p-6"
+   },
+   "epsilon": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.386ecfa87af8dp-16",
+    "n_components": 1,
+    "point": "0x1.6fd82eeec60b4p-16",
+    "shape": "closed",
+    "upper": "0x1.cabddeee7c93cp-16"
+   },
+   "eta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.884843abb85e6p-12",
+    "n_components": 1,
+    "point": "0x1.b9f922e3124afp-12",
+    "shape": "closed",
+    "upper": "0x1.008d80172016cp-11"
+   },
+   "kappa": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": "0x1.4585b05b9dcd9p-10",
+    "shape": "upper_bound",
+    "upper": "0x1.3b76db35aece9p-6"
+   }
+  },
+  "counters": {
+   "n_alt_start": 5,
+   "n_eval": 1111,
+   "n_f": 1111,
+   "n_f_calls": 1321,
+   "n_fallback": 5,
+   "n_fallback_improved": 1,
+   "n_g": 4990,
+   "n_g_calls": 6563,
+   "n_grad": 4990,
+   "n_polish": 34,
+   "n_polish_extend": 0,
+   "n_polish_improved": 2,
+   "n_polish_moved": 0,
+   "n_restart": 47,
+   "n_restart_deferred": 1,
+   "n_restart_plateau": 4,
+   "n_restart_skipped": 6,
+   "n_restart_won": 14,
+   "p1_rejections": 7
+  },
+  "grid": {
+   "beta": {
+    "down": "dev_stop",
+    "n_nodes": 12,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "epsilon": {
+    "down": "dev_stop",
+    "n_nodes": 10,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "eta": {
+    "down": "dev_stop",
+    "n_nodes": 9,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "kappa": {
+    "down": "box_edge",
+    "gain_nats": "0x1.a0acbb5080000p-5",
+    "n_nodes": 11,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "new_centre": "0x1.08c3f3e0370cep-10",
+    "old_centre": "0x1.4585b05b9dcd9p-10",
+    "recentred": true,
+    "up": "dev_stop"
+   }
+  },
+  "loglik": "-0x1.2486863661184p+14",
+  "status": "ok",
+  "theta_hat": {
+   "beta": "0x1.ba1c94957563ep-7",
+   "epsilon": "0x1.6fd82eeec60b4p-16",
+   "eta": "0x1.b9f922e3124afp-12",
+   "kappa": "0x1.4585b05b9dcd9p-10"
+  },
+  "view": "g1-side/1"
+ },
+ "sraging_file": "/home/labs/alon/navehr/sraging_006b/1c27b62/g2a/repo/src/sraging/__init__.py",
+ "sraging_from_deploy": true,
+ "status": "ok",
+ "walk": {
+  "archive_points": 6101,
+  "configuration": {
+   "exceptions": "swallow",
+   "grid": {
+    "policy": "v033",
+    "version": 1
+   },
+   "ll_source": "scipy",
+   "name": "v033@v1",
+   "numerics": "v1",
+   "order": [
+    "eta",
+    "beta",
+    "epsilon",
+    "kappa"
+   ],
+   "stages": {
+    "bisect": false,
+    "inner_polish": false,
+    "recentre": false,
+    "refit": false,
+    "widen": false
+   }
+  },
+  "gap_nats": 0.05086361489156843,
+  "ll_best": -18721.580203200585,
+  "loglik": -18721.631066815477,
+  "loglik_program": "scipy",
+  "refit": {
+   "enabled": false,
+   "fired": false
+  },
+  "stale": "minor",
+  "z_hat": [
+   -7.7716943902747655,
+   -4.305645274031773,
+   -10.727872130978621,
+   -6.69121851961594
+  ]
+ }
+}

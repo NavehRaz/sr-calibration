@@ -1,0 +1,181 @@
+{
+ "cell": "g2a",
+ "cohort_id": "pure-k0.01-p07-c0-s0",
+ "configuration": {
+  "exceptions": "swallow",
+  "grid": {
+   "policy": "v033",
+   "version": 1
+  },
+  "ll_source": "scipy",
+  "name": "v033@v1",
+  "numerics": "v1",
+  "order": [
+   "eta",
+   "beta",
+   "epsilon",
+   "kappa"
+  ],
+  "stages": {
+   "bisect": false,
+   "inner_polish": false,
+   "recentre": false,
+   "refit": false,
+   "widen": false
+  }
+ },
+ "cpu_model": "AMD EPYC 9754 128-Core Processor",
+ "cpu_s": 308.432232,
+ "element_cpu_s": 310.740275,
+ "fit_cpu_s": 293.04615547199995,
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "host": "cn808.wexac.weizmann.ac.il",
+ "lsf_index": "5",
+ "lsf_jobid": "81116",
+ "n": 1000,
+ "role": "quick",
+ "side": {
+  "claims": {
+   "beta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": "0x1.99256174a5547p-13",
+    "shape": "upper_bound",
+    "upper": "0x1.1af4de0da6f43p+5"
+   },
+   "epsilon": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.8130e3161acdap-13",
+    "n_components": 1,
+    "point": "0x1.ab88bfb04d4b7p-13",
+    "shape": "closed",
+    "upper": "0x1.2becdc3a68357p-9"
+   },
+   "eta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.7caba0d3d8713p-13",
+    "n_components": 1,
+    "point": "0x1.88618284f333cp-13",
+    "shape": "closed",
+    "upper": "0x1.49fad7fb5e43dp-10"
+   },
+   "kappa": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": null,
+    "shape": "none",
+    "upper": null
+   }
+  },
+  "counters": {
+   "n_alt_start": 0,
+   "n_eval": 653,
+   "n_f": 653,
+   "n_f_calls": 860,
+   "n_fallback": 13,
+   "n_fallback_improved": 0,
+   "n_g": 4637,
+   "n_g_calls": 5821,
+   "n_grad": 4637,
+   "n_polish": 33,
+   "n_polish_extend": 0,
+   "n_polish_improved": 2,
+   "n_polish_moved": 1,
+   "n_restart": 45,
+   "n_restart_deferred": 1,
+   "n_restart_plateau": 9,
+   "n_restart_skipped": 4,
+   "n_restart_won": 8,
+   "p1_rejections": 14
+  },
+  "grid": {
+   "beta": {
+    "down": "box_edge",
+    "n_nodes": 20,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "epsilon": {
+    "down": "dev_stop",
+    "n_nodes": 15,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "eta": {
+    "down": "dev_stop",
+    "n_nodes": 12,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "kappa": {
+    "down": "box_edge",
+    "n_nodes": 10,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "box_edge"
+   }
+  },
+  "loglik": "-0x1.d11ca6cbb6e4cp+11",
+  "status": "ok",
+  "theta_hat": {
+   "beta": "0x1.99256174a5547p-13",
+   "epsilon": "0x1.ab88bfb04d4b7p-13",
+   "eta": "0x1.88618284f333cp-13",
+   "kappa": "0x1.b21fddc8675c3p-9"
+  },
+  "view": "g1-side/1"
+ },
+ "sraging_file": "/home/labs/alon/navehr/sraging_006b/1c27b62/g2a/repo/src/sraging/__init__.py",
+ "sraging_from_deploy": true,
+ "status": "ok",
+ "walk": {
+  "archive_points": 5290,
+  "configuration": {
+   "exceptions": "swallow",
+   "grid": {
+    "policy": "v033",
+    "version": 1
+   },
+   "ll_source": "scipy",
+   "name": "v033@v1",
+   "numerics": "v1",
+   "order": [
+    "eta",
+    "beta",
+    "epsilon",
+    "kappa"
+   ],
+   "stages": {
+    "bisect": false,
+    "inner_polish": false,
+    "recentre": false,
+    "refit": false,
+    "widen": false
+   }
+  },
+  "gap_nats": 1.2724266071018064e-05,
+  "ll_best": -3720.895348086218,
+  "loglik": -3720.895360810484,
+  "loglik_program": "scipy",
+  "refit": {
+   "enabled": false,
+   "fired": false
+  },
+  "stale": "none",
+  "z_hat": [
+   -8.583857745637342,
+   -8.542018686458936,
+   -8.498056565203786,
+   -5.7101707611336385
+  ]
+ }
+}

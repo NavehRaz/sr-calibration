@@ -1,8 +1,9 @@
 """The drift-free closed forms (task T016; research R11 item 3): the eigen and image series are checked against
 each other, and the density against the survival it must integrate to."""
-import mpmath
 import numpy as np
 import pytest
+
+mpmath = pytest.importorskip("mpmath", reason="mpmath is in the oracle dependency group (uv sync --frozen --group oracle)")
 from scipy.integrate import quad
 
 from reference import diffusion as D

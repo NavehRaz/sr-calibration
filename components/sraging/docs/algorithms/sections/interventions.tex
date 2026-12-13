@@ -1,0 +1,374 @@
+% Section for specs/007-interventions (T053; FR-035; C15; constitution XII). Paths are relative to src/sraging/ unless
+% they start with tests/, tools/ or specs/. Every measured number carries a \verify marker against a committed record in
+% tests/acceptance/results/, or against specs/007-interventions/review/evidence/readme_007.json for counts no record
+% stores as a field (tools/evidence_007.py, T054). Rule thresholds are the frozen rules' (tests/acceptance/rules_007.toml).
+\section{Comparing a treated arm with its control (\texttt{sraging.compare})}\label{sec:cmp}
+
+\subsection{What it is}\label{sec:cmp-intro}
+
+\texttt{compare(control, arm, window=(t0, t1))} asks which SR parameters an intervention changed: it fits one treated arm
+and its own control together, with the arm's parameters written as the control's times a fold-change $m_p=e^{\delta_p}$
+for each direction $p$, and returns a \code{ComparisonResult} \src{compare/__init__.py:compare; compare/run.py:run_comparison}.
+It is opt-in: \texttt{from sraging.compare import compare}. It is not re-exported from \code{sraging/__init__.py}, which
+belongs to spec 001's claims closure, and its comparator registry is its own, outside \code{sraging.registry}, for the same
+reason \src{compare/registry.py}. The package is a layer above \code{sraging.inference} (Section~\ref{sec:pe}): it
+builds affine parameter maps with the \code{effect} role that 006b reserved, and runs 006b's walker on them.
+\begin{itemize}[nosep]
+  \item \code{compare/effects.py}: the design's refusals and its maps (\S\ref{sec:cmp-map});
+  \item \code{inference/coords.py}: \code{ParameterMap.comparison} (\S\ref{sec:cmp-map});
+  \item \code{inference/objective.py}: the arm's segmented cohort objective (\S\ref{sec:cmp-mesh});
+  \item \code{compare/family.py}: the family's fits and their starts (\S\ref{sec:cmp-family});
+  \item \code{compare/decide.py}: the omnibus, closed testing and the equivalence group (\S\ref{sec:cmp-decide});
+  \item \code{compare/claims.py} and \code{compare/run.py}: intervals, claims, labels and calibration (\S\ref{sec:cmp-claims});
+  \item \code{compare/fixed.py}: fixed mode (\S\ref{sec:cmp-fixed});
+  \item \code{compare/leverage.py}: the leverage check on both cohorts (\S\ref{sec:cmp-lev});
+  \item \code{compare/engine.py}, \code{compare/registry.py}, \code{compare/result.py}: the comparator, its registry and
+    the result's schema \code{sraging.comparisonresult/1}.
+\end{itemize}
+The comparator is \code{compare_engine@1.0.0}, \emph{J minus widen}: \code{profile_engine}'s J configuration (numerics
+\code{"v1"}, grid policy \code{"jax2-1.0.1"}, the re-fit trigger, inner polish, bracket bisection and re-centring;
+\S\S\ref{sec:pe-config}--\ref{sec:pe-recentre}) with widening to the archive's extents off. 006b refuses widening on
+joint maps, and on G3 it changed 12 of 85 claims and no shape (gate6b M6); the deviation is written into every result's
+provenance \src{compare/engine.py:J_MINUS_WIDEN, DEVIATION_FROM_J}. The $\eta$ ladder steps $\theta$'s $\eta$ only, never
+an effect coordinate.
+
+\subsection{The comparison map}\label{sec:cmp-map}
+
+One model of a comparison is a \code{ParameterMap} over two cohorts, \code{"control"} and \code{"arm"}
+\src{inference/coords.py:ParameterMap.comparison}. Its coordinates are $\theta_C$'s four log coordinates $(\log\eta,
+\log\beta,\log\eps,\log\kappa)$ in v0.3.3's boxes, then one effect $\delta_p=\log m_p$ (role \code{effect}, box
+$\ln[0.05,20]=\pm2.9957$, ITP's) for each direction $p$ the model frees, in the order $(\eta,\beta,\eps,\kappa,A)$. Its rows
+are the control's SR four and the arm's SR four, each reading $\theta_C$ with coefficient 1, and the arm's five segment
+slots \code{seg:eta}, \dots, \code{seg:A} on the one window $[t_0,t_1)$. The slot of a freed direction reads its $\delta$; every
+other slot reads nothing and sits at $m=1$. So for a freed direction
+\begin{equation}
+  \log\theta_{T,p}(t)=\log\theta_{C,p}+\delta_p\,\mathbf{1}[t_0\le t<t_1],
+\end{equation}
+and $A$, the engine's DPU accumulation rate (Section~\ref{sec:fp-mesh}), speeds up damage production only from $t_0$.
+After $t_1$ the damage state carries the effect forward, as does $A$'s accumulated production. $\delta=()$ is the null
+model, $H_\emptyset$: one $\theta$ for both cohorts.
+
+\code{mode="joint"} (the default, and the reported mode) estimates $\theta_C$ with the arm, role \code{nuisance};
+\code{mode="fixed"} holds it at a given value (\S\ref{sec:cmp-fixed}). A chronic comparison ($t_0=0$, $t_1=\infty$) leaves
+$A$ out of the family, since there $A$ is $\eta$'s direction; naming $A$ with $t_0=0$ is refused. The design is checked
+completely before anything is compiled \src{compare/effects.py:design}. Refused by name (\code{UnsupportedOptionError},
+the message naming the task or spec that takes the case): more than one arm per control; heterogeneity; entry ages, fit
+windows, a per-row $\delta$ and mismatched time units (each cohort keeps its own $\delta$); several windows, a malformed
+window and $t_1\le t_0$; $\xc$ and $\hext$ effects; an unknown or repeated direction, or a subset of the family's
+directions; an unknown mode, \code{intervals} or comparator; and an arm with no deaths at or after $t_0$, whose effects
+would be unidentified.
+
+\subsection{One mesh per comparison}\label{sec:cmp-mesh}
+
+The arm's objective runs the engine with the five segment slots free, each entering as $e^{z}$
+\src{inference/objective.py:window_segments}. A chronic slot at $m=1$ is byte-equal to no slot. A windowed slot at $m=1$
+is not: on \code{GridPolicy("jax2-1.0.1")} its edge $t_0$ becomes a mesh node and BDF2 restarts there (register D-113,
+Section~\ref{sec:fp-mesh}), so the value moves although nothing changed. A family whose models used their own meshes would
+therefore see $\Lambda\neq0$ at $\delta=0$. Every model of a design carries all five slots on the one window, whatever it
+frees, so every model shares one mesh, and a single at $\delta=0$ has the null's value byte for byte
+\src{tests/unit/test_segmented_objective.py}. The models' joint objectives share the two cohorts' compiled objectives,
+so a comparison compiles each cohort once \src{compare/family.py:fit_family}.
+
+\subsection{The family and its starts}\label{sec:cmp-family}
+
+The family is fixed (D8): for a windowed comparison 17 models over $\{\eta,\beta,\eps,\kappa,A\}$, the null, the 5
+singles, the 10 pairs and the ceiling (all five); for a chronic one 12 models over the four SR directions
+\src{compare/decide.py:family}. \code{fit_family} fits them in order of size \src{compare/family.py:fit_family}:
+\begin{enumerate}[nosep]
+  \item The control alone is fitted (its MLE stage) once. It starts the null, and it is the reference for
+    $\Delta\ell_C=\hat\ell_{C,\text{alone}}-\ell_C(\hat z_S)$, the control's loss at each model's fit, both read on the shared
+    control objective.
+  \item Each larger model $S$ starts from the best fitted model $T\subset S$ with its extra effects at $\delta=0$. That point
+    is feasible and has $T$'s $\ell$, so $\hat\ell_S\ge\hat\ell_T$ and $\Lambda_S=2(\hat\ell_S-\hat\ell_\emptyset)\ge0$ hold by
+    construction, up to search error.
+  \item \emph{Second starts}, where one start was measured to fall short (Naveh 2026-12-01, after the null cell's first wave 0 stopped on 2026-11-28:
+    replicate r030's null from the control alone came back below the truth's $\ell$, and r048's ceiling from the best single
+    short of the maximum five other starts agree on). The joint null also starts from the pooled cohort's $\hat\theta$ (the
+    arm alone's when the two cohorts' $\delta$ differ), and every model with at least 3 effects, which in the 17-model family is
+    the ceiling, also starts from the null's embedding. The better fit is kept, the second only when better by more than
+    $10^{-6}$ nats \src{compare/family.py:SECOND_START_MIN, second_null_cohort}.
+  \item R-T, a CODE check before any statistic: a model whose $\hat\ell$ comes back more than 0.01 nats below the null's or below
+    its own start is refitted once from the null's embedding (its start the fallback), keeps the better value and is
+    flagged.
+\end{enumerate}
+In fixed mode the null is evaluated at the given $\theta_C$, not fitted, and the other models fit the effects only.
+
+\subsection{The decision}\label{sec:cmp-decide}
+
+From the 17 (or 12) $\hat\ell$ \src{compare/decide.py:decide}:
+\begin{enumerate}[nosep]
+  \item \textbf{The omnibus first.} $\Lambda=2(\hat\ell_\text{ceiling}-\hat\ell_\emptyset)$ against $\chi^2_k$, $k$ the number of
+    directions, at $\alpha=0.05$. If it does not reject, the answer is ``no change detected'' and nothing is selected.
+  \item \textbf{Closed testing.} A model $S$ is rejected when some superset $T$ in the family has $2(\hat\ell_T-\hat\ell_S)$
+    above $\chi^2_{|T|-|S|}(0.95)$.
+  \item \textbf{The answer.} The smallest size among the non-null models not rejected; its best model is selected, and its
+    equivalence group is every non-rejected model of that size within 2 nats of the best (the preprint's condition 4 and
+    ITP's ``within 2 nats''). Akaike weights and Vuong tests are not computed.
+\end{enumerate}
+The $\chi^2$ points come from SciPy and are recorded in the decision. The omnibus $p$ is asymptotic and carries its
+calibration source (FR-014; \S\ref{sec:cmp-claims}).
+
+\subsection{Intervals and claims}\label{sec:cmp-claims}
+
+By default the selected set's effects get intervals, each profiled in the selected model's map; any single on request,
+in its own single-effect model; none when no change is detected \src{compare/claims.py:intervals_to_run}. The effect is the
+one claimed coordinate of its map, with $\theta_C$ and the model's other effects nuisance, and the walker's joint profile
+(Section~\ref{sec:pe-joint}) reads it at \code{profile_ci}'s threshold 3.8415 \src{compare/run.py:_profile_map}. Each
+finite end is then refined on the profile itself: \code{profile_ci}'s interpolant assumes an interior quadratic maximum
+and reads a box-edge maximum's ends early, so the root of the profile minus 1.9207 nats is found between the walk's
+bracketing nodes by regula falsi on fresh profile values, to $10^{-3}$ nats in at most 16 evaluations
+\src{compare/run.py:bracket, refine_end}. The verdict maps to IV's shapes through jax2 1.0.1's \code{VERDICT_TO_SHAPE},
+imported unedited: \code{closed}, \code{upper_bound}, \code{lower_bound} or \code{none}. An end the profile does not
+cross inside the box is the box edge, a bound, never a value. Every claim names the model it was profiled in and is
+printed beside the data-ignoring null, the $\delta$ box $\pm2.9957$ \src{compare/claims.py:effect_claim}.
+
+\paragraph{Labels.} Each result line is labelled MODEL, CODE or METHOD (FR-034): a conservative omnibus is MODEL, a
+negative $\Lambda$ or an R-T refit is CODE, the fixed mode's narrowing is METHOD \src{compare/result.py}. A single's
+interval in its own model at $\delta=0$ is the one the null cell's R-C calibrates: $0\in\mathrm{CI}$ exactly when
+$\Lambda_{p|\emptyset}\le3.8415$, the LRT identity. A pair's or the ceiling's interval, and any finite window, is labelled
+``experimental'' \src{compare/claims.py:claim_label}.
+
+\paragraph{Calibration and coverage.} \code{compare.run.NULL_CELL} holds the null cell's design and the omnibus size N1
+measured there (\S\ref{sec:cmp-null}): control C2010\_M, $n_C=300$, $n_\text{arm}=150$, window $[273.9375,\infty)$ days,
+$\delta=1$. A joint comparison whose $n_C$, $n_\text{arm}$, window, $\delta$ and time unit equal these reads ``measured at
+a male-control ITP design, size 11/475'', and its singles carry ``coverage measured at: \dots, $\delta=0$''. The match
+does not check the control itself, neither its parameters nor its censoring: the labels say where the size and coverage
+were measured (at C2010\_M's parameters), not that they hold for another control. The measured labels fire on a design built to the null cell's numbers. A female ITP control is not covered even at
+these sizes: female controls can sit in another regime of the parameters (row 007c). Every other design, a finite window, a pair's
+or the ceiling's interval, and fixed mode read ``not measured at this design'' and ``experimental''
+\src{compare/run.py:NULL_CELL, calibration_source; compare/claims.py:design_matches, coverage_label}. Coverage is
+measured only at $\delta=0$. R-C's coverage counts every replicate, each single computed whether or not it was selected.
+A selected single's interval carries the same label, but its coverage, conditional on the omnibus rejecting, was not
+measured.
+
+\paragraph{``$\beta$ negligible in control''.} J's rule needs combination claims, which 007 does not have, so the trigger is
+fit-level: the control-alone $\hat\beta_C$ at its lower box edge. The line states the treated $\beta$'s cap, $\hat\beta_C$ times
+$e$ to $\delta_\beta$'s upper end (the box edge when the claim has none), never a ratio of two negligible values
+\src{compare/claims.py:beta_negligible_note}.
+
+\subsection{Fixed mode}\label{sec:cmp-fixed}
+
+\code{mode="fixed"} holds $\theta_C$ at the control-alone fit and fits the arm's effects alone, as downstream projects did
+\src{compare/fixed.py:fit_fixed}. It ignores the control's own uncertainty: at a chronic, equal-information approximation
+its intervals are about $\sqrt{1+n_\text{arm}/n_C}$ too narrow and its null is inflated (seed gate M2). It runs only on
+request and never stands alone. Constitution X forbids resting a conclusion on $\hat\beta_C$ or $\hat\kappa_C$, so every
+fixed result also refits the arm's models at both $\kappa$ ends of the control: the lowest- and highest-$\kappa$ nodes of a
+walk of $\kappa$ on the control within 1.92 nats of its best (\code{kappa_ends_v033}, Section~\ref{sec:profile-v033}), the
+walk run on an identity-shaped map with $\kappa$ claimed and $\eta,\beta,\eps$ nuisance \src{compare/fixed.py:kappa_ends,
+kappa_walk_map}. The result carries a METHOD label naming the narrowing factor at the comparison's $n$ ratio
+\src{compare/fixed.py:method_label}, and its claims are ``experimental''. The null cell shows the defect it names: fixed
+mode's omnibus rejects the null on \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.fixed_X_vs_sim_pct}{.1f}{9.7} per cent of replicates at the joint's simulated cut (R-F0), over-rejecting by
+less than the 15.7--19.4 per cent the rules predicted, and its intervals cover $\delta=0$ on only
+\verify{tests/acceptance/results/n1_007.json}{rules.R-C0.per.epsilon.covered}{d}{413}--\verify{tests/acceptance/results/n1_007.json}{rules.R-C0.per.eta.covered}{d}{425} of 475 replicates on $\eta$, $\beta$ and $\eps$, near the 89 per cent predicted (R-C0; \S\ref{sec:cmp-null}).
+
+\subsection{The leverage check on both cohorts}\label{sec:cmp-lev}
+
+For the reported model (the selected set's, or $H_\emptyset$ when no change is detected), at its fitted $z$, for each cohort
+$j$ \src{compare/leverage.py}:
+\begin{enumerate}[nosep]
+  \item cohort $j$'s terms $\ell_i$, scores $g_i$ and Hessian $H_j$ over its own inputs $x_j=A_jz+b_j$, on the comparison's
+    compiled objective: the control's plain one, and the arm's segmented one (its SR $\log\theta$, then the five slots'
+    $\log m$) \src{inference/leverage.py:evaluator_terms_and_derivatives, segmented_terms_and_derivatives};
+  \item the joint one-step shift $\Delta z_i=-I^{-1}A_j^{\top}g_i$, with $I=-\sum_kA_k^{\top}H_kA_k$ the joint information on the
+    free coordinates, carried to the rule's quantities of $\theta_C$ and of $\theta_T$ after $t_0$ ($\log\theta_T=\log\theta_C+\log m$
+    on the four SR names); an individual's score is its larger move of the two;
+  \item the most influential individual is dropped from cohort $j$, the other cohort kept, and the reported model refitted
+    jointly from the standard start and warm from $\hat z$, the better kept;
+  \item the flag is constitution X's 003f rule (Section~\ref{sec:lev-rule}): $R$, the larger of $\theta_C$'s and $\theta_T$'s ratio,
+    above 1.5 with a gain above 1.92 nats. The $\delta$ moves are reported, never flagged: no rule for them is validated.
+    The decision is not re-tested.
+\end{enumerate}
+In fixed mode no control individual enters the free coordinates, so the control's block says so and the arm's check runs
+on the effects alone. A failure is a labelled block; the check never changes the comparison.
+
+\subsection{Validation evidence}\label{sec:cmp-evidence}
+
+\paragraph{Foundations, K4 and K5.} At the start (\code{f0_007.json}, status \verify{tests/acceptance/results/f0_007.json}{status}{}{pass}, at \verify{tests/acceptance/results/f0_007.json}{repo_head}{.7}{db4177c}), the
+\verify{tests/acceptance/results/f0_007.json}{closure.n}{d}{70}-file claims closure was unchanged, and \verify{tests/acceptance/results/f0_007.json}{groups.foundations.passed}{d}{83} foundation tests (the maps, the segmented objective and every refusal of
+FR-009, K5), \verify{tests/acceptance/results/f0_007.json}{groups.t1_segments.passed}{d}{19} engine tests of segments against the frozen \code{fp_piecewise}, and \verify{tests/acceptance/results/f0_007.json}{groups.g1_guards.passed}{d}{110} of 006b's G1 guards
+passed. K4's bytes (the joint value equals the sum of the per-cohort values, byte for byte; the gradient matches central
+differences) are among the foundation tests.
+
+\paragraph{K1: unequal cohorts and windowed effects.} The control is sraging-gen-1's cohort A ($n=\verify{tests/acceptance/results/known_007.json}{cohort.n}{,d}{1,000}$), the
+arm the same cohort with every individual repeated \src{tools/known_007.py}. For chronic effects the answer is exact:
+$\ell_A(\theta)+2\ell_A(\theta m)$ is maximised at $\theta=\hat\theta_A$ and $m=1$, so $\hat\delta=0$ and $\Lambda=0$. A windowed effect
+gives the arm a parameter the control lacks, so its $\hat\delta$ must be the argmax of an independent profile of the same
+objective on a grid of 9 points around it. All \verify{specs/007-interventions/review/evidence/readme_007.json}{known.k1.n_pass}{d}{14} of \verify{specs/007-interventions/review/evidence/readme_007.json}{known.k1.n_cases}{d}{14} cases passed, after the plant (the brute force read at half
+the threshold) had failed on every interval with a finite end (\code{plant_failed_first} \verify{tests/acceptance/results/k1_007.json}{plant_failed_first}{}{True}). The two walked intervals matched brute force:
+$\delta_\eps$ chronic to \verify{tests/acceptance/results/k1_007.json}{intervals.iv_epsilon_chronic.compare.lo.diff}{.1e}{1.1e-05} and \verify{tests/acceptance/results/k1_007.json}{intervals.iv_epsilon_chronic.compare.hi.diff}{.1e}{6.9e-06} at its two ends, and $\delta_A$'s upper end on the open window to
+\verify{tests/acceptance/results/k1_007.json}{intervals.iv_A_open.compare.hi.diff}{.1e}{4.3e-05} (\code{k1_007.json}, status \verify{tests/acceptance/results/k1_007.json}{status}{}{pass}, WEXAC). The $\delta_A$ element was re-run after the end refinement of
+\S\ref{sec:cmp-claims} (Naveh 2026-11-27); the other rows are carried from the first run at 666f880, as the record states.
+The first K1, on the Mac (\code{known_007.json}), failed at \verify{tests/acceptance/results/known_007.json}{first_failing}{}{eta@chronic} and ran past its cap (status
+\verify{tests/acceptance/results/known_007.json}{status}{}{capped}); Naveh's answer at T031 moved K1 to WEXAC, and the WEXAC record supersedes it.
+
+\paragraph{K2: the re-fit fires in the joint configuration.} K2's first run failed: from the planted wrong-basin start,
+the joint MLE stage reached the right basin by itself, so the re-fit had nothing to catch. Naveh's answer (T033) planted
+the point itself as the MLE, through a test hook. From that point, on
+\code{pure-real-Denmark_M_1900_hetro-c2-s0}, J minus widen's re-fit fired (\code{fired} \verify{tests/acceptance/results/k2_007.json}{refit.fired}{}{True}) and was accepted with a gain of
+\verify{tests/acceptance/results/k2_007.json}{refit.rounds[0].trigger_gain}{.1f}{1397.3} nats; $\hat\beta$ moved from the planted \verify{tests/acceptance/results/k2_007.json}{planted.beta}{.2g}{0.00012} to \verify{tests/acceptance/results/k2_007.json}{theta.beta}{.3g}{1.08} (\code{k2_007.json}, status \verify{tests/acceptance/results/k2_007.json}{status}{}{pass}, WEXAC). It is the
+re-fit's only fit-level evidence in the joint configuration.
+
+\paragraph{K3: the leverage check flags in either cohort.} PC2's age-0 death planted in the arm, then in the control, of
+\code{C2016_F_CC} ($t_0=\verify{tests/acceptance/results/k3_007.json}{t0}{}{243.5}$ days) flagged in \verify{specs/007-interventions/review/evidence/readme_007.json}{known.k3.n_flagged}{d}{2} of \verify{specs/007-interventions/review/evidence/readme_007.json}{known.k3.n_placements}{d}{2} placements (\code{k3_007.json}). The cell ran to \verify{tests/acceptance/results/k3_007.json}{cap.cpu_spent_h}{.2f}{1.48} WEXAC CPU-h
+against its cap of \verify{tests/acceptance/results/k3_007.json}{cap.cap_cpu_h}{.1f}{1.0}, so the record reads \verify{tests/acceptance/results/k3_007.json}{status}{}{capped}; the cap was re-registered at 1.5 with the freeze.
+
+\paragraph{The census.} ITP's recalibration run was re-evaluated at its stored points to set the parity tolerance
+(\code{census_007.json}); its numbers are held back with that study, which is not yet published.
+
+\subsubsection*{The null cell}\label{sec:cmp-null}
+
+\paragraph{Design.} A cell of \verify{tests/acceptance/results/gate_007/nullcell_design.json}{draws.n_replicates}{d}{475} null replicates at one ITP-like design (\code{nullcell_design.json}, frozen with the rules at T047):
+the truth is a stored fit of C2010\_M, ITP's 2010 male controls, from that study's run (\code{truth.theta_C}; its values
+are held back with that study, which is not yet published), for both cohorts; $n_C=\verify{tests/acceptance/results/gate_007/nullcell_design.json}{truth.n_C}{d}{300}$ and $n_\text{arm}=\verify{tests/acceptance/results/gate_007/nullcell_design.json}{truth.n_arm}{d}{150}$, near ITP's typical arm sizes; $t_0=\verify{tests/acceptance/results/gate_007/nullcell_design.json}{truth.window_days[0]}{}{273.9375}$ days (9 months), open window;
+$\delta=\verify{tests/acceptance/results/gate_007/nullcell_design.json}{truth.delta}{.0f}{1}$ day; censoring drawn from the reverse
+Kaplan--Meier of C2010\_M's own censoring (mean censored fraction \verify{tests/acceptance/results/gate_007/nullcell_design.json}{draws.censoring.check.mean}{.4f}{0.0854} against \verify{tests/acceptance/results/gate_007/nullcell_design.json}{draws.censoring.check.target}{.4f}{0.0867}). Each replicate draws both
+cohorts from sraging-gen-1 and fits, on one mesh with one compiled objective pair, the control alone, the null, the five
+singles and the ceiling in joint mode, and the same models in fixed mode at the control-alone $\hat\theta_C$
+\src{tools/gate_007.py:null_element}. The null cell fits at the MLE level only; walks are a separate probe.
+
+\paragraph{The rules} (frozen before wave 0, \code{tests/acceptance/rules_007.toml}; sr-naveh reviewed them and the gate's
+M1 reading; each later change re-registered in \code{freeze_007.json}):
+\begin{itemize}[nosep]
+  \item \textbf{R-F} (omnibus size, joint): pass when $15\le X\le33$ of 475 reject at $\alpha=0.05$ against $\chi^2_5$
+    (predicted $P(\text{pass}\mid0.05)=0.956$). $X\le14$ is a MODEL fact: fewer directions are identified than five, and the test is
+    kept with its measured size, never quoted as $\alpha=0.05$. $X\ge34$ refuses the asymptotic reference and makes a
+    parametric bootstrap a priced new task (FR-015).
+  \item \textbf{R-F0} (the incident, fixed): must fail, $X\ge34$ of 475, the fixed $\Lambda$ counted against the joint
+    omnibus's simulated 95th percentile, which does not depend on how many directions are identified.
+  \item \textbf{R-C} (coverage of $\delta=0$, joint), per $\eta,\beta,\eps,A$: at least 440 of 475 have $\Lambda_{p|\emptyset}\le3.8415$
+    (predicted false-fail probability at most 0.038 family-wise); $\kappa$ reported, not gated. \textbf{R-C0} (fixed): must fail on at
+    least $\eta$, $\beta$ and $\eps$.
+  \item \textbf{R-T} (search, CODE): $\hat\ell_\emptyset\ge\ell_\emptyset(\theta_C^\text{true})-0.01$ after one refit from the truth, every
+    $\Lambda\ge-0.01$, no model below its start, in both modes; more than 2 per cent of replicates stops the cell.
+  \item \textbf{Search checks}: Wilks at the truth on wave 0, mean $2(\hat\ell_\emptyset-\ell_\emptyset(\text{true}))\ge2.5$; cross-mode
+    feasibility, joint $\hat\ell\ge$ fixed $\hat\ell-0.01$ for every model fitted in both (the joint model contains the fixed one).
+    They decide whether an $X\ge34$ is METHOD (both pass) or CODE.
+  \item \textbf{Wave 0} ($N=95$) stops on R-T at 4 or more first-fit violations or any left after its refit, joint $X\ge11$,
+    or $\sum\Lambda_\text{fixed}/\sum\Lambda_\text{joint}<1.22$ (modes not separated). A walk probe checks the LRT identity R-C
+    relies on: $0$ is in the walked $\mathrm{CI}_\beta$ exactly when $\Lambda_{\beta|\emptyset}\le3.8415$.
+\end{itemize}
+
+\paragraph{Wave 0 (n0).} At element code \verify{tests/acceptance/results/n0_007.json}{head}{.7}{4e50508}, all \verify{tests/acceptance/results/n0_007.json}{tallies.N}{d}{95} replicates were fitted and no stop fired: joint $X=\verify{tests/acceptance/results/n0_007.json}{tallies.X_joint}{d}{2}$, R-T 0,
+mode ratio \verify{tests/acceptance/results/n0_007.json}{ratio}{.3f}{1.252}, Wilks mean \verify{tests/acceptance/results/n0_007.json}{wilks.mean}{.2f}{2.90}, cross-mode infeasible \verify{tests/acceptance/results/n0_007.json}{cross_mode.n_infeasible}{d}{0}. The walk probe ran \verify{tests/acceptance/results/n0_007.json}{walk_probe.n}{d}{7} walks; all \verify{tests/acceptance/results/n0_007.json}{walk_probe.n_decisive}{d}{6} decisive ones
+agreed with the identity, including the \verify{tests/acceptance/results/n0_007.json}{walk_probe.n_excluding_side}{d}{2} whose interval had to exclude 0 (\code{n0_007.json}, status \verify{tests/acceptance/results/n0_007.json}{status}{}{pass}, acceptance at
+\verify{tests/acceptance/results/n0_007.json}{repo_head}{.7}{9e5bbb1}). The first wave 0 stopped after 48 of its 95 replicates
+because the element counted one replicate's cross-mode failure (r048's ceiling) as an R-T violation. That was a fault in the
+element: as frozen, the cross-mode check only classifies an $X\ge34$. Diagnosing it showed the joint search falling short
+(r030's null, r048's ceiling), which the second starts of \S\ref{sec:cmp-family} fix. The re-run reached its cap after three of its four waves and was finished from the same element code under a re-registered
+cap (spec 007, Clarifications 2026-12-01 and 2026-12-02). A replicate cost \verify{tests/acceptance/results/n0_007.json}{reprice.per_replicate_mean_cpu_s}{,.0f}{2,169} WEXAC CPU-s on average, which priced waves 1--4.
+
+\paragraph{The full cell (n0 and n1).} Replicates 96--475 ran from n0's element code, so all \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.N}{d}{475} share one code
+(\code{n1_007.json}, element head \verify{tests/acceptance/results/n1_007.json}{element_head.head}{.7}{4e50508}, acceptance at \verify{tests/acceptance/results/n1_007.json}{repo_head}{.7}{3659949}; status \verify{tests/acceptance/results/n1_007.json}{status}{}{fail}, on R-F's low side only). Every replicate was fitted.
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+Rule & Measured over 475 & Label & Outcome \\
+\midrule
+\endhead
+R-T & \verify{tests/acceptance/results/n1_007.json}{rules.R-T.n_violated}{d}{0} first-fit violations, \verify{tests/acceptance/results/n1_007.json}{rules.R-T.n_after_refit}{d}{0} after the refit & CODE & passes \\
+R-F & joint $X=\verify{tests/acceptance/results/n1_007.json}{rules.R-F.X}{d}{11}$ against $\chi^2_5$'s $\verify{tests/acceptance/results/n1_007.json}{reported.chi2_5_95}{.2f}{11.07}$ (measured size \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.measured_size_pct}{.1f}{2.3} per cent) & MODEL & fails low \\
+R-F0 & fixed $X=\verify{tests/acceptance/results/n1_007.json}{rules.R-F0.X}{d}{46}$ against the joint's simulated 95th percentile \verify{tests/acceptance/results/n1_007.json}{rules.R-F0.crit}{.3f}{9.977} (\verify{tests/acceptance/results/n1_007.json}{rules.R-F0.X_vs_chi2_5}{d}{31} against $\chi^2_5$) & METHOD & fails, as it must \\
+R-C & joint coverage $\eta$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C.per.eta.covered}{d}{451}, $\beta$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C.per.beta.covered}{d}{446}, $\eps$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C.per.epsilon.covered}{d}{441}, $A$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C.per.A.covered}{d}{451}; $\kappa$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C.per.kappa.covered}{d}{445}, reported & CODE in the record; METHOD on the models R-C reads & passes \\
+R-C0 & fixed coverage $\eta$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C0.per.eta.covered}{d}{425}, $\beta$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C0.per.beta.covered}{d}{423}, $\eps$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C0.per.epsilon.covered}{d}{413} ($\kappa$ \verify{tests/acceptance/results/n1_007.json}{rules.R-C0.per.kappa.covered}{d}{441}) & METHOD & fails, as it must \\
+Wilks & mean \verify{tests/acceptance/results/n1_007.json}{search_checks.wilks_wave0.mean}{.2f}{2.90} on wave 0 as frozen; \verify{tests/acceptance/results/n1_007.json}{search_checks.wilks_all.mean}{.2f}{2.98} over all 475 & --- & passes \\
+cross-mode & \verify{tests/acceptance/results/n1_007.json}{search_checks.cross_mode.n_infeasible}{d}{7} replicates infeasible & --- & fails \\
+\bottomrule
+\end{longtable}
+\end{center}
+R-F's low side is a MODEL fact at this design, with the SR model as the truth. Each direction tested alone passes its coverage
+rule (R-C; $\eps$ by one replicate), but the five together resolve fewer than five independent directions, so $\chi^2_5$ is conservative;
+the $\beta$--$\kappa$ ridge is one collinear pair (the copy rate below). A ceiling fit that stops short would also lower
+$\Lambda$. The cross-mode check sees one only when the joint ceiling falls below the fixed one; it caught
+\verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.n_infeasible}{d}{7}, none of which moves the count (below), and a shortfall that stays above the fixed ceiling is invisible to it. The mean omnibus $\Lambda$ estimates
+how many directions this design identifies:
+$\E[\Lambda]=\verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.joint.mean}{.2f}{3.75}$ (95 per cent bootstrap CI \verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.joint.ci[0]}{.2f}{3.49}--\verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.joint.ci[1]}{.2f}{4.01}, $B=\verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.joint.B}{,d}{10,000}$) in joint mode against $\chi^2_5$'s 5, and
+\verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.fixed.mean}{.2f}{4.60} (\verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.fixed.ci[0]}{.2f}{4.27}--\verify{tests/acceptance/results/n1_007.json}{reported.E_lambda_omnibus.fixed.ci[1]}{.2f}{4.94}) in fixed mode. The joint omnibus is conservative at this design, so the asymptotic test stays with its
+measured size, and no bootstrap is built (FR-015). The simulated 95th percentile of the joint $\Lambda$ is
+\verify{tests/acceptance/results/n1_007.json}{reported.simulated_crit_95}{.3f}{9.977}. Figure~\ref{fig:cmp-qq} shows both modes against $\chi^2_5$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{../../tests/acceptance/results/gate_007/n1_qq.png}
+  \caption{The omnibus $\Lambda$ of the 475 null replicates against $\chi^2_5$'s quantiles, joint mode (blue) and fixed mode
+  (red), with $\chi^2_5$'s 95 per cent point (dotted) and the joint mode's simulated 95th percentile (dashed)
+  (\texttt{tests/acceptance/results/gate\_007/n1\_qq.png}, written by \texttt{tools/acceptance\_007.py n1}).}
+  \label{fig:cmp-qq}
+\end{figure}
+
+The fixed mode's defect shows as frozen. Its omnibus rejects \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.fixed_X_vs_sim_pct}{.1f}{9.7} per cent of null replicates against the joint's simulated
+95th percentile (\verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.fixed_X_vs_chi2_5_pct}{.1f}{6.5} per cent against $\chi^2_5$), and its intervals cover $\delta=0$ less often than 440 of 475 on $\eta$, $\beta$ and $\eps$.
+The joint intervals cover it at \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.coverage_joint_pct.eta}{.1f}{94.9}, \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.coverage_joint_pct.beta}{.1f}{93.9}, \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.coverage_joint_pct.epsilon}{.1f}{92.8} and \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.coverage_joint_pct.A}{.1f}{94.9} per cent ($\kappa$ \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.coverage_joint_pct.kappa}{.1f}{93.7}); $\eps$ passes one replicate
+above the cut. Šidák's correction over the five singles (per-test $\alpha=1-0.95^{1/5}$, critical value
+\verify{tests/acceptance/results/n1_007.json}{reported.sidak5.joint.crit}{.3f}{6.599}) rejects \verify{tests/acceptance/results/n1_007.json}{reported.sidak5.joint.X}{d}{14} replicates in joint mode and \verify{tests/acceptance/results/n1_007.json}{reported.sidak5.fixed.X}{d}{44} in fixed mode. The control's loss at each fit, $\Delta\ell_C$, has null
+95th and 99th percentiles \verify{tests/acceptance/results/n1_007.json}{reported.delta_l_C.null.p95}{.2f}{1.51} and \verify{tests/acceptance/results/n1_007.json}{reported.delta_l_C.null.p99}{.2f}{2.57} nats at the null, \verify{tests/acceptance/results/n1_007.json}{reported.delta_l_C.ceiling.p95}{.2f}{0.60} and \verify{tests/acceptance/results/n1_007.json}{reported.delta_l_C.ceiling.p99}{.2f}{1.51} at the ceiling. $\kappa$'s claim-shape mix is not
+measured: the cell walks no $\kappa$ interval. The $\beta$--$\kappa$ copy rate, the share of replicates whose $\Lambda_\kappa$ equals $\Lambda_\beta$ within 0.01 (freeing $\kappa$ gains what freeing $\beta$ gains), is \verify{tests/acceptance/results/n1_007.json}{reported.kappa.beta_kappa_copy_rate}{.3f}{0.562}.
+
+\paragraph{The cross-mode check.} On \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.n_infeasible}{d}{7} replicates the joint ceiling came back below the fixed ceiling, by
+\verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.shortfall_min_nats}{.3f}{0.046}--\verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.shortfall_max_nats}{.3f}{0.485} nats, although the joint model contains the fixed one: a search shortfall (CODE), on the ceiling only. All
+seven have a joint omnibus $\Lambda$ of at most \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.joint_lambda_max}{.2f}{3.78}, far below the critical value. With each joint $\hat\ell$ bounded below by the
+fixed one, $X$ is \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.X_bounded}{d}{11} and every coverage is unchanged (\code{unchanged} \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.unchanged}{}{True}). As frozen, the check classifies only an
+$X\ge34$, so it moves no verdict here. Because it failed, the record's label rule, added with N1's verdict code (T050) after
+the freeze, marks the passing R-C lines CODE rather than METHOD; the frozen rules give the search checks a role only at
+$X\ge34$. The shortfalls include \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.n_single_infeasible}{d}{0} singles and the null failed none of the checks, so on the models it reads R-C's
+coverage is METHOD. $\kappa$'s reported line, labelled without the search condition, reads METHOD on the same
+replicates.
+
+\paragraph{Cost.} Per hypothesis, the mean WEXAC CPU-s per replicate was \verify{tests/acceptance/results/n1_007.json}{reported.cpu_per_hypothesis_s.joint:ceiling.mean}{.0f}{688} for the joint ceiling, \verify{tests/acceptance/results/n1_007.json}{reported.cpu_per_hypothesis_s.control_alone.mean}{.0f}{192} for the control alone,
+\verify{tests/acceptance/results/n1_007.json}{reported.cpu_per_hypothesis_s.fixed:ceiling.mean}{.0f}{188} for the fixed ceiling, \verify{tests/acceptance/results/n1_007.json}{reported.cpu_per_hypothesis_s.joint:null.mean}{.0f}{80} for the joint null and \verify{specs/007-interventions/review/evidence/readme_007.json}{cost.joint_single_mean_s_min}{.0f}{59}--\verify{specs/007-interventions/review/evidence/readme_007.json}{cost.joint_single_mean_s_max}{.0f}{110} for a joint single. n0 used \verify{tests/acceptance/results/n0_007.json}{cap.cpu_spent_h}{.2f}{79.76} and
+n1 \verify{tests/acceptance/results/n1_007.json}{cap.cpu_spent_h}{.2f}{187.01} WEXAC CPU-h. The null cell fits no pairs. One real default call (T057's
+end-to-end check, \code{e2e_007.json}: one ITP treated arm against its own control) returned a valid result in \verify{tests/acceptance/results/e2e_007.json}{reported.cpu_h.total}{.2f}{0.75} WEXAC CPU-h: the family \verify{tests/acceptance/results/e2e_007.json}{reported.cpu_h.family}{.2f}{0.41}, of which the
+ten joint pairs \verify{tests/acceptance/results/e2e_007.json}{reported.cpu_h.pairs}{.2f}{0.20}, and leverage on both cohorts \verify{tests/acceptance/results/e2e_007.json}{reported.cpu_h.leverage}{.2f}{0.30}; its result is held back with that study, which is not yet published.
+
+\paragraph{Parity with ITP recal.} 007's fixed mode, in ITP's configuration, refitted that study's in-scope models on
+its arms and was compared with its stored fits under the census tolerance, with a plant that must breach first
+(\code{parity_007.json}, \src{tools/parity_007.py}). The comparison and its numbers are held back with that study, which is not yet published. Parity
+holds in fixed mode by construction: it would show that 007 asks ITP's question ITP's way, not that the question is
+calibrated.
+
+\subsection{Not covered}\label{sec:cmp-notcovered}
+
+\paragraph{Out of scope} (spec 007, Not Covered):
+\begin{itemize}[nosep]
+  \item \textbf{Several arms per control}: per-arm fits against a shared $\delta$, BH over arms, pooling (ITP's C2017 M has
+    several arms on one control): [T-INTERV-MULTIARM].
+  \item \textbf{$\xc$ and $\hext$ effects} (some ITP arms are best in them): [T-ENGINE-XC-PROGRAM-CACHE],
+    [T-ENGINE-XC-WINDOWS-DT], 007b.
+  \item \textbf{Intermittent dosing}, more than one window per effect: [T-INTERV-INTERMITTENT].
+  \item \textbf{Composite directions}: time rescaling from $t_0$ (``the clock''), one effect column feeding several rows:
+    [T-INTERV-COMPOSITE-DIRECTIONS].
+  \item \textbf{Left-truncated and windowed fits} ([T-ENGINE-WINDOW]); \textbf{cages and overdispersion}
+    ([T-CAGE-CALIBRATION]); \textbf{heterogeneous cohorts} (row 007b); \textbf{the Langevin share and interventions on
+    paths} ([T-PATHS-INTERVENTIONS]); \textbf{human cohorts at $n\ge25{,}000$} ([T-ENGINE-HUMAN-MARCH-GAP]).
+  \item \textbf{Misspecification}: the null cell's truth is the SR model itself, so R-F cannot see real data's shape misfit;
+    and a female-control design (another regime of production and removal): both to row 007c.
+  \item \textbf{The rest of P1.9}, to the new benchmark row: recovery of planted $|\delta|>0$, coverage at any design but the
+    null cell's, comparator scoring on plants, IV's supersession test, and the Fisher identifiability screen.
+  \item \textbf{Combination claims} for effects (removal on $\beta/(1+\kappa)$, $\eps/\eta$); additivity of combinations
+    ([T-ITP-COMBO]); the one-population check (007b).
+  \item \textbf{A segmented survival curve}: nothing in \code{sraging.compare} draws a survival curve under segments through
+    the engine's curve routine, which is off in $S$ near the $\beta$ box
+    ([T-CURVES-SEGMENT-GRID]; checked statically, \code{tests/unit/test_compare_refusals.py}). The lifespan change each
+    effect produces and data-versus-fit overlays under segments go to 008's report.
+  \item \textbf{A CLI command for comparisons} (008); the \code{posterior} control mode (P4); the downstream swap (ITP first,
+    in its own spec, after 007 closes).
+\end{itemize}
+
+\paragraph{Known limitations, stated.}
+\begin{itemize}[nosep]
+  \item ``J minus widen'' is not J: widening is refused on joint maps.
+  \item The re-fit's only fit-level evidence in the joint configuration is K2's positive control.
+  \item Coverage and the omnibus size are measured at $\delta=0$ only, at one design, and unconditionally, not for an
+    interval printed because it was selected. Elsewhere a result is ``experimental''.
+  \item The joint omnibus is conservative at the null cell's design; its measured size is the one to quote there.
+  \item The joint search can fall short on the ceiling: the cross-mode check found \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.cross_mode.n_infeasible}{d}{7} such replicates (it sees a shortfall only below the fixed ceiling) of \verify{specs/007-interventions/review/evidence/readme_007.json}{null_cell.N}{d}{475}, none near a
+    decision. The second starts reduce, but do not remove, search error.
+  \item Off-grid edges stay snapped downstream. The engine's exact edges are D-113's \code{new}; 007 measured the shift (the
+    census) but changes no adapter it does not own.
+\end{itemize}
+
+\paragraph{Principles this section cannot fully satisfy.} \textbf{X} (combinations): effects carry no combination claims;
+removal on $\beta/(1+\kappa)$ is not claimed ([T-INTERV-COMBO-PROFILES]), although it is the identified combination
+wherever $\hat\kappa_C$ is large (the null cell's control fits ranged over the whole $\kappa$ box); the only fit-level line
+is ``$\beta$ negligible in control'', where $\hat\beta_C$ sits at its floor. \textbf{XI} (coverage):
+measured only at $\delta=0$ and at the null cell's design. \textbf{IV} (supersession): 007 makes no supersession claim over
+the downstream rules.

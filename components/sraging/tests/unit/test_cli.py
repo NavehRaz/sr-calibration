@@ -320,7 +320,8 @@ def test_the_cli_default_is_the_registry_default_and_a_name_still_selects_v033(c
     cli.main(["fit-cohort", "--csv", csv_path, "--delta", "1"])
     cli.main(["fit-cohort", "--csv", csv_path, "--delta", "1", "--calibrator", "profile_v033"])     # the twin
     assert seen["names"] == ["profile_jax2", "profile_v033"]
-    assert "profile_v033" in cli.build_parser()._subparsers._group_actions[0].choices["fit-cohort"].format_help()
+    help_ = cli.build_parser()._subparsers._group_actions[0].choices["fit-cohort"].format_help()
+    assert "profile_v033" in help_ and "profile_jax2_w" in " ".join(help_.split())
 
 
 def test_a_stored_v033_result_reads_back_as_v033():

@@ -1,0 +1,157 @@
+{
+ "phase": "unchanged",
+ "written_at": "2026-11-25T15:12:19Z",
+ "repo_head": "a8516929642122aa5311ffa9b099129b3dae149d",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_006b.toml": "f790d717fd9bb6a2b7a9edd716f4ac6c13ab5ee7"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 1980.9465279579163,
+ "cpu_s": 0.389973,
+ "status": "pass",
+ "groups": {
+  "unit": {
+   "tests": 2387,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 2387,
+   "returncode": 0,
+   "summary": "2387 passed, 48 deselected in 1265.43s (0:21:05)",
+   "wall_s": 1272.3,
+   "paths": [
+    "tests/unit"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "parity": {
+   "tests": 497,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 497,
+   "returncode": 0,
+   "summary": "497 passed, 1 deselected in 163.96s (0:02:43)",
+   "wall_s": 166.6,
+   "paths": [
+    "tests/parity"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "results": {
+   "tests": 408,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 2,
+   "passed": 406,
+   "returncode": 1,
+   "summary": "406 passed, 1 skipped, 1 xfailed in 539.68s (0:08:59)",
+   "wall_s": 540.4,
+   "paths": [
+    "tests/acceptance/test_results.py",
+    "tests/acceptance/test_results_002.py",
+    "tests/acceptance/test_results_003.py",
+    "tests/acceptance/test_results_003b.py",
+    "tests/acceptance/test_results_003e.py",
+    "tests/acceptance/test_results_003f.py",
+    "tests/acceptance/test_results_003g.py",
+    "tests/acceptance/test_results_004.py",
+    "tests/acceptance/test_results_005.py",
+    "tests/acceptance/test_results_006.py"
+   ],
+   "skipped_list": [
+    [
+     "tests.acceptance.test_results_002::test_claims_001_rerun_is_identical_and_valid_for_this_branch",
+     "NOT APPLICABLE: the fit path changed since spec 002's claims re-run (['src/sraging/adapters/observation.py', 'src/sraging/adapters/srbench.py', 'src/sraging/calibrators/profile_v033.py', 'src/sraging/labels.py', 'src/sraging/registry.py', 'src/sraging/result.py']); spec 003's re-run (results/claims-"
+    ],
+    [
+     "tests.acceptance.test_results_003::test_coverage_no_combination_loses_on_a_gated_arm",
+     "SC-005 fails as recorded: [['profile_jax2|censor', 'eta_over_eps', 'vs_eta'], ['profile_jax2|censor', 'eta_over_eps', 'vs_epsilon']] (Naveh 2026-10-10, [coverage_result])"
+    ]
+   ],
+   "failed_list": []
+  },
+  "closure": {
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 2,
+   "returncode": 0,
+   "summary": "2 passed in 0.83s",
+   "wall_s": 1.1,
+   "paths": [
+    "tests/acceptance/test_results_006b.py::test_closure_edits_are_listed",
+    "tests/acceptance/test_results_006b.py::test_the_listed_engine_files_are_the_engine_files_edited"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  }
+ },
+ "groups_ok": true,
+ "skips_unlisted": [],
+ "claims": {
+  "claims_head": "bf9465d5336600624199dfae375956f9550a905c",
+  "claims_status": "pass",
+  "claims_acceptance": "acceptance",
+  "checks_40_of_40": true,
+  "closure_changed_since": [],
+  "violations": [],
+  "spec_exempt": [
+   {
+    "path": "src/sraging/engine/evaluator.py",
+    "status": "M",
+    "spec": "004",
+    "task": "T020, T034"
+   },
+   {
+    "path": "src/sraging/engine/grid.py",
+    "status": "M",
+    "spec": "006b",
+    "task": "T018"
+   },
+   {
+    "path": "tools/oracle_fp_piecewise.py",
+    "status": "M",
+    "spec": "006b",
+    "task": "T050",
+    "decision": "Naveh 2026-11-23: macOS 26.7.3 accepted by check (the same rule)",
+    "rule": "host-check-only"
+   },
+   {
+    "path": "tools/oracle_v033.py",
+    "status": "M",
+    "spec": "006b",
+    "task": "T049",
+    "decision": "Naveh 2026-11-23: macOS 26.7.3 accepted by check",
+    "rule": "host-check-only"
+   }
+  ],
+  "docstring_only": [],
+  "ok": true
+ },
+ "manifests_sha256": {
+  "tests/acceptance/rules_006b.toml": "47502f41e023f21009296b3bc98e013081177a4e730ade9ace8ea06d8ea80184"
+ },
+ "cap": {
+  "cap_cpu_h": 1.25,
+  "cpu_spent_h": 0.7708401880555555,
+  "capped": false,
+  "where": "mac"
+ }
+}

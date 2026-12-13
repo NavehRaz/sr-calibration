@@ -1,0 +1,648 @@
+% Section for specs/006b-profile-1-0 (T046; FR-030; constitution XII). Paths are relative to src/sraging/ unless they
+% start with tests/, tools/ or specs/. "V" is compat/v033/estimator.py and "E" compat/jax2_101/estimator.py, as in the
+% code's own comments. Every measured number carries a \verify marker against a committed record in
+% tests/acceptance/results/.
+\section{sraging's own profile estimator (\texttt{profile\_engine@1.0.0})}\label{sec:pe}
+
+\subsection{What it is}\label{sec:pe-intro}
+
+\code{profile_engine} is a profile-likelihood estimator on sraging's own engine (Section~\ref{sec:fp}), not a port. It
+runs v0.3.3's top level (Section~\ref{sec:profile-v033}: the seed, two starts, a walk per coordinate, repair, edge
+polish, \code{profile_ci}) over \emph{named coordinates}. jax2 1.0.1's stages (Sections~\ref{sec:pj} and~\ref{sec:j101})
+are named switches on it, and it adds one stage of its own, re-centring. The code is a layer above the engine and below
+the calibrators: a calibrator imports \code{sraging.inference}, never the reverse \src{inference/__init__.py}.
+\begin{itemize}[nosep]
+  \item \code{inference/coords.py}: \code{Coordinate} and the affine \code{ParameterMap} (\S\ref{sec:pe-map});
+  \item \code{inference/objective.py}: \code{CohortObjective}, v0.3.3's likelihood contract on an engine
+    \code{Evaluator} (\S\ref{sec:pe-obj}), and \code{JointObjective} (\S\ref{sec:pe-map});
+  \item \code{inference/walker.py}: the \code{Configuration}s, \code{fit}, \code{mle_stage} and the joint path
+    (\S\S\ref{sec:pe-config}, \ref{sec:pe-walker}, \ref{sec:pe-joint});
+  \item \code{inference/stages.py}: jax2 1.0.1's stages and re-centring (\S\S\ref{sec:pe-stages}, \ref{sec:pe-recentre});
+  \item \code{inference/leverage.py}: the leverage check on the estimator's own objective (\S\ref{sec:pe-lev});
+  \item \code{engine/grid.py}: the grid policy \code{"jax2-1.0.1"} (\S\ref{sec:pe-grid});
+  \item \code{calibrators/profile_engine.py}: the two configurations' \code{FitResult}s (\S\ref{sec:pe-fitresult}).
+\end{itemize}
+The calibrator is version 1.0.0. It is registered since G3's eight pre-registered rules passed (T043; spec FR-023;
+\S\ref{sec:pe-evidence}): \code{registry.CALIBRATOR_MODULES} lists the module, which registers its \code{SPEC} when
+imported \src{calibrators/profile_engine.py:SPEC; registry.py:CALIBRATOR_MODULES}. It is selected by name; the default
+calibrator stays \code{profile_jax2} (1.0.1).
+
+\subsection{The two configurations}\label{sec:pe-config}
+
+A \code{Configuration} names what the walker runs: \code{numerics} (\code{"v033"} or \code{"v1"}), \code{grid} (a
+\code{GridPolicy}), \code{stages} (a bool for each of \code{refit}, \code{inner_polish}, \code{bisect}, \code{widen},
+\code{recentre}), \code{exceptions} (\code{"swallow"} or \code{"raise"}), \code{ll_source} (\code{"scipy"} or
+\code{"memo"}) and an optional asserted coordinate \code{order}. Any other value, a missing switch or an order other
+than v0.3.3's is refused by name \src{inference/walker.py:Configuration}. Its \code{summary()} goes to every result's
+provenance. Two configurations exist:
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+ & J configuration & v033 configuration \\
+\midrule
+numerics & \code{"v1"} & \code{"v033"} \\
+grid policy & \code{GridPolicy("jax2-1.0.1")} (\S\ref{sec:pe-grid}) & \code{GridPolicy("v033")} \\
+stages & all five on & all five off \\
+exceptions & \code{"raise"} (J's \code{_strict()}) & \code{"swallow"} (v0.3.3) \\
+reported $\ell$ & \code{"memo"}: the value at $\hat\theta$'s exact $z$ & \code{"scipy"}: L-BFGS-B's returned \code{fun} \\
+coordinate order & not asserted & $(\eta,\beta,\eps,\kappa)$ on the identity index map, asserted at fit time \\
+claims & jax2 1.0.1's mapping, widened; J's labels & \code{compat.v033.claims.build}; v0.3.3's labels \\
+leverage check & \code{inference.leverage.check_engine} & \code{leverage.check_v033}, as \code{profile_v033} \\
+$\kappa$ ends & walk nodes, \code{box_stopped} & walk nodes, \code{kappa_ends_v033} only \\
+entry point & \code{profile_engine.fit} & \code{profile_engine.fit_v033} \\
+registered & since G3 passed (T043) & never: a test configuration \\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{calibrators/profile_engine.py:J_CONFIGURATION; inference/walker.py:v033_configuration}. The v033 configuration
+is G1's target: \code{fit_v033} maps the walker's result exactly as \code{profile_v033.fit} maps v0.3.3's (the claims,
+labels, floor report, leverage check, checks and $\kappa$ ends), so \code{fit_v033(c).identity_view()} is compared with
+\code{profile_v033.fit(c).identity_view()} \src{calibrators/profile_engine.py:fit_v033}. \code{fit_v033(config=...)}
+runs a configuration derived from it: the v033 configuration at numerics v1 for G2 (\code{tools/gate_006b.py:g2_v1_configuration})
+and with the re-fit on for PC1 (\code{pc1_configuration}).
+
+\subsection{The cohort objective}\label{sec:pe-obj}
+
+\code{CohortObjective} is v0.3.3's \code{_Objective} (V:72-141, Section~\ref{sec:pv-jax}) request for request, with the
+engine's programs in place of \code{fp_jax}'s \src{inference/objective.py:CohortObjective}. It builds one
+\code{Evaluator(cohort, free=(eta, beta, epsilon, kappa), numerics, grid, scheme="bdf2")}, with nothing compiled in as
+fixed beyond the engine's defaults ($\xc=1$, $h=0$), and takes its two separately jitted programs from
+\code{objective()}: the value program $f$ and the value-and-gradient program $g$. At numerics \code{"v033"} on
+\code{GridPolicy("v033")} these have \code{make_loglik}'s program text and bytes (Section~\ref{sec:fp-overview}). Then:
+\begin{itemize}[nosep]
+  \item \textbf{Two memos}, keyed on \code{np.asarray(z, float).tobytes()}, one per program. Neither answers for the
+    other: the programs can differ in the last ulp.
+  \item \textbf{\code{nll(z)}}: v0.3.3's vectorised clip $\theta=\exp(\operatorname{clip}(z,\ln10^{-14},\ln10^{6}))$ over
+    the whole vector, then the inclusive box check in coordinate order. Outside the box it returns $+\infty$ before
+    any counter or memo moves. Inside it reads the value memo or calls $f$ on the \emph{unclipped} $z$; a non-finite
+    value is returned as $+\infty$.
+  \item \textbf{\code{nll_grad(z)}}: no clip and no box check; the gradient memo or $g$; a non-finite value is
+    returned as $(+\infty, 0)$. The cached gradient array is never handed out.
+  \item \textbf{Compile calls}: each program once at $z=0$ (value first, V:566-567), outside both memos, every counter
+    and the trace, and timed with the construction as \code{compile_s}.
+  \item \textbf{Counters} under V's names: \code{n_f}, \code{n_g} (real evaluations), \code{n_f_calls}, \code{n_g_calls}
+    (requests past the box check), and the walker's own counters and its \code{seed_theta} and \code{pending}, held on
+    the objective so the walker writes them where V's does.
+\end{itemize}
+The one addition to V is that a $z$ that is not a 4-vector is refused before anything moves: the engine's program
+would read the first four entries of a longer $z$ silently. With \code{trace=True} every request is recorded as
+(kind, $z$ bytes) before the box check, and \code{walker.first_diverging_request} names the first request at which two
+traces differ: G1's ``first diverging call''.
+
+\paragraph{Exceptions.} The objective never catches: a failing program propagates out of \code{nll} or
+\code{nll_grad} after the counters moved, as V's does. The walker's five \texttt{except Exception} sites, at V's
+lines 168, 179, 308, 364 and 588 (the two L-BFGS-B runs in \code{_lbfgs}, the node solve, the deferred restart in the
+walk, a start of the MLE stage), call \code{obj.note_exception(ex)}. It counts each exception object once, by type name,
+in \code{exc_counts}, and returns True under \code{"raise"}, when the site re-raises \src{inference/objective.py:note_exception; inference/walker.py:_lbfgs, _profile_ll_core, _walk_side, _mle}. Under \code{"swallow"} the site goes on as v0.3.3 does.
+The stages' sites (a re-fit start, the re-centring polish) and the joint path's L-BFGS-B follow the same rule.
+Answering $+\infty$ inside the objective instead would not be V: L-BFGS-B would then see $+\infty$ where V abandons the
+run.
+
+\paragraph{The archive.} \code{archive()} reads both memos, the gradient memo first, each in insertion order (E's
+\code{_sc_archive}, E:2193-2212). Each row is ($z$ bytes, $\ell$ as the program returned it, program \code{"f"} or
+\code{"vg"}). Every start, iterate, line-search trial and node lands in a memo, so the rows are true evaluations at their
+exact key; the compile calls do not \src{inference/objective.py:archive}. The archive lives in the objective for the
+length of the fit. The result keeps its size (\code{archive_points}), its best in-box row (\code{archive_best}), the
+extents computed from it (\S\ref{sec:pe-stages}) and the profile nodes with full $z$, not the rows themselves
+\src{inference/walker.py:fit}.
+
+\subsection{The walker over named coordinates}\label{sec:pe-walker}
+
+\code{walker.fit(pmap, config)} is V's \code{fit} (V:547-656) over the coordinates of a \code{ParameterMap}. A map that
+is not the one-cohort identity goes to the joint path (\S\ref{sec:pe-joint}); the dispatch reads
+\code{pmap.is_identity} and nothing else. ``Identity'' means one cohort whose coordinates are $\eta,\beta,\eps,\kappa$
+by name, in that order, each log, with $A=I$ and $b=0$; roles and boxes are not part of the test, so a fixed $\kappa$
+stays on this path \src{inference/coords.py:ParameterMap.is_identity}. On this path, in order
+\src{inference/walker.py:fit, _mle}:
+\begin{enumerate}[nosep]
+  \item \textbf{Refusals} before anything is built: a configuration or map of the wrong type; the asserted order on a
+    map that does not have it; a cohort with entry ages, a window or a per-row $\delta$; a \code{kappa_max} other than
+    the top of the map's $\kappa$ box \src{inference/walker.py:_refuse}.
+  \item \textbf{The objective}: a \code{CohortObjective} with the configuration's numerics, grid policy and
+    exceptions setting and the map's box. Its grid's $L$ is the walker's $L$ (the $\beta L$ trigger).
+  \item \textbf{The seed}: \code{fp_curvefit_seed} on the cohort (Section~\ref{sec:pv-seed}), mapped by name (the
+    seed's \code{"k"} is $\kappa$), a fixed coordinate at its value.
+  \item \textbf{Two MLE starts}: the seed and, when $\eps$ is free, the seed with $\eps\times4$; each a bounded
+    L-BFGS-B with V's options and fallbacks (\code{_lbfgs}, Section~\ref{sec:pv-mle}); the lower finite $-\ell$ is
+    kept. If every start fails, the result is V's (the seed as $\theta$, no intervals, $\ell$ NaN) and every stage
+    that is on reads ``not run'', with the reason.
+  \item \textbf{The profile stage}, per claimed coordinate $i$, its nuisance set every other free coordinate (V's
+    \code{fidx}): walk down and up (24 accepted nodes and 24 rejections per side), \code{_repair}, the edge polish
+    (with the inner polish when on), \code{_repair} again if a polish counter moved, the bracket bisection when on
+    (then \code{_repair} and the brackets recomputed), the rows, V's re-centring diagnostic (a node more than
+    0.01~nats above $\hat\ell$) and \code{profile_ci} (Sections~\ref{sec:pv-profile}, \ref{sec:pv-ci}).
+  \item \textbf{After every coordinate}: the re-fit loop when on (it redoes the profile stage), re-centring when on,
+    the reported $\ell$ by \code{ll_source}, the archive's extents (always; no likelihood call), the claims (jax2
+    1.0.1's \code{claim_kwargs} of the intervals, always), and the widening when on.
+\end{enumerate}
+A fixed coordinate is masked in $z$ at the log of its value (\code{_Frame.base}): it is never optimised, never walked
+and never compiled in. V's SR-specific rules go by name and are inert when the coordinate is absent or fixed: the
+$\kappa$ corner starts on \code{"kappa"}, rescaling \code{"beta"} to keep $\beta/(1+\kappa)$; the removal trigger
+$\beta L<10^{-3}$ on \code{"beta"}; the $\eps\times4$ start on \code{"epsilon"}; the re-fit's $\eta$ ladder on
+\code{"eta"} \src{inference/walker.py:_kappa_corner_starts, _triggers, _mle; inference/stages.py:basin_refit}. V's
+constants are kept verbatim: the walk's step rules ($0.05$ dex start, $\times3$ while $D<1$, $\times2$ while the
+increment is below $0.3$, a jump above $4$ rejected, stop at $D\ge10$, steps in $[10^{-4},2]$ dex), the L-BFGS-B and
+Nelder--Mead options, the restart and polish tolerances, and the two $\chi^2$ thresholds of D-016: the polish places an
+edge at \code{chi2.ppf(0.95, 1)}$=3.841459$ while \code{profile_ci} uses its table's $3.8415$
+\src{inference/walker.py:_DEV_STOP, _LBFGS_MLE, _LBFGS_NODE, _edge_threshold}. Positional vectors exist only at the
+scipy and jit boundary: $\theta$ and the seed are dicts by name, and the optimiser's vector is the free coordinates' $z$
+in coordinate order.
+
+Besides V's result, every fit returns \code{z_hat} ($\hat\theta$'s exact $z$), \code{stages} (each stage's record, or
+a record whose \code{enabled} is False), \code{self_consistency} (the extents), \code{claims}, \code{profiles} (the final repaired
+nodes per coordinate as [value, $\ell$, full $z$]), \code{exc_counts}, \code{archive_points}, \code{archive_best} and
+\code{loglik_program}. With every stage off and \code{ll_source="scipy"} the requests, the counters and V's part of the
+result are v0.3.3's; that is G1. \code{mle_stage(pmap, config)} runs the same seed, starts and L-BFGS-B (one shared
+\code{_mle}, so the two cannot drift) and stops before the profiles: it is the leverage check's drop-one refit
+(\S\ref{sec:pe-lev}) and refuses a joint map \src{inference/walker.py:mle_stage}.
+
+\subsection{jax2 1.0.1's stages as switches}\label{sec:pe-stages}
+
+Each stage is jax2 1.0.1's code (E and \code{compat/jax2_101/claims.py}) copied over the walker's named coordinates
+\src{inference/stages.py}. A switch that is off means the function is not called: no solve, no state and no counter.
+The stages' counters live on a \code{StageState}, so the walker's counters stay V's. J has no switch for the re-fit
+(its loop is unconditional, E:67-73); \code{profile_engine} adds one. Cut, as the seed gate's C1 decided: \code{_kfix_map_seed},
+\code{_removal_on_starts}, the hazard starts, the shadow chains and $h$'s first step. With $\mathrm{thr}=$
+\code{chi2.ppf(0.95, 1)}, and each stage's record in the result's \code{stages} under jax2's name (\code{refit}, \code{inner_polish}, \code{bracket_bisect}, \code{recentre}, \code{widening}):
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.6cm}p{9.8cm}@{}}
+\toprule
+Switch & Hook & What runs \\
+\midrule
+\endhead
+\code{refit} & after every coordinate's profile & \textbf{Trigger}: the largest re-centring gain of V's diagnostic over the coordinates exceeds $\mathrm{tol}=\mathrm{thr}/2=1.9207$ nats. \textbf{Starts} (\code{basin_refit}), each only if it already beats $\hat\ell$: the best node over all profiles (full $z$); each coordinate's best node above $\hat\ell+\mathrm{tol}$; and the $\eta$ ladder, $\eta\times10^{k}$, $k=1,2,3$, from the best node, its nuisance warm-chained rung to rung, stopping at the first rung that does not climb or at $0.99\times$ the box top. Each runs \code{_lbfgs} with the MLE stage's options and is never worse than its own start. \textbf{Accepted} if the best gains more than tol: the seed's second-start role passes to the new $\hat\theta$, every node so far and every start's result join a library, and every profile is redone; the edge polish, inner polish and bisection then add the library's 3 points nearest in the walked value, among those within 10 nats of $\hat\ell$, to their starts. At most 3 accepted rounds; the stop is \code{no_signature}, \code{converged}, \code{cap} or \code{no_gain} \src{inference/stages.py:refit, basin_refit, library_starts}. \\
+\code{inner_polish} & end of each side of the edge polish & The node just inside the edge (the last with deviance below thr from $\hat\ell$; not the MLE row) is re-solved from the MLE's nuisance, the seed's, the edge node's, the inner node's $\kappa$ corners and, after a re-fit, the library; kept if it gains more than $10^{-3}$ nats \src{inference/stages.py:inner_polish}. \\
+\code{bisect} & after the post-polish \code{_repair} & While a crossing bracket of \code{profile_ci} (deviance from the profile's own maximum, against thr: the walker's \code{chi2.ppf}, not \code{profile_ci}'s 3.8415, as jax2) is wider than 0.3 dex, a node is solved at its geometric midpoint from the two bracket nodes' nuisance, their mean, the MLE's, the seed's, the $\kappa$ corners and the library, and the best is added; at most 6 per side. A bracket that has been bisected and is narrow enough is cross-polished (each node from the other's nuisance, kept on a gain above $10^{-3}$), and the loop resumes if that moved it \src{inference/stages.py:bisect_brackets, ci_brackets, cross_polish}. \\
+\code{recentre} & after the re-fit, before the extents & \S\ref{sec:pe-recentre}. \\
+\code{widen} & the claims mapping & Each claim becomes its union with $[q_{\min},q_{\max}]$ of the extents; an edge that moves to within 0.01 dex of the box opens that side (closed becomes one-sided, one-sided becomes none); the point never moves (\code{compat/jax2_101/claims.py:sc_widen_claim}, through \code{stages.widen}). \\
+\bottomrule
+\end{longtable}
+\end{center}
+\paragraph{The extents.} In every configuration, after re-centring, the frozen \code{sc_extents} (E:2215-2306) runs with
+\code{store_z=True} over the whole archive, the map's box and the reported $\hat\ell$ \src{inference/stages.py:extents}.
+With
+\begin{equation}
+  \ell_{\rm best}=\max\big(\hat\ell,\ \max\{\ell_r:\ \text{row }r\text{ finite and inside the box to relative }10^{-9}\}\big),
+\end{equation}
+it reports the gap $\ell_{\rm best}-\hat\ell$ and its class (none $\le0.01<$ minor $\le\mathrm{thr}/2<$ major), and per
+coordinate the smallest and largest value over the rows with $\ell_r\ge\ell_{\rm best}-\mathrm{thr}/2$, with the exact
+$z$ of the row that sets each. Every such row lies inside each parameter's likelihood-ratio set, which is why the
+widening may move a claim out to it. It makes no likelihood call.
+
+\subsection{Re-centring and its stationarity polish}\label{sec:pe-recentre}
+
+v0.3.3 leaves $\hat\theta$ at a stale MLE when the walk finds a better point (D-003), and J 1.0.1 re-fits only above
+$\mathrm{thr}/2$, so its $\hat\theta$ can sit up to 1.92 nats below a point it evaluated (Section~\ref{sec:win-gate}).
+Re-centring moves $\hat\theta$ to the best point the fit evaluated \src{inference/stages.py:recentre}. Let $\hat z$ be
+$\hat\theta$'s exact $z$, $\ell(\hat z)$ its value read by \code{ll_at} (the value memo, or one call of the value
+program; the gradient program only where the value path's box check refuses a point an ulp outside the box, which a
+bounded search can return), and $z_b$ the archive's best in-box row (\code{best_row}: finite, every coordinate inside
+its box to relative $10^{-9}$, the first maximum in archive order, the row \code{sc_extents} picks). Then
+\begin{equation}
+  \text{if }\ \ell_b-\ell(\hat z)>0.01\ \text{nats}:\qquad \hat z\leftarrow z_b,\qquad
+  z_p=\text{L-BFGS-B}(z_b),\qquad \hat z\leftarrow z_p\ \text{ only if }\ \ell(z_p)>\ell(z_b).
+  \label{eq:pe-recentre}
+\end{equation}
+The move takes the row's exact bytes, never $\log\exp$ of $\theta$. The polish is one bounded L-BFGS-B over the free
+coordinates with the MLE stage's options (scipy directly, without \code{_lbfgs}'s fallbacks), and both values in the
+comparison are read on the value path. The record keeps $\hat z$ and $\ell$ before, the gap, the best row (its $z$,
+$\ell$, program and archive index), whether $\hat\theta$ moved, the polish ($z$, $\ell$, gain, kept, iterations, status,
+message) and $\hat z$ and $\ell$ after; the walker adds \code{gap_after}, the gap of the final extents
+\src{inference/walker.py:fit}.
+
+On G3's cohorts (\S\ref{sec:pe-evidence}) the engine re-centred wherever J's own $\hat\theta$ sat more than 0.01 nats
+below J's best evaluated point, except on \texttt{\verify{tests/acceptance/results/g3_006b.json}{report.recentring.j_only[0]}{}{pure-k0.01-p17-c0-s1}}, where the engine's MLE stage landed on J's best point
+directly. The final gap (\code{gap_nats}, read after the widening) is measured, not bounded by the 0.01-nat trigger,
+since the widening can still find a better point. Against J's record, $\hat\theta$ sat at most
+\verify{tests/acceptance/results/g3_006b.json}{score.R-L.worst_nats}{.4f}{0.0098} nats below J's best evaluated point on the 85 (R-L).
+J records the same point (\code{diagnostics.estimate.best_point}); the engine's re-centred $\hat\theta$ matched it to
+within \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.max_dex_from_j_best.eta}{.2f}{0.02} dex in $\eta$ and
+\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.max_dex_from_j_best.epsilon}{.2f}{0.02} in $\eps$. The move is along the flat $\beta$--$\kappa$
+ridge, not toward the truth: on \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.kappa_ge_1_after}{d}{17} of the
+\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.n_engine_moved}{d}{22} re-centred cohorts it took $\kappa$ from the box's lower edge to
+$\kappa\ge1$ (all were planted at $\kappa\le0.0316$), moved $\eta$ by up to
+\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.max_dex_eta}{.2f}{0.58} dex and $\eps$ by up to \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.max_dex_epsilon}{.2f}{0.64}
+for gains of \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.gain_min_nats}{.3f}{0.012}--\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.gain_max_nats}{.1f}{1.2} nats, and
+left $\eta$ further from the truth on \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.recentring.eta_further_from_truth}{d}{14}. The claims, not $\hat\theta$, are
+what to report; the claims' own labels say $\hat\theta$ for $\kappa$ and raw $\beta$ is one point on a flat ridge.
+The profiles are not redone, so \code{profile_ci}'s intervals do not change; each claim's point is the moved
+$\hat\theta$, because the claims are mapped after the move. The extents and the widening run after re-centring, on the
+final archive (which now holds the polish's evaluations) and the final $\hat\ell$. Two things therefore differ from J by
+design: J's widening reads its archive at its own, never re-centred, $\hat\theta$; and with \code{ll_source="memo"} the
+reported $\ell$ is the value at $\hat\theta$'s exact $z$, not scipy's \code{fun}, which can sit off its point
+([T-LBFGS-STORED-VALUE]). The walk, the re-fit trigger and V's re-centring diagnostic still read scipy's value of the MLE
+stage or the re-fit, as J's do. Re-centring is off in the v033 configuration.
+
+\subsection{The affine parameter map and the joint objective}\label{sec:pe-map}
+
+\paragraph{Coordinates.} A \code{Coordinate} has a name, a transform (\code{"log"}: $z$ is the log of the value;
+\code{"identity"}: $z$ is the value), a box $(\mathrm{lo},\mathrm{hi})$ in its own units ($\mathrm{lo}>0$ for a log
+coordinate) and a role: \code{"claimed"} (walked and reported), \code{"nuisance"} (profiled over) or \code{"fixed"}
+(masked at its value, which must lie in its box) \src{inference/coords.py:Coordinate}. The role \code{"effect"} is
+refused, naming spec 007 (PHASE\_PLAN row 007-interventions). Sharing is not a role: it is the map's structure.
+
+\paragraph{The map.} With one row per cohort $c$ and SR name $s\in(\eta,\beta,\eps,\kappa)$, in v0.3.3's order,
+\begin{equation}
+  \log\theta_{c,s}=\sum_kA_{(c,s),k}\,z_k+b_{(c,s)}
+  \label{eq:pe-map}
+\end{equation}
+with $A$ dense \src{inference/coords.py:ParameterMap}. A column that feeds several cohorts' rows is a shared coordinate.
+The map is validated on construction: unique names; no coordinate or row named \code{xc}, \code{h_ext} or
+\code{het_v} (not mappable in 006b); every coordinate has a box; each cohort's rows are exactly the SR four in v0.3.3's
+order; $A$ and $b$ finite and of the right shape; every row reads some coordinate; every free (claimed or nuisance)
+column feeds some row; and the free columns are linearly independent, so an exactly degenerate free set is refused.
+\code{ParameterMap.joint(cohorts, coords, rows)} builds a selection map from names: each row reads one coordinate with
+coefficient 1, and $b=0$. A box-less log coordinate that feeds one SR name gets v0.3.3's box for it
+(\code{box_for(300)}). A fixed coordinate is masked in $z$, never folded into $b$, so each cohort's \code{Evaluator}
+keeps the SR four free and a profile walk never compiles a new program. \code{ParameterMap.identity(cohort)} is the
+one-cohort map with $A=I$, $b=0$ and v0.3.3's boxes. Each row's $\log\theta$ is summed term by term over $A$'s nonzeros,
+with a coefficient-1 term passed as $z$ itself and $b$ added only when nonzero, so a selection row hands every cohort
+$z$'s exact bytes \src{inference/coords.py:ParameterMap._row}.
+
+\paragraph{The joint objective.} On the one-cohort identity map, \code{JointObjective} \emph{is} the single
+\code{CohortObjective}: every request, counter, memo and attribute is forwarded to it, so its bytes are the single
+objective's by construction (FR-015). On any other map it holds one \code{CohortObjective} per cohort, each with the SR
+four free and an inert box, and computes
+\begin{equation}
+  \ell(z)=\sum_c\ell_c(A_cz+b_c),\qquad \nabla_z\ell(z)=\sum_cA_c^{\top}\nabla\ell_c(A_cz+b_c),
+  \label{eq:pe-joint}
+\end{equation}
+in $z$'s units (for a log coordinate the derivative is in its log, for an identity coordinate in its value)
+\src{inference/objective.py:JointObjective}. Its \code{nll} applies V's clip and inclusive box check to each coordinate
+in its own units (exp of the clipped $z$ for a log coordinate, $z$ itself for an identity one) and returns $+\infty$
+before anything moves; then its own value memo, keyed on the full $z$ bytes, or the sum of each cohort's \code{nll}
+(each through its own memo), stopping at the first non-finite part. \code{nll_grad} has no clip or box check and
+assembles $A_c^{\top}g_c$ term by term. Its counters, trace, archive (rows over the full $z$), \code{note_exception} and
+the walker's attributes are its own, under V's names.
+
+\subsection{The joint walk}\label{sec:pe-joint}
+
+A map that is not the identity is fitted by \code{_fit_joint} \src{inference/walker.py:_fit_joint}. It refuses, before
+anything is built: an asserted order; the \code{widen} stage (it maps the claims of one cohort's SR four; joint outputs
+are internal objects in 006b); a \code{kappa_max} other than 300 (the boxes are the coordinates'); an identity-transform
+coordinate (the map and the joint objective take one, but the walker's steps, box margins and starts are in log units;
+an effect coordinate is row 007's); a map whose coordinates are all fixed; and a cohort with entry ages, a window or a
+per-row $\delta$ \src{inference/walker.py:_refuse_joint}. Every joint result states its four rules as text.
+\begin{enumerate}[nosep]
+  \item \textbf{The start} (\code{JOINT_START_RULE}). Each cohort's single \code{mle_stage} runs on its identity map,
+    with an SR name pinned where its row reads one fixed log coordinate (coefficient 1, $b=0$, value inside v0.3.3's
+    box); one run per distinct cohort and pinning. The single fits' exact $z$ ($y$) are mapped into $z$ by least
+    squares, $A_{\rm free}z_{\rm free}=y-b-A_{\rm fixed}z_{\rm fixed}$ over the rows that read a free coordinate; for a
+    selection map that is, per column, $\sum ay/\sum a^2$, the mean of its rows' $\log\hat\theta$. A column no usable row
+    reads starts at its box's middle, and the start is clipped into the box. The cohorts' curve-fit seeds, mapped the
+    same way, are the walker's second start (V's \code{seed_theta}) and L-BFGS-B's alternative start. One L-BFGS-B
+    runs; the single fits ran V's two starts each \src{inference/walker.py:_joint_start, _map_rows_into_z}.
+  \item \textbf{Roles} (\code{JOINT_ROLE_RULE}). V's SR-specific defences act on a coordinate by the SR name it
+    \emph{feeds}, not by its own name. The removal trigger $\beta_jL_j<10^{-3}$ fires on any cohort $j$ whose $\beta$ row
+    a nuisance coordinate feeds, with that cohort's own $L_j$. A nuisance coordinate that is some cohort's $\kappa$
+    selection row gets corner starts at its own box's floor, 1 and ceiling, rescaling the coordinate that is that
+    cohort's $\beta$ row to keep $\beta/(1+\kappa)$. The re-fit's $\eta$ ladder runs on each free coordinate that feeds
+    an $\eta$ row. The $\eps\times4$ start is not used: the single fits ran it \src{inference/walker.py:_Roles, _rho_beta_roles, _kappa_corner_starts_roles}.
+  \item \textbf{Scale} (\code{WALK_SCALE_RULE}). A coordinate's multiplicity $m$ is the number of distinct cohorts whose
+    rows read it. The joint deviance of a coordinate $m$ cohorts read is a sum of $m$ cohort deviances (exactly $m$
+    times one cohort's for $m$ copies of a cohort), so the walk's step, jump and stop rules read
+    \begin{equation}
+      D_{\rm rule}=2\big(\ell_{\rm ref}-\ell_p(v)\big)/m,
+    \end{equation}
+    and each side's node and rejection budgets are $m\times24$. The nodes keep the joint $\ell$: the edge polish,
+    \code{profile_ci} and the crossing read the joint deviance against the claims' threshold. With $m=1$ every rule
+    is V's on the same floats \src{inference/walker.py:_walk_side, _joint_profiles}.
+  \item \textbf{Blocks} (\code{JOINT_BLOCK_RULE}). Two free coordinates are linked when one cohort's rows read both; a
+    block is a linked set (union--find over the cohorts). Every node solve of a walked coordinate (the walk, repair, edge
+    and inner polish, bisection, the re-fit's ladder) runs V's solve over the nuisance coordinates of its own block
+    only, with every other block held at $\hat\theta$'s exact $z$ (the ladder: at its start node's). Another block's
+    likelihood does not depend on the walked value, so this is the same profile plus a constant, and the solve, its
+    restarts, triggers and $\kappa$ corners are the block's alone. Nodes store the full nuisance $z$ with the held
+    coordinates written in. A map whose free coordinates form one block (a duplicate pair, or a shared coordinate
+    linking all cohorts) solves over every free coordinate, as V \src{inference/walker.py:_profile_ll_at, _profile_ll_block}.
+\end{enumerate}
+The re-fit, inner polish, bisection and re-centring run on a joint map. The result is an internal dict, by coordinate
+name: $\theta$, $\hat z$, $\ell$ (by \code{ll_source}) and scipy's, the intervals and verdicts, the profiles and nodes,
+each coordinate's multiplicity, block and per-side walk record, each cohort's solver and evaluation counts, the start's
+single fits, the stages, the extents and the counters.
+
+\subsection{The grid policy \texttt{"jax2-1.0.1"}}\label{sec:pe-grid}
+
+\code{GridPolicy("jax2-1.0.1")} is J 1.0.1's grid, obtained by \emph{calling} the frozen port, so there is one source of
+truth \src{engine/grid.py:jax2_101_grid}:
+\begin{enumerate}[nosep]
+  \item It refuses a process with \code{SRK_DT_CEILING} set (the one environment variable the module reads, to refuse
+    it: J's grid is the rule without the override), a windowed cohort (the window is $W$'s and $H$'s,
+    Section~\ref{sec:win}), and a per-row $\delta$ or entry ages.
+  \item \code{observation_model.prepare(ages, events, delta, None, window_on=False, relabel_on=True)}, with
+    \code{MleProfileJax2}'s class constants: J's censor-tie relabel \src{compat/jax2_101/observation_model.py:prepare}.
+  \item \code{estimator._grid} on the prepared arrays, with J's \code{FLOOR_EARLY}, \code{N_RULE}, \code{DT_RULE} and
+    \code{EARLY_ALL} (all on): $L$ from the Kaplan--Meier mean (the unstable sort of D-007, copied), the auto grid, the
+    floored $\delta$ ceiling, $N$ from $n$ and the Kaplan--Meier CV, and the scoped CV cap of Section~\ref{sec:j101}
+    \src{compat/jax2_101/estimator.py:_grid}.
+  \item With a recording resolution, \code{fp_jax.early_schedule(dt, tau_max, nstart, dt0, ratio)}: 20 backward-Euler
+    steps of $\Delta\tau_0=10^{-8}$, then steps growing by $1.05$ while below $\Delta\tau$, then uniform steps of
+    $\Delta\tau$ (\code{_EARLY_ALL_MESH}, \code{compat/jax2_101/estimator.py:347}). The \code{Grid} carries the node
+    list, \code{dt = None} and \code{dt_tail}$=\Delta\tau$, the uniform step after the graded start. Exact-time data keep
+    J's uniform grid (\code{dt} set, no nodes).
+\end{enumerate}
+The engine's default policy stays \code{"v033"}; \code{graded_start} keeps its own name (D-214). The relabel enters the
+grid only: $L$ and the mesh come from the relabelled arrays, while the likelihood scores the cohort's rows as given
+(\S\ref{sec:pe-notcovered}).
+
+The policy equals J 1.0.1's grid, nodes, $\tau_{\max}$, $L$, $N$ and $\Delta\tau$ byte for byte, on
+\verify{tests/acceptance/results/census_006b.json}{nodes.equal}{,d}{2,018} of the \verify{tests/acceptance/results/census_006b.json}{nodes.compared}{,d}{2,018} compared rows of 003b's census of \verify{tests/acceptance/results/census_006b.json}{nodes.rows}{,d}{2,798}; the other \verify{tests/acceptance/results/census_006b.json}{nodes.windowed_refused}{d}{780} are windowed rows,
+refused by name (\code{census_006b.json}, status \verify{tests/acceptance/results/census_006b.json}{status}{}{pass}, at
+\verify{tests/acceptance/results/census_006b.json}{repo_head}{.7}{a4bef92}). \code{graded_start}'s nodes differ from
+\code{early_schedule}'s on all \verify{tests/acceptance/results/census_006b.json}{d214.differing}{,d}{2,018} graded cohorts (largest node difference
+\verify{tests/acceptance/results/census_006b.json}{d214.max_abs_diff}{.3f}{0.129}), and at J's stored $\hat\theta$ on the \verify{tests/acceptance/results/census_006b.json}{d214.delta_ll.cohorts}{d}{85} cohorts of medium pure 85 the
+two meshes' log-likelihoods differ by at most \verify{tests/acceptance/results/census_006b.json}{d214.delta_ll.max_abs}{.2e}{2.65e-05} nats (median \verify{tests/acceptance/results/census_006b.json}{d214.delta_ll.median_abs}{.1e}{2.1e-06}; register D-214).
+
+\subsection{The FitResult of the J configuration}\label{sec:pe-fitresult}
+
+\code{profile_engine.fit(cohort)} \src{calibrators/profile_engine.py:fit}:
+\begin{enumerate}[nosep]
+  \item Refuses by name (\S\ref{sec:pe-notcovered}), then \code{runtime.check()} (float64, one XLA thread;
+    Section~\ref{sec:pv-runtime}). The grid it records adds the policy, its version, \code{dt_tail} and the mesh
+    summary to v0.3.3's fields; the provenance names the calibrator, the configuration and every switch.
+  \item \code{walker.fit(ParameterMap.identity(cohort), J_CONFIGURATION)}. An exception gives status
+    \code{error:<Type>}, as \code{profile_v033}'s wrapper does. When every MLE start fails (as J 1.0.1 and
+    \code{profile_jax2} report it): status \code{"ok"}, the seed as $\hat\theta$, \code{all_starts_failed}, four
+    \code{none} claims, and the stages, the leverage check and the $\kappa$ ends ``not run'', with the reason.
+  \item $\hat\theta=\exp(\hat z)$, the re-centred point, and \code{loglik} the value at $\hat z$'s exact bytes.
+  \item \textbf{Claims}: jax2 1.0.1's \code{claim_kwargs} of the profile intervals (v0.3.3's mapping verbatim: ends
+    clipped to the box, the point $\hat\theta_p$ clipped to it), widened, then \code{labels.labels}; then, as
+    \code{profile_jax2.apply_labels} gives them, box-limited (each profile's endpoint node read against
+    $\max(\hat\ell,\text{its nodes})$, a widened upper end at the archive point that set it), saturated (a $\kappa$ upper
+    bound, with the number of deaths) and widened (\code{claims/shapes.py}). The negligible label reads only the
+    $\bar r/\eta$ combination, so it cannot fire. \code{n_components} is 1.
+  \item \textbf{Diagnostics}: V's walk diagnostics (verdicts, grid rows, counters, solver), \code{profiles} (final nodes
+    with full $z$), \code{switches}, \code{estimate} (the parameter order, $\hat z$, $\hat\theta$, $\hat\ell$ and its
+    program, the best point, the gap and its class, the re-centring record), the \code{refit}, \code{inner_polish},
+    \code{bracket_bisect} and \code{widening} records, \code{self_consistency} (the extents), \code{kappa_ends}
+    (\S\ref{sec:pe-kappa}), \code{exc_counts}, \code{floor_report} (\code{floors.report_jax2} on J 1.0.1's port and grid,
+    not on the engine) and \code{leverage} (\S\ref{sec:pe-lev}).
+  \item \textbf{Checks}: \code{warnings.evaluate} with the box, the floor report and \code{gap_nats}, so
+    \code{BASIN_GAIN} also fires on an archive gap above 1.92 nats; no censor-tie record is passed, so
+    \code{CENSOR_TIE} runs v0.3.3's rule. The leverage warnings carry no caveat (\code{LEVERAGE_CAVEAT}, None: G3's
+    flag and refusal rates do not exceed 003f's null, T044; \S\ref{sec:pe-lev}).
+  \item The top-level fields \code{gap_nats}, \code{archive_points}, \code{mechanisms} (re-fit fired and rounds,
+    re-centred, inner polish improvements, bisection nodes, $N$, fallbacks, widened parameters) and \code{combinations}
+    off, with the reason.
+\end{enumerate}
+
+\subsection{The leverage check on its own objective}\label{sec:pe-lev}
+
+\code{check_engine} is \code{check_v033}'s flow (Section~\ref{sec:lev}) on the engine in the fit's configuration, with
+003f's rule unchanged (\code{leverage_rule.RULE}: all four quantities, $R>1.5$, a total gain above 1.92 nats) and the
+same output shape, so \code{leverage_warnings} and the CLI read it as they read \code{profile_v033}'s
+\src{inference/leverage.py:check_engine}. The pure pieces (influence, shifts, ranking, share, the gap SD, the comparison,
+the label, \code{not_assessed}) are imported from \code{sraging.leverage}, a claims-closure file never edited from here.
+\begin{itemize}[nosep]
+  \item \textbf{The point}: $\hat\theta$'s exact $z$ from \code{diagnostics.estimate.theta_z} when $\exp$ of it is
+    $\hat\theta$ value for value, else $\log\hat\theta$ \src{inference/leverage.py:theta_z}.
+  \item \textbf{Terms, $G$ and $H$} at $\hat z$ on an \code{Evaluator} built as the configuration's
+    \code{CohortObjective} builds its own: the per-row terms $\ell_i$, $G=\partial\ell_i/\partial z$ by forward mode
+    through the value march, and the Hessian of the total by central differences of the value-and-gradient program
+    (step $10^{-4}$, symmetrised) \src{inference/leverage.py:terms_and_derivatives}.
+  \item \textbf{The refits} of the cohort without the top-influence row, each on the reduced cohort's own objective
+    (its own grid by the same policy, the identity map's box, the configuration's exceptions setting): the estimator's
+    own MLE stage (\code{walker.mle_stage}) and a warm start (\code{walker._lbfgs} with the MLE stage's options, from
+    $\hat z$). The MLE stage's refit is used unless the warm start beats it by more than $10^{-3}$ nats. Every $\Delta$
+    is the reduced objective's value at an exact $z$ (\code{ll_at}), never an optimiser's stored value
+    \src{inference/leverage.py:_drop, reduced_loglik}.
+  \item $g_0$, the warm start's gain at $\hat\theta$ on the full data, and 003g's \code{not_assessed} rule, as for
+    v0.3.3 \src{inference/leverage.py:g0}.
+\end{itemize}
+On G3's \verify{tests/acceptance/results/g3_006b.json}{report.leverage.n}{d}{85} fits it flagged \verify{tests/acceptance/results/g3_006b.json}{report.leverage.flags}{d}{0} and refused \verify{tests/acceptance/results/g3_006b.json}{report.leverage.refusals}{d}{0} (labels \code{no_flag} on \verify{tests/acceptance/results/g3_006b.json}{report.leverage.labels.no_flag}{d}{66}, \code{flat_valley_slide} on \verify{tests/acceptance/results/g3_006b.json}{report.leverage.labels.flat_valley_slide}{d}{19}), beside 003f's
+null of \verify{tests/acceptance/results/g3_006b.json}{report.leverage.null_003f.median_drops.flags}{d}{0} flags in \verify{tests/acceptance/results/g3_006b.json}{report.leverage.null_003f.median_drops.n}{d}{26} (\code{panel_003f.json}, its median drops). Neither rate exceeds the null, so a flag's message
+carries no caveat (\code{profile_engine.LEVERAGE_CAVEAT}, None; T044), while \code{profile_v033}'s carries R-9's.
+It never raises (a failure is a labelled result), never changes the fit, and records its CPU. Its block names
+\code{check_version} \code{"006b/1"} and the grid policy it ran on. The v033 configuration keeps \code{check_v033}.
+
+\subsection{The $\kappa$ ends}\label{sec:pe-kappa}
+
+The $\kappa$ ends come from the walker's own final $\kappa$ nodes with full $z$ (\code{kappa_walk}, no module patch),
+by \code{profile_v033}'s definition: the lowest- and highest-$\kappa$ nodes within 1.92 nats of the walk's best, with
+$\theta$ at each, labelled ``walk nodes within 1.92 nats of the walk's best''
+\src{calibrators/profile_engine.py:kappa_walk; calibrators/profile_v033.py:kappa_ends_v033}. That rule calls an end
+box-limited only within relative $10^{-9}$ of the box edge, but the walk stops at $1.01\times$lo and $0.99\times$hi, so
+it never labels a real fit's end. The J configuration therefore also labels an end box-limited when it is its side's
+outermost $\kappa$ node and that side's walk stopped at the box (\code{box_edge}, after any polish extension)
+\src{calibrators/profile_engine.py:box_stopped}. The v033 configuration keeps the $10^{-9}$ rule alone, for G1;
+\code{profile_v033} has the same gap.
+
+\subsection{Validation evidence}\label{sec:pe-evidence}
+
+\paragraph{G1: the v033 configuration is v0.3.3.} On spec 001's \verify{tests/acceptance/results/g1_006b.json}{n_cohorts}{d}{40} cohorts, \code{fit_v033} and
+\code{profile_v033.fit} ran side by side in one process per cohort on WEXAC (the pinned environment checked on each node,
+a \texttt{git archive} of the committed head, host and CPU model on every row). Status, $\hat\theta$, $\ell$, the
+ClaimSet, \code{diagnostics.grid} and V's counters (floats by their hex) were equal on \verify{tests/acceptance/results/g1_006b.json}{n_equal}{d}{40} of them, and the identity views on
+\verify{tests/acceptance/results/g1_006b.json}{identity_view_equal}{d}{40} (\code{g1_006b.json}, status \verify{tests/acceptance/results/g1_006b.json}{status}{}{pass}, at \verify{tests/acceptance/results/g1_006b.json}{head}{.7}{d929700}). The control was shown failing first, on two cohorts of
+\verify{tests/acceptance/results/shim_006b.json}{rows[0].n}{,d}{1,000} and \verify{tests/acceptance/results/shim_006b.json}{rows[1].n}{,d}{10,000} (\code{shim_006b.json}): \code{profile_ci}'s 3.8415 replaced by \code{chi2.ppf(0.95, 1)} on the engine
+side moved every interpolated end and failed the comparison on both (\verify{tests/acceptance/results/shim_006b.json}{rows[0].d14.profile_ci.g1.n_differences}{d}{5} and \verify{tests/acceptance/results/shim_006b.json}{rows[1].d14.profile_ci.g1.n_differences}{d}{7} differing
+fields; \code{d14_fails_on_every_cohort} \verify{tests/acceptance/results/shim_006b.json}{d14_fails_on_every_cohort}{}{True}). The other direction, the polish's \code{chi2.ppf} replaced by
+3.8415, acts only on deviances in $[3.841459, 3.8415]$; none of the \verify{tests/acceptance/results/shim_006b.json}{rows[0].d14.polish.window.n_comparisons}{d}{36} and \verify{tests/acceptance/results/shim_006b.json}{rows[1].d14.polish.window.n_comparisons}{d}{27} polish
+comparisons fell there (nearest \verify{tests/acceptance/results/shim_006b.json}{rows[0].d14.polish.window.nearest_distance}{.3f}{0.156} and \verify{tests/acceptance/results/shim_006b.json}{rows[1].d14.polish.window.nearest_distance}{.3f}{0.060} away), so it left both fits byte-equal and does not gate
+(spec 006b, Clarifications, 2026-11-17). On the same two cohorts the shim (the frozen v0.3.3 walker driven by the
+engine's likelihood, FR-012) agreed with both: \code{all_three_agree} \verify{tests/acceptance/results/shim_006b.json}{all_three_agree}{}{True}.
+G1 re-ran at the close (FR-018's code digest; T049), after the joint path's fixes and T044's dead-branch removal had
+changed \code{inference/walker.py}: at the final source head \verify{tests/acceptance/results/g1_rerun_006b.json}{head}{.7}{bf9465d}, both sides side by side on WEXAC, \verify{tests/acceptance/results/g1_rerun_006b.json}{n_equal}{d}{40} of \verify{tests/acceptance/results/g1_rerun_006b.json}{n_cohorts}{d}{40} cohorts were equal and the identity views \verify{tests/acceptance/results/g1_rerun_006b.json}{identity_view_equal}{d}{40} (\code{g1_rerun_006b.json}, status \verify{tests/acceptance/results/g1_rerun_006b.json}{status}{}{pass}).
+
+\paragraph{PC1: the re-fit fires.} On \code{pure-real-Denmark_M_1900_hetro-c2-s0} (\verify{tests/acceptance/results/pc1_006b.json}{rows.pure-real-Denmark_M_1900_hetro-c2-s0.n}{,d}{10,000} records), the cheapest of the
+stored v0.3.3 basin cohorts, the v033 configuration with only \code{refit} on fired:
+\code{fired} \verify{tests/acceptance/results/pc1_006b.json}{fired}{}{True}, \verify{tests/acceptance/results/pc1_006b.json}{n_refit}{d}{1} accepted round, stop \verify{tests/acceptance/results/pc1_006b.json}{stop}{}{converged}, a gain of \verify{tests/acceptance/results/pc1_006b.json}{gain_nats}{.2f}{527.47} nats (v0.3.3's own basin gap) against
+a tolerance of \verify{tests/acceptance/results/pc1_006b.json}{rows.pure-real-Denmark_M_1900_hetro-c2-s0.refit.tol_nats}{.4f}{1.9207}. $\hat\beta$ moved from \verify{tests/acceptance/results/pc1_006b.json}{theta_before.beta}{.2g}{0.00012} to \verify{tests/acceptance/results/pc1_006b.json}{theta_after.beta}{.3g}{1.13}, and the final archive gap was
+\verify{tests/acceptance/results/pc1_006b.json}{rows.pure-real-Denmark_M_1900_hetro-c2-s0.walk.gap_nats}{.4f}{0.0018} nats (class \verify{tests/acceptance/results/pc1_006b.json}{rows.pure-real-Denmark_M_1900_hetro-c2-s0.walk.stale}{}{none}) (\code{pc1_006b.json}, status \verify{tests/acceptance/results/pc1_006b.json}{status}{}{pass}, at
+\verify{tests/acceptance/results/pc1_006b.json}{head}{.7}{d929700}; \verify{tests/acceptance/results/pc1_006b.json}{fit_cpu_s}{,.0f}{1,102} WEXAC CPU-s). It is the stage's only fit-level test: the re-fit fired on none of J's stored pure records (spec 006b, Not
+Covered).
+
+\paragraph{PC2: the leverage check on the J configuration.} On the ITP example with a planted age-0 death
+(\code{tests/data/itp_plus_age0.csv}, $n=\verify{tests/acceptance/results/pc2_006b.json}{n}{d}{305}$, $\delta=1$ day), the check ran on grid policy
+\verify{tests/acceptance/results/pc2_006b.json}{leverage.grid.policy}{}{jax2-1.0.1} ($N=\verify{tests/acceptance/results/pc2_006b.json}{leverage.grid.N}{d}{900}$), dropped row \verify{tests/acceptance/results/pc2_006b.json}{leverage.dropped.row}{d}{1}, the death at age \verify{tests/acceptance/results/pc2_006b.json}{dropped_age}{.1f}{0.0}, and labelled it
+\verify{tests/acceptance/results/pc2_006b.json}{label}{}{flag}: $R=\verify{tests/acceptance/results/pc2_006b.json}{R.all4}{.1f}{47.9}$ on all four quantities (\verify{tests/acceptance/results/pc2_006b.json}{R.lead_pair}{.2f}{1.55} on the lead pair) and a total gain of \verify{tests/acceptance/results/pc2_006b.json}{delta_total}{.2f}{4.37} nats
+(\code{pc2_006b.json}, status \verify{tests/acceptance/results/pc2_006b.json}{status}{}{pass}, at \verify{tests/acceptance/results/pc2_006b.json}{head}{.7}{1c27b62}, WEXAC). $g_0$ was \verify{tests/acceptance/results/pc2_006b.json}{leverage.g0.g0}{}{0.0}, at a free gradient of
+\verify{tests/acceptance/results/pc2_006b.json}{leverage.at_theta_hat.free_gradient_per_individual}{.1e}{3.3e-06} per individual, so the label stands. The check cost \verify{tests/acceptance/results/pc2_006b.json}{leverage.cost.cpu_s}{,.0f}{618} CPU-s, \verify{tests/acceptance/results/pc2_006b.json}{leverage.cost.share_of_fit}{.3f}{0.039} of the fit's
+\verify{tests/acceptance/results/pc2_006b.json}{fit_cpu_s}{,.0f}{16,664} WEXAC CPU-s. J 1.0.1's own fit of this cohort took \verify{tests/acceptance/results/identity_006.json}{rows[0].j_cpu_s}{,.0f}{2,177} CPU-s on the Mac (\code{identity_006.json}); the
+hosts differ, so that is not a measured ratio.
+
+\paragraph{G2: numerics v1 against v033 at fit level.} Both arms run the same walker, the v033 configuration; they differ
+only in the likelihood's numerics. The census (\code{census_006b.json}) evaluated v1 $-$ v033 at J's $\hat\theta$ and
+claim-extent points and at v0.3.3's walk nodes, and turned each difference into an estimated end move,
+$2\cdot\text{spread}\cdot w/7.68$ dex. That is a linearisation for a quadratic profile in one basin: it selects cohorts, it
+does not bound a fit. \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{census.n_above_cut}{d}{22} cohorts were above 0.0049 dex, all human life tables.
+\begin{itemize}[nosep]
+  \item \textbf{G2a} (spec 001's 40 at v1, against G1's v033 run). On the \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{census.g1_walk.n_nonhuman}{d}{38}
+    non-human cohorts the numerics differ by at most \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{census.g1_walk.nonhuman_max_abs_delta_nats}{.0e}{6e-08} nats at
+    v0.3.3's walk nodes, hence the label ``\verify{tests/acceptance/results/g2a_006b.json}{label}{}{path noise under a 1e-10-nat perturbation}''.
+    On the \verify{tests/acceptance/results/g2a_006b.json}{n_attributable}{d}{25} cohorts stale in neither arm,
+    0 of the \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.attributable_ends.eta.n_ends}{d}{50} $\eta$ and 0 of the \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.attributable_ends.epsilon.n_ends}{d}{50}
+    $\eps$ ends moved more than 0.0049 dex; $\beta$ moved \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.attributable_ends.beta.n_above_0p0049}{d}{4} of
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.attributable_ends.beta.n_ends}{d}{31} and $\kappa$ \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.attributable_ends.kappa.n_above_0p01}{d}{3} of
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.attributable_ends.kappa.n_ends}{d}{4} beyond 0.01, flat directions. Dropping stale cohorts drops the
+    movers by construction, so G3's equal case counts them: \verify{tests/acceptance/results/stored_006b.json}{precondition.n_ends}{d}{132}
+    $\eta$ and $\eps$ ends on the 33 pure synthetic cohorts, share
+    \verify{tests/acceptance/results/stored_006b.json}{precondition.share}{.3f}{0.015} (upper 95\,\%
+    \verify{tests/acceptance/results/stored_006b.json}{precondition.upper95}{.3f}{0.042}; \code{stored_006b.json}), and
+    \verify{tests/acceptance/results/g2a_006b.json}{share_all_cohorts.k}{d}{8} of
+    \verify{tests/acceptance/results/g2a_006b.json}{share_all_cohorts.n}{d}{155} on all 40. On its 2 human life tables
+    the numerics differ by up to \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{census.g1_walk.human_max_abs_delta_nats[1]}{,.0f}{1,984} nats at those nodes
+    and v0.3.3's numerics changed the basin: $\hat\theta$ sat \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.human[0].v033_gap_nats}{,.0f}{4,781} and
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.human[1].v033_gap_nats}{,.0f}{5,194} nats below a point its own walk evaluated, against
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.human[0].v1_gap_nats}{.2f}{0.04} and \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2a.human[1].v1_gap_nats}{.2f}{0.63} at v1.
+  \item \textbf{G2b} (the \verify{tests/acceptance/results/g2b_006b.json}{n_cohorts}{d}{10} census-selected human life
+    tables with the largest estimates, \verify{tests/acceptance/results/g2b_006b.json}{n_fits}{d}{20} fits). On
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.basin.n}{d}{7}, v0.3.3's numerics left $\hat\theta$ \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.basin.v033_gap_min}{,.0f}{2,268}--\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.basin.v033_gap_max}{,.0f}{6,722}
+    nats below its own walk's best point, a wrong basin, while v1's was within \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.basin.v1_gap_max}{.2f}{1.03} nats
+    of its own. No $\Delta\hat\theta$ is attributed on a stale fit (FR-020), so their
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.basin.dtheta_dex_min}{.1f}{3.4}--\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.basin.dtheta_dex_max}{.1f}{5.8}-dex moves are recorded as basin
+    changes. Three of them were selected from J's 688 with estimates of only
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.j688_selected.basin_estimate_min}{.3f}{0.026}--\verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.j688_selected.basin_estimate_max}{.3f}{0.084} dex.
+    On \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.both_stale.n}{d}{2} more both arms were stale. On the one attributable cohort
+    (\code{pure-real-Denmark_M_1900_homo-c0-s0}) $\eta$, $\beta$ and $\eps$ moved by
+    \verify{tests/acceptance/results/g2b_006b.json}{dtheta_dex_max_abs.eta}{.3f}{0.024},
+    \verify{tests/acceptance/results/g2b_006b.json}{dtheta_dex_max_abs.beta}{.3f}{0.025} and
+    \verify{tests/acceptance/results/g2b_006b.json}{dtheta_dex_max_abs.epsilon}{.3f}{0.024} dex and $\kappa$ by
+    \verify{tests/acceptance/results/g2b_006b.json}{dtheta_dex_max_abs.kappa}{.2f}{0.11}, and $\eta$'s and $\eps$'s closed
+    claims became lower bounds, under a census estimate of \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g2b.attributable[0].census_estimate_dex}{.3f}{0.019} dex.
+\end{itemize}
+In these records the side keyed \code{"J"} is the v033 arm. The register's D-004 and D-106 entries carry these.
+
+\paragraph{The known-answer joint fits.} The fit-free identities of FR-015 (the identity map's bytes; the sum and
+$A^{\top}g$ against the parts, a hand-assembled gradient and finite differences) are unit tests
+(\code{tests/unit/test_coords_006b.py}). The known-answer fits ran on the Mac (\code{ids_006b.json}, status \verify{tests/acceptance/results/ids_006b.json}{status}{}{pass}, at
+\verify{tests/acceptance/results/ids_006b.json}{repo_head}{.7}{4406d01}, the v033 configuration's walk on synthetic cohorts A and B of $n=1000$). A first
+run, at d929700, found the joint optima right but walks that stopped early on their down side. The causes (defences
+keyed by literal names, step rules in one cohort's deviance units, every node solve re-optimising both blocks) are
+what \code{JOINT_ROLE_RULE}, \code{WALK_SCALE_RULE} and \code{JOINT_BLOCK_RULE} fix (4e013a7, 524b065), and the
+recorded run is the re-run after them.
+\begin{itemize}[nosep]
+  \item \textbf{Duplicate $(A,A)$, every coordinate shared} (\verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.status}{}{pass}): the joint $\ell$
+    $\verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.loglik_joint}{.3f}{-4870.663}$ against twice A's single
+    $\verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.loglik_singles}{.3f}{-4870.663}$; $\hat z$ within tolerance on all four; and each
+    joint interval, read on the joint deviance divided by the multiplicity
+    \verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.scale}{.0f}{2}, equals A's single interval ($\eta$'s lower end
+    \verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.rows[0].ends[0].delta_dex}{.1e}{9.6e-06} dex away). The control, the plain threshold
+    on the joint deviance, fails as it must: $\eta$'s lower end lands
+    \verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.rows[0].control_ends[0].delta_dex}{.3f}{0.157} dex away against a tolerance of
+    \verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.rows[0].control_ends[0].tol_dex}{.3f}{0.047}. $\kappa$'s verdict is
+    \texttt{\verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.rows[3].joint_verdict}{}{one-sided:>}}, as A's single fit's
+    (\texttt{\verify{tests/acceptance/results/ids_006b.json}{blocks.duplicate.rows[3].single_verdict}{}{one-sided:>}}).
+  \item \textbf{Disjoint $(A,B)$} (\verify{tests/acceptance/results/ids_006b.json}{blocks.disjoint.status}{}{pass}): the joint $\ell$
+    $\verify{tests/acceptance/results/ids_006b.json}{blocks.disjoint.loglik_joint}{.3f}{-4596.575}$ against the singles' sum
+    $\verify{tests/acceptance/results/ids_006b.json}{blocks.disjoint.loglik_singles}{.3f}{-4596.575}$, and each block's profiles, intervals and verdicts
+    are its single fit's within tolerance (multiplicity \verify{tests/acceptance/results/ids_006b.json}{blocks.disjoint.scale}{.0f}{1}).
+\end{itemize}
+
+\paragraph{G3: like for like against J.}
+G3 compared the J configuration with J 1.0.1's stored claims (\code{jax2-v6-full-bign}, \code{pins_003g.json}) on
+the \verify{tests/acceptance/results/g3_006b.json}{n_cohorts}{d}{85} cohorts of medium pure 85, on WEXAC, under rules frozen with Naveh's OK on 2026-11-22
+(\code{tests/acceptance/rules_006b.toml}; \code{tools/rules_006b.py}). Its first \verify{tests/acceptance/results/pilot_006b.json}{mechanics.n_rows}{d}{6} rows were the
+pilot, read for CPU and mechanics only and scored as wave 0. \code{g3_006b.json} (status \verify{tests/acceptance/results/g3_006b.json}{status}{}{pass}, at
+\verify{tests/acceptance/results/g3_006b.json}{head}{.7}{9e89227}; \verify{tests/acceptance/results/g3_006b.json}{cap.cpu_spent_h}{.1f}{55.0} of an \verify{tests/acceptance/results/g3_006b.json}{cap.cap_cpu_h}{.0f}{82} CPU-h
+cap) passed all eight rules, and \code{profile_engine@1.0.0} was registered (T043).
+\begin{itemize}[nosep]
+  \item \textbf{R-E, ends}: \verify{tests/acceptance/results/g3_006b.json}{score.R-E.n_moved}{d}{16} of \verify{tests/acceptance/results/g3_006b.json}{score.R-E.n_ends}{d}{338} same-shape finite $\eta$
+    and $\eps$ ends moved more than 0.0049 dex, a share of \verify{tests/acceptance/results/g3_006b.json}{score.R-E.share}{.3f}{0.047} (cluster-bootstrap
+    upper 95\,\% \verify{tests/acceptance/results/g3_006b.json}{score.R-E.upper95}{.3f}{0.074}, against 0.12); \verify{tests/acceptance/results/g3_006b.json}{score.R-E.cohorts_above_0p1_dex}{d}{0}
+    cohorts had an end moving more than 0.1 dex (largest \verify{tests/acceptance/results/g3_006b.json}{score.R-E.max_dex}{.3f}{0.097}). For $\beta$,
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-E.beta.n_moved}{d}{4} of \verify{tests/acceptance/results/g3_006b.json}{score.R-E.beta.n_ends}{d}{128} ends moved more than 0.01 dex
+    (share \verify{tests/acceptance/results/g3_006b.json}{score.R-E.beta.share}{.3f}{0.031}, against 0.20).
+  \item \textbf{R-S, stages}: where J's record shows a stage fired, the engine's fired on
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-S.stages.bisect.n_engine_fired}{d}{22} of \verify{tests/acceptance/results/g3_006b.json}{score.R-S.stages.bisect.n_j_fired}{d}{25} cohorts (bisection),
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-S.stages.inner_polish.n_engine_fired}{d}{38} of \verify{tests/acceptance/results/g3_006b.json}{score.R-S.stages.inner_polish.n_j_fired}{d}{44}
+    (inner polish) and \verify{tests/acceptance/results/g3_006b.json}{score.R-S.stages.widen.n_engine_fired}{d}{11} of
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-S.stages.widen.n_j_fired}{d}{12} (widening), against a quarter.
+  \item \textbf{R-L, optimum}: \verify{tests/acceptance/results/g3_006b.json}{score.R-L.n_below}{d}{0} cohorts more than 0.1 nats below J's best point; the
+    worst was \verify{tests/acceptance/results/g3_006b.json}{score.R-L.worst_nats}{.4f}{0.0098} nats below it.
+  \item \textbf{R-C, coverage}: no cohort's hit changed in either direction, on $\eta$, $\beta$ or $\eps$ (net
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-C.params.eta.net}{d}{0}, \verify{tests/acceptance/results/g3_006b.json}{score.R-C.params.beta.net}{d}{0} and
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-C.params.epsilon.net}{d}{0}).
+  \item \textbf{R-W, widths}: median width ratios to J of \verify{tests/acceptance/results/g3_006b.json}{score.R-W.params.eta.median_ratio}{.3f}{1.000} ($\eta$),
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-W.params.beta.median_ratio}{.3f}{1.000} ($\beta$) and \verify{tests/acceptance/results/g3_006b.json}{score.R-W.params.epsilon.median_ratio}{.3f}{1.000} ($\eps$).
+  \item \textbf{R-K, shapes}: \verify{tests/acceptance/results/g3_006b.json}{score.R-K.changes}{d}{0} changes in \verify{tests/acceptance/results/g3_006b.json}{score.R-K.n_claims}{d}{340} claims.
+  \item \textbf{R-A, declines}: no extra decline; $\kappa$ is declined by both on all
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-A.params.kappa.engine_declines}{d}{85}, $\beta$ by both on
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-A.params.beta.engine_declines}{d}{1}.
+  \item \textbf{R-T, truth witness}: no truth beats $\hat\theta$; the largest $\ell(\text{truth})-\ell(\hat\theta)$ was
+    $\verify{tests/acceptance/results/g3_006b.json}{score.R-T.worst_nats}{.2f}{-0.12}$ nats.
+\end{itemize}
+Reported, not gated (FR-024):
+\begin{itemize}[nosep]
+  \item \textbf{Coverage}, cohort for cohort the same as J's: closed $\eta$ intervals covered the truth on
+    \verify{tests/acceptance/results/g3_006b.json}{report.coverage.eta.engine.hits}{d}{80} of \verify{tests/acceptance/results/g3_006b.json}{report.coverage.eta.engine.n}{d}{84} (Wilson 95\,\%
+    \verify{tests/acceptance/results/g3_006b.json}{report.coverage.eta.engine.wilson95[0]}{.3f}{0.884}--\verify{tests/acceptance/results/g3_006b.json}{report.coverage.eta.engine.wilson95[1]}{.3f}{0.981}),
+    $\beta$ on \verify{tests/acceptance/results/g3_006b.json}{report.coverage.beta.engine.hits}{d}{42} of \verify{tests/acceptance/results/g3_006b.json}{report.coverage.beta.engine.n}{d}{44} and
+    $\eps$ on \verify{tests/acceptance/results/g3_006b.json}{report.coverage.epsilon.engine.hits}{d}{81} of \verify{tests/acceptance/results/g3_006b.json}{report.coverage.epsilon.engine.n}{d}{84}; the
+    data-ignoring null (the box) covers all \verify{tests/acceptance/results/g3_006b.json}{report.coverage.eta.null.n}{d}{85}, at a median width of
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-W.params.eta.null_median_dex}{.0f}{15} decades against the engine's
+    \verify{tests/acceptance/results/g3_006b.json}{score.R-W.params.eta.engine_median_dex}{.2f}{0.38} for $\eta$.
+    On \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.box_limited.eta.box_limited}{d}{29} of the closed $\eta$ claims and
+    \verify{specs/006b-profile-1-0/review/evidence/readme_006b.json}{g3.box_limited.epsilon.box_limited}{d}{17} of the closed $\eps$ claims the upper end is a box's (the label says so);
+    every closed $\beta$ claim's upper end is the $\kappa$ box's, so its 42 of 44 is lower-bound coverage.
+  \item \textbf{$\beta$ and $\kappa$ ends}: the largest $\beta$ end move was
+    \verify{tests/acceptance/results/g3_006b.json}{report.beta_kappa_ends.beta.max_dex}{.3f}{0.085} dex, with \verify{tests/acceptance/results/g3_006b.json}{report.beta_kappa_ends.beta.shape_changes}{d}{0}
+    shape changes; $\kappa$ is \code{none} on all \verify{tests/acceptance/results/g3_006b.json}{report.beta_kappa_ends.kappa.walk_nodes.n}{d}{85}, its walk nodes
+    box-limited at both ends (\verify{tests/acceptance/results/g3_006b.json}{report.beta_kappa_ends.kappa.walk_nodes.box_limited_lo}{d}{85} low,
+    \verify{tests/acceptance/results/g3_006b.json}{report.beta_kappa_ends.kappa.walk_nodes.box_limited_hi}{d}{85} high).
+  \item \textbf{Re-centring}: see \S\ref{sec:pe-recentre}. \textbf{Leverage}: see \S\ref{sec:pe-lev}.
+  \item \textbf{Cost}: the engine's fit CPU over J's stored CPU, $r$, had a median of
+    \verify{tests/acceptance/results/g3_006b.json}{report.cpu.r.median}{.2f}{1.58} (\verify{tests/acceptance/results/g3_006b.json}{report.cpu.r.min}{.2f}{1.07} to \verify{tests/acceptance/results/g3_006b.json}{report.cpu.r.max}{.2f}{2.50});
+    the leverage check added \verify{tests/acceptance/results/g3_006b.json}{report.cpu.leverage_cpu_h}{.1f}{5.9} CPU-h to the fits'
+    \verify{tests/acceptance/results/g3_006b.json}{report.cpu.fit_cpu_h}{.1f}{48.6}. J's stored CPU was recorded on jax2's hosts, so $r$ mixes hosts [I].
+\end{itemize}
+The comparison is at claim level, on medium pure synthetic cohorts only (Not covered, below).
+
+\subsection{Not covered}\label{sec:pe-notcovered}
+
+\paragraph{What \texttt{profile\_engine} refuses by name.} Every refusal is an \code{UnsupportedOptionError} naming what was
+refused, raised before anything is built.
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Input & The refusal names & Where \\
+\midrule
+\endhead
+a fit window & \code{profile_jax2_w} ($W$) and \code{profile_jax2_h} ($H$) & \code{profile_engine.py:_refuse}; \code{grid.py:jax2_101_grid} \\
+an external hazard (\code{hazard=}, or \code{h_ext} in \code{free}) & \code{profile_jax2_h} ($H$) & \code{profile_engine.py:_refuse} \\
+heterogeneity (\code{heterogeneity=}, or \code{het_v} in \code{free}) & PHASE\_PLAN row 007b & \code{profile_engine.py:_refuse} \\
+entry ages; a per-row $\delta$ & what was given & \code{profile_engine.py:_refuse}; \code{walker.py:_refuse} \\
+\code{xc} free with the SR four & the exact degeneracy $(\xc,\eta,\beta,\eps,\kappa)\to(c\xc,c\eta,c\beta,c^2\eps,c\kappa)$ & \code{profile_engine.py:_refuse} \\
+any other free set & a \code{ParameterMap}'s & \code{profile_engine.py:_refuse} \\
+\code{SRK_DT_CEILING} set & J's grid without the override & \code{grid.py:jax2_101_grid} \\
+the role \code{effect} & spec 007 & \code{coords.py:Coordinate} \\
+a coordinate or row named \code{xc}, \code{h_ext}, \code{het_v} & not mappable in 006b (FR-011) & \code{coords.py:ParameterMap} \\
+an uncovered row; a free coordinate feeding no row; dependent free columns & the exact degeneracy & \code{coords.py:ParameterMap} \\
+cohorts, rows, values or a box by position & constitution VIII & \code{coords.py}; \code{objective.py} \\
+an identity-transform coordinate, the \code{widen} stage, or \code{kappa_max}$\ne300$ on a joint map & log units; joint outputs are internal; the coordinates' boxes & \code{walker.py:_refuse_joint} \\
+a joint map in \code{mle_stage} & \code{JOINT_START_RULE} & \code{walker.py:mle_stage} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\paragraph{Out of scope} (spec 006b, Not Covered):
+\begin{itemize}[nosep]
+  \item \textbf{Combination claims}, a recorded constitution X deviation as for \code{profile_v033}. The archive's rows
+    exist only during the fit, so a later version could compute the combinations from them with no extra solves, but a
+    stored \code{FitResult}, which keeps their count, the best row, the extents and the profile nodes
+    (\S\ref{sec:pe-obj}), cannot gain them (FR-010, clarified 2026-11-23).
+  \item \textbf{Hazard, window and heterogeneity coordinates}: $H$ and $W$ stay the hazard and window fits
+    (Section~\ref{sec:win}); heterogeneity is row 007b. Only the SR four are mappable.
+  \item \textbf{Effects}: the \code{effect} role, effect calibration, omnibus tests and the bootstrap (007). The map and
+    the joint objective take identity-transform coordinates, but the walker does not walk, profile or mask them.
+    Joint fits return internal dicts, not \code{FitResult}s, and their claims are not widened.
+  \item \textbf{Seeds for general affine maps}: a joint fit starts from single fits mapped into $z$
+    (\code{JOINT_START_RULE}).
+  \item \textbf{$\xc$ without a compile per value} (007, [T-ENGINE-XC-PROGRAM-CACHE]); per-row $\delta$ and entry ages.
+  \item \textbf{A stable-sort or hazard-aware grid policy} (T-JAX2-NEXT items 4--5, jax2's).
+  \item \textbf{The human march gap}: the engine's march and J's differ on human cohorts at $n\ge25{,}000$
+    ([T-ENGINE-HUMAN-MARCH-GAP]); it is to be diagnosed before any comparison with J there, and G3 has no such cohort.
+  \item \textbf{Censor ties}: the engine scores a death recorded at the end-of-follow-up censoring age over its whole
+    recording bin (D-006), and \code{CENSOR_TIE} warns, while J relabels it censored. The two differ on censor-tie
+    cohorts; G3's pure arm has none. The relabel reaches \code{profile_engine} only through its grid's $L$ and mesh
+    (\S\ref{sec:pe-grid}).
+  \item \textbf{A default switch}, IV's supersession test and the 688 pure, sharp and nladder cohorts.
+\end{itemize}
+
+\paragraph{Known limitations, stated.} The re-fit stage is tested at fit level by one positive control (PC1). The
+comparison with J is at claim level: J keeps no profile nodes or exact $z$, and the engine's march is not J's. The gate's
+cohorts are synthetic, from sraging-gen-1. The leverage check inherits \code{check_v033}'s R-9 limitation on human life
+tables ([T-V033-LEV-HUMAN]); it carries no caveat because G3's rates did not exceed 003f's null (T044). G1 and PC1 ran at
+\verify{tests/acceptance/results/g1_006b.json}{head}{.7}{d929700}, before the joint path's fixes changed \code{inference/walker.py}; G1 re-ran at
+the final source head (\verify{tests/acceptance/results/g1_rerun_006b.json}{head}{.7}{bf9465d}, \verify{tests/acceptance/results/g1_rerun_006b.json}{n_equal}{d}{40}/\verify{tests/acceptance/results/g1_rerun_006b.json}{n_cohorts}{d}{40} equal). The joint walk is tested only on a duplicate cohort and a disjoint pair; partial sharing across cohorts of
+unequal size is untested.

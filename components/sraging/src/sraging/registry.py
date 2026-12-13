@@ -2,11 +2,12 @@
 
 A calibrator is chosen by name (and optionally version) here and nowhere else. Each module listed in
 `CALIBRATOR_MODULES` registers its calibrators when imported (spec 001: `profile_v033`; spec 003: `profile_jax2`
-and `profile_jax2_h`). Since spec 003b a name may carry several versions; a name without a version means its
-CURRENT version (the first registered, unless a later registration asks to be current): `profile_jax2` means
-1.0.1, and `profile_jax2@1.0.0` stays selectable (Naveh, 2026-10-19). Names a frozen package ships but sraging
-does not register (the six kappa-fixed jax2 names) are refused with their reason. The default is `profile_jax2`
-(1.0.1) since spec 003g's gate; `profile_v033` stays registered and is selected by name.
+and `profile_jax2_h`; spec 006b: `profile_engine`, opt-in). Since spec 003b a name may carry several versions; a
+name without a version means its CURRENT version (the first registered, unless a later registration asks to be
+current): `profile_jax2` means 1.0.1, and `profile_jax2@1.0.0` stays selectable (Naveh, 2026-10-19). Names a
+frozen package ships but sraging does not register (the six kappa-fixed jax2 names) are refused with their reason.
+The default is `profile_jax2` (1.0.1) since spec 003g's gate; `profile_v033` stays registered and is selected by
+name.
 """
 from __future__ import annotations
 
@@ -17,7 +18,9 @@ from typing import Callable, Mapping
 from sraging.errors import UnknownCalibratorError, UnregisteredCalibratorError
 
 DEFAULT = "profile_jax2"                 # spec 003g T052: the switch, on Naveh's yes after the gate (2026-10-28)
-CALIBRATOR_MODULES = ("sraging.calibrators.profile_v033", "sraging.calibrators.profile_jax2")
+#: spec 006b T043: profile_engine@1.0.0 registered after G3 passed (Dl), non-default (FR-003)
+CALIBRATOR_MODULES = ("sraging.calibrators.profile_v033", "sraging.calibrators.profile_jax2",
+                      "sraging.calibrators.profile_engine")
 
 
 @dataclass(frozen=True)

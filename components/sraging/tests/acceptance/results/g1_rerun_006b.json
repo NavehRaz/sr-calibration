@@ -1,0 +1,202 @@
+{
+ "phase": "g1-rerun",
+ "written_at": "2026-11-25T14:03:00Z",
+ "repo_head": "bf9465d5336600624199dfae375956f9550a905c",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_006b.toml": "f790d717fd9bb6a2b7a9edd716f4ac6c13ab5ee7"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 7603.091910839081,
+ "cpu_s": {
+  "v033": 19870.059296,
+  "engine": 19869.688089,
+  "elements": 39807.751071
+ },
+ "status": "pass",
+ "n_cohorts": 40,
+ "n_rows": 40,
+ "n_equal": 40,
+ "unequal": [],
+ "errors": [],
+ "not_from_deploy": [],
+ "missing": [],
+ "hosts": [
+  "cn113.wexac.weizmann.ac.il",
+  "cn114.wexac.weizmann.ac.il",
+  "cn123.wexac.weizmann.ac.il",
+  "cn834.wexac.weizmann.ac.il",
+  "cn837.wexac.weizmann.ac.il",
+  "cn840.wexac.weizmann.ac.il"
+ ],
+ "cpu_models": [
+  "AMD EPYC 9634 84-Core Processor",
+  "AMD EPYC 9754 128-Core Processor"
+ ],
+ "identity_view_equal": 40,
+ "r_host": {
+  "median": 1.402020766253696,
+  "min": 0.6610043768543817,
+  "max": 1.9779761754036844,
+  "n": 40,
+  "what": "profile_v033 fit CPU, WEXAC row / Mac claims record"
+ },
+ "rerun_of": {
+  "record": "tests/acceptance/results/g1_006b.json",
+  "head": "d929700fd25f9c5de12bf3a7351c836e808b1887"
+ },
+ "head": "bf9465d5336600624199dfae375956f9550a905c",
+ "waves": [
+  {
+   "wave": 1,
+   "job_id": "762134",
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 6315.4,
+   "elements_cpu_s": 6281.177078,
+   "lsf_cpu_s": 6315.4,
+   "missing": []
+  },
+  {
+   "wave": 2,
+   "job_id": "762834",
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 8273.0,
+   "elements_cpu_s": 8237.208866,
+   "lsf_cpu_s": 8273.0,
+   "missing": []
+  },
+  {
+   "wave": 3,
+   "job_id": "763560",
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "n": 10,
+   "states": {
+    "DONE": 10
+   },
+   "element_cpu_s": 9972.2,
+   "elements_cpu_s": 9934.897445,
+   "lsf_cpu_s": 9972.2,
+   "missing": []
+  },
+  {
+   "wave": 4,
+   "job_id": "764441",
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "n": 6,
+   "states": {
+    "DONE": 6
+   },
+   "element_cpu_s": 7095.4,
+   "elements_cpu_s": 7074.473087,
+   "lsf_cpu_s": 7095.4,
+   "missing": []
+  },
+  {
+   "wave": 5,
+   "job_id": "766129",
+   "head": "bf9465d5336600624199dfae375956f9550a905c",
+   "n": 4,
+   "states": {
+    "DONE": 4
+   },
+   "element_cpu_s": 8299.7,
+   "elements_cpu_s": 8279.994595,
+   "lsf_cpu_s": 8299.7,
+   "missing": []
+  }
+ ],
+ "stopped": false,
+ "unsubmitted": [],
+ "packed": {
+  "logs": "sraging_006b/bf9465d/g1-rerun/logs '*.out'",
+  "tree": "sraging_006b/bf9465d/g1-rerun"
+ },
+ "factor": 5.418906065230253,
+ "price_cpu_h": 16.000000000000004,
+ "plan": [
+  [
+   "censor-k0.01-p05-c0-s0",
+   "censor-k0.01-p05-c1-s1",
+   "pure-k0.01-p02-c1-s1",
+   "pure-k0.01-p02-c0-s1",
+   "pure-k0.01-p03-c0-s1",
+   "pure-k0.01-p01-c0-s1",
+   "pure-k0.01-p02-c1-s0",
+   "pure-k0.01-p04-c0-s0",
+   "pure-k0.01-p02-c0-s0",
+   "pure-k0.01-p03-c1-s0"
+  ],
+  [
+   "pure-k0.01-p03-c0-s0",
+   "pure-k0.01-p04-c1-s1",
+   "pure-k0.01-p04-c0-s1",
+   "pure-k0.01-p03-c1-s1",
+   "pure-k0.01-p07-c0-s0",
+   "pure-k0.01-p06-c0-s0",
+   "pure-k0.01-p07-c0-s1",
+   "het-k0.01-p01-c1-s0",
+   "censor-k0.0316-p05-c0-s1",
+   "pure-k0.01-p15-c1-s0"
+  ],
+  [
+   "pure-k0.01-p00-c0-s1",
+   "pure-k0.01-p06-c0-s1",
+   "pure-k0.01-p06-c1-s1",
+   "pure-k0.01-p00-c0-s0",
+   "pure-k0.01-p04-c1-s0",
+   "pure-k0.01-p01-c0-s0",
+   "pure-k0.01-p01-c1-s1",
+   "pure-k0.01-p00-c1-s1",
+   "pure-k0.01-p00-c1-s0",
+   "pure-k0.01-p06-c1-s0"
+  ],
+  [
+   "pure-real-Denmark_F_1900_hetro-c0-s0",
+   "pure-k0.01-p15-c1-s1",
+   "pure-k0.01-p01-c1-s0",
+   "pure-real-Sweden_F_1910_homo-c0-s0",
+   "pure-k0.01-p05-c0-s0",
+   "pure-k0.01-p05-c1-s1"
+  ],
+  [
+   "pure-k0.01-p05-c0-s1",
+   "realfull-real-mice_M-c1-s1",
+   "pure-k2-p04-c0-s0",
+   "pure-k0.01-p05-c1-s0"
+  ]
+ ],
+ "pins": {
+  "uv_lock": "checked",
+  "oracle_freeze": "tests/oracle/v033/pip_freeze.txt"
+ },
+ "ledger": "tests/acceptance/results/gate_006b/g1-rerun_ledger.json",
+ "manifests_sha256": {
+  "tests/acceptance/rules_006b.toml": "47502f41e023f21009296b3bc98e013081177a4e730ade9ace8ea06d8ea80184"
+ },
+ "cap": {
+  "cap_cpu_h": 20.0,
+  "cpu_spent_h": 11.099979524166665,
+  "capped": false,
+  "where": "wexac"
+ }
+}

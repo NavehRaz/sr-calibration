@@ -1,18 +1,20 @@
 {
- "release": "0.1.0",
+ "release": "0.1.1",
  "components": [
   {
    "id": "sraging",
    "include": true,
    "repo": "~/code/sraging",
-   "ref": "v0.1.1",
-   "commit": "d3681575844b9b191a26b02f70c45296ed5ceebf",
+   "ref": "v0.2.0rc2",
+   "commit": "b74c0c5f47fb18e27fab78b19c8a378f5d60dda8",
    "paths": [
     "src",
     "pyproject.toml",
     "uv.lock",
     "README.md",
     "docs/algorithms",
+    "docs/user",
+    "NOTICE",
     "examples",
     "divergences",
     "tests",
@@ -32,10 +34,30 @@
     "tests/acceptance/test_results_005.py",
     "tests/unit/test_p5_inventory_004.py",
     "tools/p5_inventory_004.py",
-    "**/__pycache__/**"
+    "**/__pycache__/**",
+    "tests/acceptance/results/gate_007/**",
+    "tests/acceptance/results/*_007.json",
+    "tests/acceptance/results/*_007_*.json",
+    "tests/acceptance/rules_007.toml",
+    "tests/acceptance/test_results_007.py",
+    "tools/acceptance_007.py",
+    "tools/census_007.py",
+    "tools/e2e_007.py",
+    "tools/gate_007.py",
+    "tools/nullcell_007.py",
+    "tools/parity_007.py",
+    "tools/evidence_007.py",
+    "tests/unit/test_census_007.py",
+    "tests/unit/test_parity_007.py",
+    "tests/unit/test_acceptance_007.py",
+    "tests/unit/test_e2e_007.py",
+    "tests/unit/test_gate_007.py",
+    "tests/unit/test_nullcell_007.py",
+    "tests/acceptance/results/compare_cli_008.json",
+    "tests/acceptance/results/gate_008/compare_cli/**"
    ],
-   "files": 996,
-   "archive_sha256": "4bc53a0e44f77d2a5c1b642725aa555ec34fd24752672dcf8232ae1621b6aa2f"
+   "files": 1356,
+   "archive_sha256": "466fb7882c7ad8ff61ed5b6124758723c2f31c6b9ec32e54e5a11bf5cfee885d"
   },
   {
    "id": "calibrator-1.0.1",

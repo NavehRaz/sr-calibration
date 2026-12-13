@@ -1,0 +1,1183 @@
+{
+ "phase": "g2b",
+ "written_at": "2026-11-18T17:20:56Z",
+ "repo_head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_006b.toml": "a4bef924ab4e924150f92228af15e2e084e38229"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 20246.25409412384,
+ "cpu_s": {
+  "elements": 14620.055439
+ },
+ "status": "pass",
+ "label": "v1 against v033 in the v033 configuration on the census-selected cohorts (D-004; D-106 where read as exact times)",
+ "n_cohorts": 10,
+ "missing": [],
+ "errors": [],
+ "pairs": [
+  {
+   "cohort": "pure-real-Denmark_F_1900_hetro-c0-s0__v1",
+   "cluster_key": "real|Denmark_F_1900_hetro",
+   "dloglik": 5209.015998298419,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 3.609001222696632,
+    "beta": 4.076124416653886,
+    "epsilon": 4.1381524481324865,
+    "kappa": -1.52376442411777
+   },
+   "gap_nats": {
+    "J": 5193.9311785439495,
+    "engine": 0.6259731939062476
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "beta"
+   ],
+   "row": {
+    "cohort": "pure-real-Denmark_F_1900_hetro-c0-s0__v1",
+    "cluster_key": "real|Denmark_F_1900_hetro",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 3.640250591600359e-08,
+       "upper": null,
+       "point": 7.057909389420056e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.20413331543565974,
+       "upper": null,
+       "point": 0.00012325930405436116
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 5.2490727715405e-06,
+       "upper": 5.260548501235124e-06,
+       "point": 4.876853181718568e-06
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.02015530559267627,
+       "point": 0.20720199278683185
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 1.3591996043162272e-05,
+       "upper": 7.762370052113376e-05,
+       "point": 2.868648265457229e-05
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.6430937455135908,
+       "upper": 4.873648059821365,
+       "point": 1.4687373121994503
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.03408800532658775,
+       "upper": 0.9941488368396452,
+       "point": 0.06703353608056303
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 3.7345425580857037,
+       "point": 0.006203395973928605
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Sweden_F_1910_homo-c0-s0__v1",
+   "cluster_key": "real|Sweden_F_1910_homo",
+   "dloglik": 4781.494783101021,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 2.913493162905174,
+    "beta": 3.3183983485134867,
+    "epsilon": 3.4371648548749327,
+    "kappa": -1.8632104999330625
+   },
+   "gap_nats": {
+    "J": 4781.211072670063,
+    "engine": 0.04418292036280036
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "beta"
+   ],
+   "row": {
+    "cohort": "pure-real-Sweden_F_1910_homo-c0-s0__v1",
+    "cluster_key": "real|Sweden_F_1910_homo",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 2.4843054416298798e-06,
+       "upper": null,
+       "point": 4.62712914852618e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.12912223908955708,
+       "upper": null,
+       "point": 9.860976010015036e-05
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 3.6748122073558376e-06,
+       "upper": 3.6762432259870005e-06,
+       "point": 3.675561470559552e-06
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.0013527484087137573,
+       "point": 0.20789042823530152
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 2.568797461250918e-06,
+       "upper": 7.754186001726044e-06,
+       "point": 3.7914452085782197e-06
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 0.1347205798680447,
+       "upper": 108.93734025283837,
+       "point": 0.2052665820199339
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.006670455789311991,
+       "upper": 0.016369405538733308,
+       "point": 0.010057465354725062
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 70.74291682430763,
+       "point": 0.002848550964039522
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "censor-real-Denmark_M_1890_hetro-c0-s1__v1",
+   "cluster_key": "real|Denmark_M_1890_hetro",
+   "dloglik": 2268.206493195903,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 5.020230419836154,
+    "beta": 5.692306023535609,
+    "epsilon": 5.392180997588617,
+    "kappa": -0.14214683129271422
+   },
+   "gap_nats": {
+    "J": 2268.423681294662,
+    "engine": 0.33826861053239554
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "kappa"
+   ],
+   "row": {
+    "cohort": "censor-real-Denmark_M_1890_hetro-c0-s1__v1",
+    "cluster_key": "real|Denmark_M_1890_hetro",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 0.00015381904908431878,
+       "upper": null,
+       "point": 1.3764404454452525e-08
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 6.403870073501829,
+       "upper": null,
+       "point": 0.00017577390466709205
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.3838307104972724,
+       "upper": null,
+       "point": 1.4791564116073726e-05
+      },
+      "kappa": {
+       "shape": "lower_bound",
+       "lower": 0.011396730866567943,
+       "upper": null,
+       "point": 0.0017313307094895028
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 0.00016464527892903508,
+       "upper": null,
+       "point": 0.0014420749913379234
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 8.80075752381014,
+       "upper": null,
+       "point": 86.54867506672383
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.39343951327301724,
+       "upper": null,
+       "point": 3.6491784202475945
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.5803558424045768,
+       "point": 0.0012480534958782936
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "censor-real-Denmark_F_1890_hetro-c0-s1__v1",
+   "cluster_key": "real|Denmark_F_1890_hetro",
+   "dloglik": 2605.126760886167,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 5.152343361897352,
+    "beta": 5.841593534724367,
+    "epsilon": 5.5454866407536265,
+    "kappa": -0.37851496090379616
+   },
+   "gap_nats": {
+    "J": 2605.429126328905,
+    "engine": 0.4440174043411389
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "kappa"
+   ],
+   "row": {
+    "cohort": "censor-real-Denmark_F_1890_hetro-c0-s1__v1",
+    "cluster_key": "real|Denmark_F_1890_hetro",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 0.0001499388368295487,
+       "upper": null,
+       "point": 9.654472465292397e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 5.973617200635814,
+       "upper": null,
+       "point": 0.00012479850419670112
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.723131613540538,
+       "upper": null,
+       "point": 1.0069633960850104e-05
+      },
+      "kappa": {
+       "shape": "closed",
+       "lower": 0.010009664090985746,
+       "upper": 0.01036233449402604,
+       "point": 0.0026628344744920587
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 0.00017202221563955583,
+       "upper": null,
+       "point": 0.0013711087745685675
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 10.04505404704035,
+       "upper": null,
+       "point": 86.6568532913472
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.45023743471488986,
+       "upper": null,
+       "point": 3.5359028541840476
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.3436684241090469,
+       "point": 0.0011138564139976045
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-combined_human_F-c0-s1",
+   "cluster_key": "real|combined_human_F",
+   "dloglik": 5869.345890813391,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 4.148290702855827,
+    "beta": 4.579354375410325,
+    "epsilon": 4.783370620214267,
+    "kappa": -1.2733534380425482
+   },
+   "gap_nats": {
+    "J": 5869.225603306317,
+    "engine": 0.0
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "kappa"
+   ],
+   "row": {
+    "cohort": "pure-real-combined_human_F-c0-s1",
+    "cluster_key": "real|combined_human_F",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 3.3960261081192254e-06,
+       "upper": null,
+       "point": 8.08392831575417e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.9462621229364802,
+       "upper": null,
+       "point": 0.00013559067885885628
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.03735676528509416,
+       "upper": 14.591210521350309,
+       "point": 3.0963477898237975e-06
+      },
+      "kappa": {
+       "shape": "closed",
+       "lower": 0.25048652544938554,
+       "upper": 0.4448039472398311,
+       "point": 0.19733011094906863
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 4.226704350431266e-05,
+       "upper": 0.0004128305379311121,
+       "point": 0.00011373998237258736
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 1.8426437671095954,
+       "upper": null,
+       "point": 5.14735605545645
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.0739961199320649,
+       "upper": 0.90263018514878,
+       "point": 0.1880270602593512
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.9710212280293116,
+       "point": 0.010515741993267604
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Denmark_F_1900_hetro-c0-s1",
+   "cluster_key": "real|Denmark_F_1900_hetro",
+   "dloglik": 6722.431504214532,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 3.8364037203034895,
+    "beta": 4.525692029733504,
+    "epsilon": 4.361955831054861,
+    "kappa": 0.5564749071783228
+   },
+   "gap_nats": {
+    "J": 6722.281235924398,
+    "engine": 1.0300196994212456
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "kappa"
+   ],
+   "row": {
+    "cohort": "pure-real-Denmark_F_1900_hetro-c0-s1",
+    "cluster_key": "real|Denmark_F_1900_hetro",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 6.668647279502812e-09,
+       "upper": 6.671010511109218e-09,
+       "point": 6.629211797054589e-09
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 8.050041662746127e-05,
+       "upper": 8.05282464044117e-05,
+       "point": 7.173328223553944e-05
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.043980115131016545,
+       "upper": 0.3525429172658783,
+       "point": 4.658036341715873e-06
+      },
+      "kappa": {
+       "shape": "closed",
+       "lower": 0.002216428861541861,
+       "upper": 0.002230526583152452,
+       "point": 0.0019049292007665927
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 1.9463055285220256e-05,
+       "upper": 0.00015234085038863255,
+       "point": 4.548472934897771e-05
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 1.0498882618876653,
+       "upper": 48.26116589780332,
+       "point": 2.406648877217636
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.044545653693030776,
+       "upper": 1.4276749149822072,
+       "point": 0.10719109405441365
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.9342361354432045,
+       "point": 0.006860468053820439
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-combined_human_F-c0-s0",
+   "cluster_key": "real|combined_human_F",
+   "dloglik": 5946.102981171105,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 4.115676683843806,
+    "beta": 4.536460992721602,
+    "epsilon": 4.755321082598631,
+    "kappa": -1.7055693190829104
+   },
+   "gap_nats": {
+    "J": 5946.126502942061,
+    "engine": 0.020268006715923548
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "beta"
+   ],
+   "row": {
+    "cohort": "pure-real-combined_human_F-c0-s0",
+    "cluster_key": "real|combined_human_F",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 2.6355794303652837e-06,
+       "upper": null,
+       "point": 8.066016971083208e-09
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 2.4466227867736565,
+       "upper": null,
+       "point": 0.0001355152033454292
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.07235015740411127,
+       "upper": 0.6748692110480021,
+       "point": 3.0670026845767325e-06
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.33998451734124385,
+       "point": 0.19740715231677577
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 4.3480453634796e-05,
+       "upper": 0.0004597632569832533,
+       "point": 0.00010527756108217753
+      },
+      "beta": {
+       "shape": "closed",
+       "lower": 1.8432624906208157,
+       "upper": 22.741582014184957,
+       "point": 4.6606770843899525
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.06981379191605795,
+       "upper": 0.651150309406164,
+       "point": 0.1745963814955042
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.783874989094806,
+       "point": 0.003888602621239545
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Denmark_M_1890_homo-c0-s0",
+   "cluster_key": "real|Denmark_M_1890_homo",
+   "dloglik": -0.1594642661511898,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": -0.512236917131059,
+    "beta": -0.5526062461537149,
+    "epsilon": -0.5153418232440273,
+    "kappa": -0.7901491121966135
+   },
+   "gap_nats": {
+    "J": 0.12597415107302368,
+    "engine": 0.44035197503399104
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [],
+   "row": {
+    "cohort": "pure-real-Denmark_M_1890_homo-c0-s0",
+    "cluster_key": "real|Denmark_M_1890_homo",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 1.9963979952916927e-05,
+       "upper": 0.0046972503540985595,
+       "point": 0.0011510133190449068
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 2.493591888742857,
+       "upper": null,
+       "point": 229.92579522940437
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.16689232313297137,
+       "upper": null,
+       "point": 11.133990061224996
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.1757053077103445,
+       "point": 0.006183725734710509
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 2.0914916955112768e-05,
+       "upper": 0.004697740875315926,
+       "point": 0.00035386974410050277
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 2.8222658606126165,
+       "upper": null,
+       "point": 64.41417533206872
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.13772417333588094,
+       "upper": null,
+       "point": 3.3986700628410853
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 2.5189510553590475,
+       "point": 0.001002538609350216
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Denmark_M_1900_homo-c0-s0",
+   "cluster_key": "real|Denmark_M_1900_homo",
+   "dloglik": 0.0007499107741750777,
+   "dtheta_dex": {
+    "eta": -0.023715393136115533,
+    "beta": -0.02540782769296853,
+    "epsilon": -0.02415289764236046,
+    "kappa": 0.11254164438331016
+   },
+   "dtheta_dex_measured": {
+    "eta": -0.023715393136115533,
+    "beta": -0.02540782769296853,
+    "epsilon": -0.02415289764236046,
+    "kappa": 0.11254164438331016
+   },
+   "gap_nats": {
+    "J": 9.062758181244135e-06,
+    "engine": 0.0
+   },
+   "attributable": true,
+   "why_not_attributable": null,
+   "shape_changes": [
+    "eta",
+    "epsilon"
+   ],
+   "row": {
+    "cohort": "pure-real-Denmark_M_1900_homo-c0-s0",
+    "cluster_key": "real|Denmark_M_1900_homo",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "closed",
+       "lower": 3.602124608818902e-06,
+       "upper": 0.00573880639565592,
+       "point": 5.239782921490385e-05
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.3412681204613726,
+       "upper": null,
+       "point": 6.571932001262151
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.026523091707052183,
+       "upper": 46.754328163137096,
+       "point": 0.40869647206723303
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 70.26687131515028,
+       "point": 0.0010044994848963998
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 3.6091715889881253e-06,
+       "upper": null,
+       "point": 4.961327567038677e-05
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 0.356846392631891,
+       "upper": null,
+       "point": 6.198480417729324
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.026593757270600624,
+       "upper": null,
+       "point": 0.38658766364034436
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 77.17297891715,
+       "point": 0.0013016414283121712
+      }
+     }
+    }
+   }
+  },
+  {
+   "cohort": "pure-real-Sweden_F_1910_hetro-c1-s1",
+   "cluster_key": "real|Sweden_F_1910_hetro",
+   "dloglik": 0.01563239499228075,
+   "dtheta_dex": null,
+   "dtheta_dex_measured": {
+    "eta": 0.11652788802363355,
+    "beta": 0.12349444491722156,
+    "epsilon": 0.11721190512978516,
+    "kappa": 0.08852592430891838
+   },
+   "gap_nats": {
+    "J": 0.15842442263965495,
+    "engine": 0.10425630428653676
+   },
+   "attributable": false,
+   "why_not_attributable": "stale: a gap above 0.01 nats",
+   "shape_changes": [
+    "eta",
+    "beta",
+    "epsilon"
+   ],
+   "row": {
+    "cohort": "pure-real-Sweden_F_1910_hetro-c1-s1",
+    "cluster_key": "real|Sweden_F_1910_hetro",
+    "claims": {
+     "J": {
+      "eta": {
+       "shape": "lower_bound",
+       "lower": 0.00010331388952907908,
+       "upper": null,
+       "point": 0.0013617880398351
+      },
+      "beta": {
+       "shape": "lower_bound",
+       "lower": 5.184067364867337,
+       "upper": null,
+       "point": 69.10797712120521
+      },
+      "epsilon": {
+       "shape": "closed",
+       "lower": 0.1504433109007509,
+       "upper": 28.591778251639248,
+       "point": 2.067071713451992
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.22669692112269324,
+       "point": 0.008364748732024052
+      }
+     },
+     "engine": {
+      "eta": {
+       "shape": "closed",
+       "lower": 0.00010810049786617228,
+       "upper": 0.018242012855264913,
+       "point": 0.0017808912643414647
+      },
+      "beta": {
+       "shape": "none",
+       "lower": null,
+       "upper": null,
+       "point": null
+      },
+      "epsilon": {
+       "shape": "lower_bound",
+       "lower": 0.15079786262258366,
+       "upper": null,
+       "point": 2.7074936648353622
+      },
+      "kappa": {
+       "shape": "upper_bound",
+       "lower": null,
+       "upper": 0.5128403047257778,
+       "point": 0.010256019173137038
+      }
+     }
+    }
+   }
+  }
+ ],
+ "n_pairs": 10,
+ "n_attributable": 1,
+ "excluded_stale": [
+  "pure-real-Denmark_F_1900_hetro-c0-s0__v1",
+  "pure-real-Sweden_F_1910_homo-c0-s0__v1",
+  "censor-real-Denmark_M_1890_hetro-c0-s1__v1",
+  "censor-real-Denmark_F_1890_hetro-c0-s1__v1",
+  "pure-real-combined_human_F-c0-s1",
+  "pure-real-Denmark_F_1900_hetro-c0-s1",
+  "pure-real-combined_human_F-c0-s0",
+  "pure-real-Denmark_M_1890_homo-c0-s0",
+  "pure-real-Sweden_F_1910_hetro-c1-s1"
+ ],
+ "excluded_why": {
+  "pure-real-Denmark_F_1900_hetro-c0-s0__v1": "stale: a gap above 0.01 nats",
+  "pure-real-Sweden_F_1910_homo-c0-s0__v1": "stale: a gap above 0.01 nats",
+  "censor-real-Denmark_M_1890_hetro-c0-s1__v1": "stale: a gap above 0.01 nats",
+  "censor-real-Denmark_F_1890_hetro-c0-s1__v1": "stale: a gap above 0.01 nats",
+  "pure-real-combined_human_F-c0-s1": "stale: a gap above 0.01 nats",
+  "pure-real-Denmark_F_1900_hetro-c0-s1": "stale: a gap above 0.01 nats",
+  "pure-real-combined_human_F-c0-s0": "stale: a gap above 0.01 nats",
+  "pure-real-Denmark_M_1890_homo-c0-s0": "stale: a gap above 0.01 nats",
+  "pure-real-Sweden_F_1910_hetro-c1-s1": "stale: a gap above 0.01 nats"
+ },
+ "tolerance_dex": 0.0049,
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 20261117
+ },
+ "share": {
+  "share": NaN,
+  "k": 0,
+  "n": 0,
+  "lo95": NaN,
+  "upper95": NaN,
+  "se_cluster": NaN,
+  "se_binomial": NaN,
+  "design_effect": NaN
+ },
+ "share_all_cohorts": {
+  "share": 0.9473684210526315,
+  "k": 18,
+  "n": 19,
+  "lo95": 0.8235294117647058,
+  "upper95": 1.0,
+  "se_cluster": 0.05316717136200103,
+  "se_binomial": 0.05122781719918819,
+  "design_effect": 1.077148071714163
+ },
+ "dloglik_max_abs": 6722.431504214532,
+ "dtheta_dex_max_abs": {
+  "eta": 0.023715393136115533,
+  "beta": 0.02540782769296853,
+  "epsilon": 0.02415289764236046,
+  "kappa": 0.11254164438331016
+ },
+ "n_shape_changes": 16,
+ "shape_changes": {
+  "pure-real-Denmark_F_1900_hetro-c0-s0__v1": [
+   "eta",
+   "beta"
+  ],
+  "pure-real-Sweden_F_1910_homo-c0-s0__v1": [
+   "eta",
+   "beta"
+  ],
+  "censor-real-Denmark_M_1890_hetro-c0-s1__v1": [
+   "kappa"
+  ],
+  "censor-real-Denmark_F_1890_hetro-c0-s1__v1": [
+   "kappa"
+  ],
+  "pure-real-combined_human_F-c0-s1": [
+   "eta",
+   "kappa"
+  ],
+  "pure-real-Denmark_F_1900_hetro-c0-s1": [
+   "kappa"
+  ],
+  "pure-real-combined_human_F-c0-s0": [
+   "eta",
+   "beta"
+  ],
+  "pure-real-Denmark_M_1900_homo-c0-s0": [
+   "eta",
+   "epsilon"
+  ],
+  "pure-real-Sweden_F_1910_hetro-c1-s1": [
+   "eta",
+   "beta",
+   "epsilon"
+  ]
+ },
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "census": "tests/acceptance/results/census_006b.json",
+ "selection": [
+  {
+   "key": "pure-real-Denmark_F_1900_hetro-c0-s0__v1",
+   "cohort_id": "pure-real-Denmark_F_1900_hetro-c0-s0",
+   "library": "v1",
+   "exact": false,
+   "source": "g1_walk",
+   "cluster_key": "real|Denmark_F_1900_hetro",
+   "v033_cpu_s": 301.8943119999999,
+   "param": "beta",
+   "bound_dex": 1688.825397923036,
+   "spread_nats": 2014.5696800270816,
+   "half_width_dex": 3.2190941779374342
+  },
+  {
+   "key": "pure-real-Sweden_F_1910_homo-c0-s0__v1",
+   "cohort_id": "pure-real-Sweden_F_1910_homo-c0-s0",
+   "library": "v1",
+   "exact": false,
+   "source": "g1_walk",
+   "cluster_key": "real|Sweden_F_1910_homo",
+   "v033_cpu_s": 387.0163029999999,
+   "param": "beta",
+   "bound_dex": 1640.433636444395,
+   "spread_nats": 2020.8858442939236,
+   "half_width_dex": 3.1170811462373194
+  },
+  {
+   "key": "censor-real-Denmark_M_1890_hetro-c0-s1__v1",
+   "cohort_id": "censor-real-Denmark_M_1890_hetro-c0-s1",
+   "library": "v1",
+   "exact": false,
+   "source": "roundoff",
+   "cluster_key": "real|Denmark_M_1890_hetro",
+   "v033_cpu_s": 1029.3132665940002,
+   "param": "kappa",
+   "bound_dex": 428.3473638012573,
+   "spread_nats": 2009.8403642984922,
+   "half_width_dex": 0.8184002601474978
+  },
+  {
+   "key": "censor-real-Denmark_F_1890_hetro-c0-s1__v1",
+   "cohort_id": "censor-real-Denmark_F_1890_hetro-c0-s1",
+   "library": "v1",
+   "exact": false,
+   "source": "roundoff",
+   "cluster_key": "real|Denmark_F_1890_hetro",
+   "v033_cpu_s": 908.408968117,
+   "param": "kappa",
+   "bound_dex": 411.43589099559443,
+   "spread_nats": 2677.305284948612,
+   "half_width_dex": 0.590113436187165
+  },
+  {
+   "key": "pure-real-combined_human_F-c0-s1",
+   "cohort_id": "pure-real-combined_human_F-c0-s1",
+   "library": "v6",
+   "exact": false,
+   "source": "j688",
+   "cluster_key": "real|combined_human_F",
+   "v033_cpu_s": 1124.714669251999,
+   "param": "eta",
+   "bound_dex": 0.08426772846159788,
+   "spread_nats": 0.16351523046614602,
+   "half_width_dex": 1.9789476268972457
+  },
+  {
+   "key": "pure-real-Denmark_F_1900_hetro-c0-s1",
+   "cohort_id": "pure-real-Denmark_F_1900_hetro-c0-s1",
+   "library": "v6",
+   "exact": false,
+   "source": "j688",
+   "cluster_key": "real|Denmark_F_1900_hetro",
+   "v033_cpu_s": 372.7912611970005,
+   "param": "epsilon",
+   "bound_dex": 0.029815905566597523,
+   "spread_nats": 0.05283364711795002,
+   "half_width_dex": 2.167048531026659
+  },
+  {
+   "key": "pure-real-combined_human_F-c0-s0",
+   "cohort_id": "pure-real-combined_human_F-c0-s0",
+   "library": "v6",
+   "exact": false,
+   "source": "j688",
+   "cluster_key": "real|combined_human_F",
+   "v033_cpu_s": 754.8412369609996,
+   "param": "epsilon",
+   "bound_dex": 0.026016836894875977,
+   "spread_nats": 0.049813206715043634,
+   "half_width_dex": 2.00558567224608
+  },
+  {
+   "key": "pure-real-Denmark_M_1890_homo-c0-s0",
+   "cohort_id": "pure-real-Denmark_M_1890_homo-c0-s0",
+   "library": "v6",
+   "exact": false,
+   "source": "j688",
+   "cluster_key": "real|Denmark_M_1890_homo",
+   "v033_cpu_s": 1220.5903115339997,
+   "param": "epsilon",
+   "bound_dex": 0.02050906253548769,
+   "spread_nats": 0.08481642743572593,
+   "half_width_dex": 0.928532390685204
+  },
+  {
+   "key": "pure-real-Denmark_M_1900_homo-c0-s0",
+   "cohort_id": "pure-real-Denmark_M_1900_homo-c0-s0",
+   "library": "v6",
+   "exact": false,
+   "source": "j688",
+   "cluster_key": "real|Denmark_M_1900_homo",
+   "v033_cpu_s": 1110.9103398809993,
+   "param": "eta",
+   "bound_dex": 0.019374960194846125,
+   "spread_nats": 0.07431446760892868,
+   "half_width_dex": 1.0011488952558973
+  },
+  {
+   "key": "pure-real-Sweden_F_1910_hetro-c1-s1",
+   "cohort_id": "pure-real-Sweden_F_1910_hetro-c1-s1",
+   "library": "v6",
+   "exact": false,
+   "source": "j688",
+   "cluster_key": "real|Sweden_F_1910_hetro",
+   "v033_cpu_s": 507.6523384259999,
+   "param": "kappa",
+   "bound_dex": 0.017938012966759277,
+   "spread_nats": 0.03160040457441937,
+   "half_width_dex": 2.1797812629309115
+  }
+ ],
+ "n_fits": 20,
+ "waves": [
+  {
+   "wave": 1,
+   "job_id": "66446",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 4,
+   "states": {
+    "DONE": 4
+   },
+   "element_cpu_s": 5739.3,
+   "elements_cpu_s": 5482.988787,
+   "lsf_cpu_s": 5739.3,
+   "missing": []
+  },
+  {
+   "wave": 2,
+   "job_id": "83171",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 2,
+   "states": {
+    "DONE": 2
+   },
+   "element_cpu_s": 3286.1000000000004,
+   "elements_cpu_s": 2684.785946,
+   "lsf_cpu_s": 3286.1000000000004,
+   "missing": []
+  },
+  {
+   "wave": 3,
+   "job_id": "105012",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "element_cpu_s": 1403.3,
+   "elements_cpu_s": 1398.5736250000002,
+   "lsf_cpu_s": 1403.3,
+   "missing": []
+  },
+  {
+   "wave": 4,
+   "job_id": "107752",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "element_cpu_s": 1779.1,
+   "elements_cpu_s": 1774.4581349999999,
+   "lsf_cpu_s": 1779.1,
+   "missing": []
+  },
+  {
+   "wave": 5,
+   "job_id": "108583",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "element_cpu_s": 1386.9,
+   "elements_cpu_s": 1381.153699,
+   "lsf_cpu_s": 1386.9,
+   "missing": []
+  },
+  {
+   "wave": 6,
+   "job_id": "111398",
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "element_cpu_s": 1904.8,
+   "elements_cpu_s": 1898.095247,
+   "lsf_cpu_s": 1904.8,
+   "missing": []
+  }
+ ],
+ "stopped": false,
+ "unsubmitted": [],
+ "packed": {
+  "logs": "sraging_006b/1c27b62/g2b/logs '*.out'",
+  "tree": "sraging_006b/1c27b62/g2b"
+ },
+ "factor": 3.7314723617773233,
+ "price_cpu_h": 8.0,
+ "plan": [
+  [
+   "pure-real-Denmark_F_1900_hetro-c0-s0__v1",
+   "pure-real-Denmark_F_1900_hetro-c0-s1",
+   "pure-real-Sweden_F_1910_homo-c0-s0__v1",
+   "pure-real-Sweden_F_1910_hetro-c1-s1"
+  ],
+  [
+   "pure-real-combined_human_F-c0-s0",
+   "censor-real-Denmark_F_1890_hetro-c0-s1__v1"
+  ],
+  [
+   "censor-real-Denmark_M_1890_hetro-c0-s1__v1"
+  ],
+  [
+   "pure-real-Denmark_M_1900_homo-c0-s0"
+  ],
+  [
+   "pure-real-combined_human_F-c0-s1"
+  ],
+  [
+   "pure-real-Denmark_M_1890_homo-c0-s0"
+  ]
+ ],
+ "ledger": "tests/acceptance/results/gate_006b/g2b_ledger.json",
+ "manifests_sha256": {
+  "tests/acceptance/rules_006b.toml": "0b3b62da213b5bf7baa7e54b733f6c2ebbc4bfcd5ec43c9957012b25b926e353"
+ },
+ "cap": {
+  "cap_cpu_h": 10.0,
+  "cpu_spent_h": 4.308063021944444,
+  "capped": false,
+  "where": "wexac"
+ }
+}

@@ -909,7 +909,16 @@ SPEC_ENGINE_CHANGES = {"004": (("src/sraging/engine/inputs.py", "T017"), ("src/s
                        # spec 006 (FR-017; C9): the window at hi = inf (D-601), the v1 clip of S(t_lo) (D-108) and
                        # Evaluator.window_report (specs/006-calibrator-capabilities/tasks.md T034)
                        "006": (("src/sraging/engine/observation.py", "T034"),
-                               ("src/sraging/engine/evaluator.py", "T034"))}
+                               ("src/sraging/engine/evaluator.py", "T034")),
+                       # spec 006b: two stale "spec 006" messages name row 007b (FR-002, T011); the "jax2-1.0.1" grid
+                       # policy (FR-016, T018) (specs/006b-profile-1-0/tasks.md)
+                       "006b": (("src/sraging/engine/evaluator.py", "T011"), ("src/sraging/engine/grid.py", "T018")),
+                       # spec 007: no engine edit (Di; C4), so no file is exempt and no claims re-run is owed
+                       # (specs/007-interventions/tasks.md T001)
+                       "007": (),
+                       # spec 008: no engine edit; its one claims-closure edit is __init__.py's __version__ (C4), which
+                       # is not an engine file (specs/008-interface-release/tasks.md T001, T011)
+                       "008": ()}
 ENGINE_PREFIX = "src/sraging/engine/"
 #: Naveh 2026-11-05 (beside T144's list): the oracle tool spec 004 extended with SRK read-only operations, with its tasks
 #: and commits. It is exempt (untouched["spec_exempt"], rule "additions-only") iff its diff from the merge base deletes
@@ -919,6 +928,16 @@ ENGINE_PREFIX = "src/sraging/engine/"
 #: stay strict.
 SPEC_ORACLE_ADDITIONS = {"004": (("tools/oracle_fp_piecewise.py", "T070, T072, T074", "66bcc26, e893cc3, 1106277"),)}
 ORACLE_OPS_TABLE = "OPS"
+#: spec 006b (Naveh 2026-11-23, specs/006b-profile-1-0/spec.md Clarifications): the oracle tools whose host check
+#: accepts another host by check (ACCEPTED_HOSTS: the same Mac after its macOS update). Exempt (untouched["spec_exempt"],
+#: rule "host-check-only") iff `oracle_host_problems` finds the change from the merge base is that and nothing else, and
+#: the claims re-run is 40/40 (exempt_violations). The numerics of the oracle are not touched.
+SPEC_ORACLE_HOSTS = {"006b": (("tools/oracle_v033.py", "T049", "Naveh 2026-11-23: macOS 26.7.3 accepted by check"),
+                              ("tools/oracle_fp_piecewise.py", "T050",
+                               "Naveh 2026-11-23: macOS 26.7.3 accepted by check (the same rule)"))}
+#: what a host-check-only change may add, and the statement that replaces preflight's host comparison
+HOST_NAMES = ("ACCEPTED_HOSTS", "host_problems")
+HOST_CALL = "problems += host_problems()"
 CLAIMS_EXEMPT_CHECKS = ("claims_identity", "theta_hat", "value_bytes", "grad_bytes")
 CLAIMS_N = 40
 
@@ -1000,6 +1019,12 @@ def _oracle_listed(path):
                  for f, tasks, commits in files if f == path), None)
 
 
+def _oracle_host_listed(path):
+    """(spec, task, decision) of an oracle tool SPEC_ORACLE_HOSTS names, else None."""
+    return next(((spec, task, why) for spec, files in SPEC_ORACLE_HOSTS.items() for f, task, why in files
+                 if f == path), None)
+
+
 def _top_names(stmt) -> set:
     """The module-level names a top-level statement binds."""
     if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -1079,6 +1104,55 @@ def oracle_additions_problems(path, base) -> list[str]:
     return out
 
 
+def oracle_host_problems(path, base) -> list[str]:
+    """Why `path`'s change from `base` to HEAD is not host-check-only (empty: it is). From the syntax trees: every
+    top-level statement of `base` but `preflight` is still there, unchanged and in order; HEAD adds exactly HOST_NAMES,
+    `ACCEPTED_HOSTS` a dict literal from (machine, platform) string pairs to reasons that name Naveh's decision and
+    `host_problems` a function, neither bound at `base`; and `preflight` is `base`'s with its one host comparison (an
+    `if` reading platform.platform()) replaced, in place, by HOST_CALL."""
+    out = []
+    try:
+        old, new = ast.parse(git("show", f"{base}:{path}")), ast.parse(git("show", f"HEAD:{path}"))
+    except SyntaxError as ex:
+        return [f"does not parse: {ex}"]
+    old_names = set().union(*(_top_names(x) for x in old.body)) if old.body else set()
+    for nm in HOST_NAMES:
+        if nm in old_names:
+            out.append(f"{nm} is already bound at {base}")
+    keep_old = [ast.dump(x) for x in old.body if "preflight" not in _top_names(x)]
+    keep_new = [ast.dump(x) for x in new.body if not _top_names(x) & {"preflight", *HOST_NAMES}]
+    if keep_old != keep_new:
+        out.append("a top-level statement other than preflight changed, or one was added or removed")
+    acc = [x for x in new.body if "ACCEPTED_HOSTS" in _top_names(x)]
+    if len(acc) != 1 or not (isinstance(acc[0], ast.Assign) and isinstance(acc[0].value, ast.Dict)):
+        out.append("ACCEPTED_HOSTS is not one dict literal")
+    else:
+        for k, v in zip(acc[0].value.keys, acc[0].value.values):
+            if not (isinstance(k, ast.Tuple) and len(k.elts) == 2
+                    and all(isinstance(e, ast.Constant) and isinstance(e.value, str) for e in k.elts)):
+                out.append(f"an ACCEPTED_HOSTS key is not a (machine, platform) string pair: {ast.unparse(k)}")
+            if not (isinstance(v, ast.Constant) and isinstance(v.value, str) and "Naveh" in v.value):
+                out.append(f"an ACCEPTED_HOSTS reason does not name Naveh's decision: {ast.unparse(v)[:60]}")
+    if len([x for x in new.body if isinstance(x, ast.FunctionDef) and x.name == "host_problems"]) != 1:
+        out.append("host_problems is not one function")
+    pre_old = [x for x in old.body if isinstance(x, ast.FunctionDef) and x.name == "preflight"]
+    pre_new = [x for x in new.body if isinstance(x, ast.FunctionDef) and x.name == "preflight"]
+    if len(pre_old) != 1 or len(pre_new) != 1:
+        return out + ["preflight is not one function at both revisions"]
+    o, n = pre_old[0], pre_new[0]
+    hosts = [i for i, x in enumerate(o.body) if isinstance(x, ast.If) and "platform.platform()" in ast.unparse(x.test)]
+    calls = [i for i, x in enumerate(n.body) if ast.unparse(x) == HOST_CALL]
+    if len(hosts) != 1 or len(calls) != 1 or hosts != calls:
+        out.append(f"preflight's one host comparison is not replaced, in place, by `{HOST_CALL}`")
+    else:
+        o2, n2 = ast.FunctionDef(**{**vars(o)}), ast.FunctionDef(**{**vars(n)})
+        o2.body = [x for i, x in enumerate(o.body) if i != hosts[0]]
+        n2.body = [x for i, x in enumerate(n.body) if i != calls[0]]
+        if ast.dump(o2) != ast.dump(n2):
+            out.append("preflight changes more than its host comparison")
+    return out
+
+
 def merge_base() -> str:
     """Where this branch left BASE (`git merge-base main HEAD`): the one base of every `unchanged` diff (the untouched
     paths, the claims closure, the oracle tool's additions). Refused by name when git cannot resolve it: in a clone with
@@ -1113,6 +1187,11 @@ def untouched_problems(docstring_only_out: list | None = None, spec_exempt_out: 
                 spec_exempt_out.append({"path": path, "status": st, "spec": oracle[0], "task": oracle[1],
                                         "commits": oracle[2], "rule": "additions-only"})
                 continue
+        host = _oracle_host_listed(path)
+        if host is not None and spec_exempt_out is not None and st == "M" and not oracle_host_problems(path, base):
+            spec_exempt_out.append({"path": path, "status": st, "spec": host[0], "task": host[1], "decision": host[2],
+                                    "rule": "host-check-only"})
+            continue
         if st == "M":
             if docstring_only(path, base):
                 if docstring_only_out is not None:

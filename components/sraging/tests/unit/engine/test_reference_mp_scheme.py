@@ -3,9 +3,10 @@ digits, and it exposes the cancellation of an early death's S-difference where f
 import json
 import os
 
-import mpmath
 import numpy as np
 import pytest
+
+mpmath = pytest.importorskip("mpmath", reason="mpmath is in the oracle dependency group (uv sync --frozen --group oracle)")
 
 from reference import mp_scheme as MP
 from reference import numpy_scheme as NS

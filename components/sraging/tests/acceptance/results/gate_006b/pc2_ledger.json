@@ -1,0 +1,18 @@
+{
+ "phase": "pc2",
+ "waves": [
+  {
+   "element_cpu_s": 16713.8,
+   "elements_cpu_s": 16667.030041,
+   "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+   "job_id": "66447",
+   "lsf_cpu_s": 16713.8,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 1
+  }
+ ]
+}

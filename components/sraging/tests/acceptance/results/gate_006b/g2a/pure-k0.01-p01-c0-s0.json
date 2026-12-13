@@ -1,0 +1,187 @@
+{
+ "cell": "g2a",
+ "cohort_id": "pure-k0.01-p01-c0-s0",
+ "configuration": {
+  "exceptions": "swallow",
+  "grid": {
+   "policy": "v033",
+   "version": 1
+  },
+  "ll_source": "scipy",
+  "name": "v033@v1",
+  "numerics": "v1",
+  "order": [
+   "eta",
+   "beta",
+   "epsilon",
+   "kappa"
+  ],
+  "stages": {
+   "bisect": false,
+   "inner_polish": false,
+   "recentre": false,
+   "refit": false,
+   "widen": false
+  }
+ },
+ "cpu_model": "Intel(R) Xeon(R) Gold 5320 CPU @ 2.20GHz",
+ "cpu_s": 481.44671400000004,
+ "element_cpu_s": 483.753008,
+ "fit_cpu_s": 465.417348322,
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "host": "cn766.wexac.weizmann.ac.il",
+ "lsf_index": "4",
+ "lsf_jobid": "100449",
+ "n": 1000,
+ "role": "quick",
+ "side": {
+  "claims": {
+   "beta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": "0x1.53dfa5e7c4079p-9",
+    "shape": "upper_bound",
+    "upper": "0x1.1b01191ad5898p+6"
+   },
+   "epsilon": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.298843c11dedcp-13",
+    "n_components": 1,
+    "point": "0x1.a2510993bf6f6p-13",
+    "shape": "closed",
+    "upper": "0x1.0fd641adabcbcp-8"
+   },
+   "eta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.843101e824fcbp-13",
+    "n_components": 1,
+    "point": "0x1.e3cd7a771a9a7p-13",
+    "shape": "closed",
+    "upper": "0x1.3955cc2a2e4cbp-9"
+   },
+   "kappa": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": null,
+    "shape": "none",
+    "upper": null
+   }
+  },
+  "counters": {
+   "n_alt_start": 0,
+   "n_eval": 840,
+   "n_f": 840,
+   "n_f_calls": 969,
+   "n_fallback": 14,
+   "n_fallback_improved": 1,
+   "n_g": 6586,
+   "n_g_calls": 8415,
+   "n_grad": 6586,
+   "n_polish": 27,
+   "n_polish_extend": 0,
+   "n_polish_improved": 0,
+   "n_polish_moved": 0,
+   "n_restart": 53,
+   "n_restart_deferred": 0,
+   "n_restart_plateau": 8,
+   "n_restart_skipped": 9,
+   "n_restart_won": 23,
+   "p1_rejections": 25
+  },
+  "grid": {
+   "beta": {
+    "down": "box_edge",
+    "gain_nats": "0x1.5be0baad38000p-4",
+    "n_nodes": 23,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "new_centre": "0x1.658970e97207fp+2",
+    "old_centre": "0x1.53dfa5e7c4079p-9",
+    "recentred": true,
+    "up": "dev_stop"
+   },
+   "epsilon": {
+    "down": "dev_stop",
+    "n_nodes": 17,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "eta": {
+    "down": "dev_stop",
+    "gain_nats": "0x1.6534e331c0000p-6",
+    "n_nodes": 17,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "new_centre": "0x1.0e222551c408bp-10",
+    "old_centre": "0x1.e3cd7a771a9a7p-13",
+    "recentred": true,
+    "up": "dev_stop"
+   },
+   "kappa": {
+    "down": "box_edge",
+    "n_nodes": 8,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "box_edge"
+   }
+  },
+  "loglik": "-0x1.bfe9e5a75de7dp+11",
+  "status": "ok",
+  "theta_hat": {
+   "beta": "0x1.53dfa5e7c4079p-9",
+   "epsilon": "0x1.a2510993bf6f6p-13",
+   "eta": "0x1.e3cd7a771a9a7p-13",
+   "kappa": "0x1.0624dd2f1a9fdp-10"
+  },
+  "view": "g1-side/1"
+ },
+ "sraging_file": "/home/labs/alon/navehr/sraging_006b/1c27b62/g2a/repo/src/sraging/__init__.py",
+ "sraging_from_deploy": true,
+ "status": "ok",
+ "walk": {
+  "archive_points": 7426,
+  "configuration": {
+   "exceptions": "swallow",
+   "grid": {
+    "policy": "v033",
+    "version": 1
+   },
+   "ll_source": "scipy",
+   "name": "v033@v1",
+   "numerics": "v1",
+   "order": [
+    "eta",
+    "beta",
+    "epsilon",
+    "kappa"
+   ],
+   "stages": {
+    "bisect": false,
+    "inner_polish": false,
+    "recentre": false,
+    "refit": false,
+    "widen": false
+   }
+  },
+  "gap_nats": 0.08493111534653508,
+  "ll_best": -3583.224352792934,
+  "loglik": -3583.3092839082806,
+  "loglik_program": "scipy",
+  "refit": {
+   "enabled": false,
+   "fired": false
+  },
+  "stale": "minor",
+  "z_hat": [
+   -8.374413716290334,
+   -5.954928211401361,
+   -8.519852343485045,
+   -6.907755278982137
+  ]
+ }
+}

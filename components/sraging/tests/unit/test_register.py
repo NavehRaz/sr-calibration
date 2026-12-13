@@ -62,7 +62,7 @@ def test_v1_divergences_carry_conditions():
     (lambda r: r["condition"].pop("terms"), "condition is missing 'terms'"),
     (lambda r: r["condition"].pop("c_source"), "needs 'c_source'"),
     (lambda r: r["condition"].__setitem__("c_stiff", "PENDING"), "c_stiff must be a number"),
-    (lambda r: r.__setitem__("downstream", []), "deferred to spec 006 but downstream does not name spec 006"),
+    (lambda r: r.__setitem__("downstream", []), "deferred to spec 006b but downstream does not name spec 006b"),
 ])
 def test_a_broken_v1_entry_fails(breakage, expect):
     rows = [dict(r) for r in tomllib.load(open(D.REGISTER, "rb"))["divergence"]]

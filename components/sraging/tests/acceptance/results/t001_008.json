@@ -1,0 +1,59 @@
+{
+ "phase": "t001",
+ "written_at": "2026-12-09T19:08:31Z",
+ "repo_head": "56289285141d7b80788c8178c6f8a8b64060b0a9",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_008.toml": "27f772043eec8bf16e51306c991be8495fa1fa39"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 0.43962597846984863,
+ "cpu_s": 0.287074,
+ "status": "pass",
+ "results_007_bounded": true,
+ "closure": {
+  "n": 70,
+  "problems": []
+ },
+ "rules": {
+  "budget": {
+   "mac": 16.0,
+   "wexac": 6.0
+  },
+  "caps": {
+   "B": 3.5,
+   "R": 8.2,
+   "E": 3.4,
+   "L": 1.5,
+   "U": 1.25,
+   "T": 4.0,
+   "C": 1.25,
+   "H": 2.6,
+   "A": 1.3
+  },
+  "problems": []
+ },
+ "ledger_plant_refused": true,
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "626262800bd17c839a2423c71659759653ecff7d89c2e12c9ddf234cc6fa5331"
+ },
+ "cap": {
+  "cap_cpu_h": 3.5,
+  "cpu_spent_h": 7.3655e-05,
+  "capped": false,
+  "where": "mac",
+  "cell": "B"
+ }
+}

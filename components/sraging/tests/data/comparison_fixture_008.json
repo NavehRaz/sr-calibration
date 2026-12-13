@@ -1,0 +1,1042 @@
+{
+ "note": "synthetic ComparisonResult for spec 008's unit tests (tools/make_comparison_fixture_008.py): the structure and design of a real comparison, every result number replaced; not data",
+ "result": {
+  "schema": "sraging.comparisonresult/1",
+  "status": "ok",
+  "design": {
+   "control": {
+    "name": "control_fixture",
+    "n": 300,
+    "n_censored": 5,
+    "delta": 1.0,
+    "time_unit": "days"
+   },
+   "arm": {
+    "name": "arm_fixture",
+    "n": 156,
+    "n_censored": 14,
+    "delta": 1.0,
+    "time_unit": "days"
+   },
+   "window": [
+    273.9375,
+    Infinity
+   ],
+   "mode": "joint",
+   "directions": [
+    "eta",
+    "beta",
+    "epsilon",
+    "kappa",
+    "A"
+   ],
+   "n_C": 300,
+   "n_arm": 156,
+   "delta": 1.0,
+   "time_unit": "days"
+  },
+  "hypotheses": {
+   "null": {
+    "loglik": -3377.0,
+    "control_loglik": -1336.0,
+    "arm_loglik": -4221.0,
+    "Lambda": null,
+    "delta_l_C": 7.104,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "control alone",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 61.25,
+    "slot_values": {
+     "seg:eta": 1.802,
+     "seg:beta": 6.929,
+     "seg:epsilon": 2.267,
+     "seg:kappa": 9.504,
+     "seg:A": 2.339
+    },
+    "theta_C": {
+     "eta": 6.442e-06,
+     "beta": 0.005218,
+     "epsilon": 0.0009094,
+     "kappa": 0.02319
+    }
+   },
+   "eta": {
+    "loglik": -5010.0,
+    "control_loglik": -4407.0,
+    "arm_loglik": -383.6,
+    "Lambda": 5.818,
+    "delta_l_C": 0.08017,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "null",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 49.12,
+    "slot_values": {
+     "seg:eta": 0.7702,
+     "seg:beta": 6.344,
+     "seg:epsilon": 3.604,
+     "seg:kappa": 3.289,
+     "seg:A": 6.887
+    },
+    "theta_C": {
+     "eta": 4.27e-06,
+     "beta": 0.006315,
+     "epsilon": 0.0007217,
+     "kappa": 0.02724
+    }
+   },
+   "beta": {
+    "loglik": -6497.0,
+    "control_loglik": -4022.0,
+    "arm_loglik": -883.2,
+    "Lambda": 8.79,
+    "delta_l_C": 0.09142,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "null",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 64.55,
+    "slot_values": {
+     "seg:eta": 6.39,
+     "seg:beta": 8.849,
+     "seg:epsilon": 4.231,
+     "seg:kappa": 1.656,
+     "seg:A": 2.229
+    },
+    "theta_C": {
+     "eta": 7.15e-06,
+     "beta": 0.007889,
+     "epsilon": 0.0008382,
+     "kappa": 0.06662
+    }
+   },
+   "epsilon": {
+    "loglik": -4280.0,
+    "control_loglik": -5347.0,
+    "arm_loglik": -466.9,
+    "Lambda": 5.841,
+    "delta_l_C": 0.5325,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "null",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 30.76,
+    "slot_values": {
+     "seg:eta": 5.251,
+     "seg:beta": 6.711,
+     "seg:epsilon": 0.1987,
+     "seg:kappa": 1.197,
+     "seg:A": 9.935
+    },
+    "theta_C": {
+     "eta": 2.732e-06,
+     "beta": 0.001988,
+     "epsilon": 0.0004281,
+     "kappa": 0.001311
+    }
+   },
+   "kappa": {
+    "loglik": -2385.0,
+    "control_loglik": -2642.0,
+    "arm_loglik": -593.3,
+    "Lambda": 9.706,
+    "delta_l_C": 0.08106,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "null",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 25.2,
+    "slot_values": {
+     "seg:eta": 5.69,
+     "seg:beta": 8.262,
+     "seg:epsilon": 5.437,
+     "seg:kappa": 0.0473,
+     "seg:A": 9.931
+    },
+    "theta_C": {
+     "eta": 2.282e-06,
+     "beta": 0.004713,
+     "epsilon": 0.0006216,
+     "kappa": 0.04302
+    }
+   },
+   "A": {
+    "loglik": -8211.0,
+    "control_loglik": -2249.0,
+    "arm_loglik": -924.2,
+    "Lambda": 6.386,
+    "delta_l_C": 0.6613,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "null",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 75.2,
+    "slot_values": {
+     "seg:eta": 1.037,
+     "seg:beta": 6.933,
+     "seg:epsilon": 5.377,
+     "seg:kappa": 8.833,
+     "seg:A": 0.4351
+    },
+    "theta_C": {
+     "eta": 2.68e-06,
+     "beta": 0.009285,
+     "epsilon": 0.0004772,
+     "kappa": 0.01437
+    }
+   },
+   "eta+beta": {
+    "loglik": -1628.0,
+    "control_loglik": -5462.0,
+    "arm_loglik": -656.0,
+    "Lambda": 3.507,
+    "delta_l_C": 0.04456,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "beta",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 34.3,
+    "slot_values": {
+     "seg:eta": 9.851,
+     "seg:beta": 2.418,
+     "seg:epsilon": 2.284,
+     "seg:kappa": 6.108,
+     "seg:A": 8.838
+    },
+    "theta_C": {
+     "eta": 7.996e-06,
+     "beta": 0.005712,
+     "epsilon": 0.0003245,
+     "kappa": 0.001865
+    }
+   },
+   "eta+epsilon": {
+    "loglik": -3800.0,
+    "control_loglik": -9641.0,
+    "arm_loglik": -284.6,
+    "Lambda": 4.69,
+    "delta_l_C": 0.01884,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "eta",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 716.1,
+    "slot_values": {
+     "seg:eta": 0.1679,
+     "seg:beta": 4.825,
+     "seg:epsilon": 0.5682,
+     "seg:kappa": 9.728,
+     "seg:A": 7.982
+    },
+    "theta_C": {
+     "eta": 4.73e-06,
+     "beta": 0.00934,
+     "epsilon": 0.0001778,
+     "kappa": 0.009455
+    }
+   },
+   "eta+kappa": {
+    "loglik": -2813.0,
+    "control_loglik": -5645.0,
+    "arm_loglik": -188.6,
+    "Lambda": 5.29,
+    "delta_l_C": 0.03739,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "kappa",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 67.1,
+    "slot_values": {
+     "seg:eta": 6.657,
+     "seg:beta": 1.144,
+     "seg:epsilon": 3.011,
+     "seg:kappa": 0.01929,
+     "seg:A": 4.674
+    },
+    "theta_C": {
+     "eta": 3.494e-06,
+     "beta": 0.004371,
+     "epsilon": 0.0009645,
+     "kappa": 0.07746
+    }
+   },
+   "eta+A": {
+    "loglik": -7262.0,
+    "control_loglik": -8231.0,
+    "arm_loglik": -491.6,
+    "Lambda": 9.222,
+    "delta_l_C": 0.01085,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "eta",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 32.03,
+    "slot_values": {
+     "seg:eta": 0.75,
+     "seg:beta": 9.327,
+     "seg:epsilon": 9.456,
+     "seg:kappa": 1.556,
+     "seg:A": 8.137
+    },
+    "theta_C": {
+     "eta": 4.073e-06,
+     "beta": 0.003345,
+     "epsilon": 0.000953,
+     "kappa": 0.08011
+    }
+   },
+   "beta+epsilon": {
+    "loglik": -8103.0,
+    "control_loglik": -4336.0,
+    "arm_loglik": -340.2,
+    "Lambda": 3.018,
+    "delta_l_C": 0.0709,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "beta",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 28.24,
+    "slot_values": {
+     "seg:eta": 3.978,
+     "seg:beta": 2.429,
+     "seg:epsilon": 0.7605,
+     "seg:kappa": 3.568,
+     "seg:A": 2.415
+    },
+    "theta_C": {
+     "eta": 2.267e-06,
+     "beta": 0.00602,
+     "epsilon": 0.000308,
+     "kappa": 0.00676
+    }
+   },
+   "beta+kappa": {
+    "loglik": -8713.0,
+    "control_loglik": -2244.0,
+    "arm_loglik": -558.3,
+    "Lambda": 2.729,
+    "delta_l_C": 0.05992,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "kappa",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 96.84,
+    "slot_values": {
+     "seg:eta": 6.065,
+     "seg:beta": 0.8688,
+     "seg:epsilon": 1.64,
+     "seg:kappa": 0.06341,
+     "seg:A": 1.03
+    },
+    "theta_C": {
+     "eta": 4.955e-06,
+     "beta": 0.00576,
+     "epsilon": 0.0004824,
+     "kappa": 0.6572
+    }
+   },
+   "beta+A": {
+    "loglik": -4171.0,
+    "control_loglik": -9299.0,
+    "arm_loglik": -121.4,
+    "Lambda": 6.904,
+    "delta_l_C": 0.04386,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "beta",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 581.4,
+    "slot_values": {
+     "seg:eta": 1.668,
+     "seg:beta": 9.772,
+     "seg:epsilon": 9.267,
+     "seg:kappa": 5.902,
+     "seg:A": 5.681
+    },
+    "theta_C": {
+     "eta": 4.031e-06,
+     "beta": 0.006473,
+     "epsilon": 0.000825,
+     "kappa": 0.007554
+    }
+   },
+   "epsilon+kappa": {
+    "loglik": -2955.0,
+    "control_loglik": -3372.0,
+    "arm_loglik": -543.9,
+    "Lambda": 6.342,
+    "delta_l_C": 0.09821,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "kappa",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 96.29,
+    "slot_values": {
+     "seg:eta": 4.772,
+     "seg:beta": 1.874,
+     "seg:epsilon": 0.4022,
+     "seg:kappa": 0.06917,
+     "seg:A": 8.197
+    },
+    "theta_C": {
+     "eta": 3.167e-06,
+     "beta": 0.004963,
+     "epsilon": 0.0007707,
+     "kappa": 0.03462
+    }
+   },
+   "epsilon+A": {
+    "loglik": -9180.0,
+    "control_loglik": -1385.0,
+    "arm_loglik": -907.5,
+    "Lambda": 1.479,
+    "delta_l_C": 0.04518,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "A",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 12.44,
+    "slot_values": {
+     "seg:eta": 9.671,
+     "seg:beta": 5.355,
+     "seg:epsilon": 0.429,
+     "seg:kappa": 4.404,
+     "seg:A": 0.2149
+    },
+    "theta_C": {
+     "eta": 4.045e-06,
+     "beta": 0.007424,
+     "epsilon": 0.0008106,
+     "kappa": 0.001769
+    }
+   },
+   "kappa+A": {
+    "loglik": -7827.0,
+    "control_loglik": -9431.0,
+    "arm_loglik": -501.6,
+    "Lambda": 1.484,
+    "delta_l_C": 0.09875,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "kappa",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 84.18,
+    "slot_values": {
+     "seg:eta": 6.031,
+     "seg:beta": 1.361,
+     "seg:epsilon": 8.245,
+     "seg:kappa": 0.0458,
+     "seg:A": 4.306
+    },
+    "theta_C": {
+     "eta": 8.267e-06,
+     "beta": 0.008243,
+     "epsilon": 0.0002888,
+     "kappa": 0.06675
+    }
+   },
+   "ceiling": {
+    "loglik": -8226.0,
+    "control_loglik": -2633.0,
+    "arm_loglik": -121.3,
+    "Lambda": 26.48,
+    "delta_l_C": 0.01189,
+    "status": "ok",
+    "fitted": true,
+    "start_from": "null embedding",
+    "restarts": 0,
+    "rt_violation": false,
+    "cpu_s": 457.9,
+    "slot_values": {
+     "seg:eta": 0.9739,
+     "seg:beta": 81.25,
+     "seg:epsilon": 11.13,
+     "seg:kappa": 66.06,
+     "seg:A": 30.86
+    },
+    "theta_C": {
+     "eta": 6.154e-06,
+     "beta": 0.004423,
+     "epsilon": 0.0005768,
+     "kappa": 0.007727
+    }
+   }
+  },
+  "control_alone": {
+   "theta": {
+    "eta": 6.883e-06,
+    "beta": 0.001398,
+    "epsilon": 0.000209,
+    "kappa": 0.07981
+   },
+   "loglik": -6333.0
+  },
+  "decision": {
+   "omnibus": {
+    "Lambda": 9.5,
+    "df": 5,
+    "p": 0.0904,
+    "calibration_source": "not measured at this design"
+   },
+   "verdict": "no change detected",
+   "selected": [],
+   "equivalence_group": [
+    "null"
+   ],
+   "rejected": {
+    "null": {
+     "by": "eta+kappa",
+     "Lambda": 5.676,
+     "df": 2,
+     "critical": 5.991464547107979
+    }
+   },
+   "alpha": 0.05,
+   "margin_nats": 2.0,
+   "quantiles": {
+    "1": 7.622,
+    "2": 3.942,
+    "3": 2.97,
+    "4": 4.791,
+    "5": 43.09
+   }
+  },
+  "effects": [],
+  "fixed": null,
+  "leverage": {
+   "control": {
+    "cohort": "control",
+    "check_version": "007/1",
+    "model": "null",
+    "status": "ok",
+    "reason": null,
+    "label": "no_flag",
+    "flag": false,
+    "index": 84,
+    "row": 85,
+    "age": 368.3,
+    "event": 1,
+    "influence": {
+     "set": "all4",
+     "score": 0.04843,
+     "n_tied_top": 1,
+     "top": {
+      "index": 84,
+      "row": 85,
+      "age": 305.2,
+      "event": 1,
+      "score": 0.04996,
+      "shift": {
+       "theta_C": {
+        "eta_over_eps": 0.08677,
+        "rbar_over_eta": -0.09182,
+        "eta": -0.06523,
+        "epsilon": -0.08223
+       },
+       "theta_T": {
+        "eta_over_eps": 0.09814,
+        "rbar_over_eta": -0.06883,
+        "eta": -0.09688,
+        "epsilon": -0.09466
+       }
+      }
+     },
+     "median": {
+      "index": 151,
+      "row": 152,
+      "age": 6653.0,
+      "event": 1,
+      "score": 0.009524,
+      "shift": {
+       "theta_C": {
+        "eta_over_eps": 0.005153,
+        "rbar_over_eta": -0.001291,
+        "eta": -0.006328,
+        "epsilon": -0.009537
+       },
+       "theta_T": {
+        "eta_over_eps": 0.008376,
+        "rbar_over_eta": -0.00542,
+        "eta": -0.001127,
+        "epsilon": -0.002226
+       }
+      }
+     },
+     "hessian": {
+      "eigenvalues": [
+       0.006428,
+       9.655,
+       155.6,
+       9374.0
+      ],
+      "min_eigenvalue": 0.00782,
+      "min_relative": 6.07e-06,
+      "n_negative": 0,
+      "condition": 312900.0,
+      "n_cut": 0,
+      "n_kept": 4,
+      "rel_cut": 7.565e-06,
+      "free": {
+       "eta": true,
+       "beta": true,
+       "epsilon": true,
+       "kappa": true
+      },
+      "source": "finite_difference per cohort over its own inputs, joined through A (sum_k A_k^T H_k A_k)"
+     }
+    },
+    "share": {
+     "row": 85,
+     "age": 779.8,
+     "event": 1,
+     "term": -1.566,
+     "share": 0.005573
+    },
+    "gap_sd": {
+     "g": 0.0884,
+     "n_deaths": 295,
+     "applicable": true,
+     "flagged": false
+    },
+    "refit_from": "joint_mle",
+    "moved": {
+     "theta_C": {
+      "ratios": {
+       "eta_over_eps": {
+        "log": 0.0455,
+        "ratio": 2.544
+       },
+       "rbar_over_eta": {
+        "log": -0.09984,
+        "ratio": 0.1243
+       },
+       "eta": {
+        "log": -0.07066,
+        "ratio": 0.7879
+       },
+       "epsilon": {
+        "log": -0.07558,
+        "ratio": 0.1313
+       }
+      },
+      "R": {
+       "all4": 7.535,
+       "lead_pair": 7.063,
+       "raw": 7.617
+      }
+     },
+     "theta_T": {
+      "ratios": {
+       "eta_over_eps": {
+        "log": 0.09289,
+        "ratio": 6.668
+       },
+       "rbar_over_eta": {
+        "log": -0.06866,
+        "ratio": 0.5664
+       },
+       "eta": {
+        "log": -0.05559,
+        "ratio": 0.9859
+       },
+       "epsilon": {
+        "log": -0.05798,
+        "ratio": 0.462
+       }
+      },
+      "R": {
+       "all4": 6.35,
+       "lead_pair": 7.138,
+       "raw": 6.795
+      }
+     },
+     "R": {
+      "all4": 6.701,
+      "lead_pair": 2.417,
+      "raw": 7.854
+     }
+    },
+    "gain_nats": 0.02592,
+    "delta_moves": {},
+    "refits": {
+     "joint_mle": {
+      "status": "ok",
+      "reason": null,
+      "z": {
+       "eta": -85.92,
+       "beta": -4.127,
+       "epsilon": -5.773,
+       "kappa": -7.58
+      },
+      "loglik_stage": -7879.0,
+      "plateau": false,
+      "cpu_s": 427.6,
+      "start": {
+       "z0": {
+        "eta": -6.857,
+        "beta": 0.1166,
+        "epsilon": -4.468,
+        "kappa": -1.217
+       },
+       "z_seed": {
+        "eta": -91.41,
+        "beta": -5.939,
+        "epsilon": -6.318,
+        "kappa": -7.803
+       }
+      }
+     },
+     "warm": {
+      "status": "ok",
+      "reason": null,
+      "z": {
+       "eta": -57.55,
+       "beta": -1.694,
+       "epsilon": -1.472,
+       "kappa": -6.075
+      },
+      "loglik_stage": -9181.0,
+      "plateau": false,
+      "cpu_s": 94.47
+     }
+    },
+    "rule": {
+     "quantities": "all4",
+     "ratio": 4.87,
+     "delta_total_nats": 5.386,
+     "fail_nats": 0.4809,
+     "refit": "mle_stage_and_warm_start",
+     "provisional": false
+    },
+    "standard_start": "the walker's joint MLE stage start, walker.JOINT_START_RULE (as walker.fit starts a joint map), on the reduced pair's map of the reported model: each cohort's single MLE stage mapped into z by least squares on log theta, each effect at its box's middle (delta = 0), the curve-fit seeds mapped likewise as the fallback start (z_alt); it reads nothing of theta-hat",
+    "cpu_s": 199.8,
+    "setup_cpu_s": 26.59,
+    "at_theta_hat": {
+     "gradient": {
+      "eta": 9.939e-06,
+      "beta": -3.077e-05,
+      "epsilon": 6.95e-06,
+      "kappa": -0.0001272
+     },
+     "free_gradient_norm": 0.0004645
+    },
+    "n": 300,
+    "ll_ref": -6706.0,
+    "ll_new": -4117.0,
+    "ll_by_start": {
+     "joint_mle": -4755.0,
+     "warm": -2939.0
+    },
+    "labels": {
+     "all4": "no_flag",
+     "lead_pair": "no_flag",
+     "raw": "no_flag"
+    },
+    "n_reduced": 299
+   },
+   "arm": {
+    "cohort": "arm",
+    "check_version": "007/1",
+    "model": "null",
+    "status": "ok",
+    "reason": null,
+    "label": "no_flag",
+    "flag": false,
+    "index": 33,
+    "row": 34,
+    "age": 107.9,
+    "event": 1,
+    "influence": {
+     "set": "all4",
+     "score": 0.09316,
+     "n_tied_top": 3,
+     "top": {
+      "index": 33,
+      "row": 34,
+      "age": 407.2,
+      "event": 1,
+      "score": 0.07646,
+      "shift": {
+       "theta_C": {
+        "eta_over_eps": 0.004872,
+        "rbar_over_eta": -0.00309,
+        "eta": -0.005171,
+        "epsilon": -0.06353
+       },
+       "theta_T": {
+        "eta_over_eps": 0.0078,
+        "rbar_over_eta": -0.006072,
+        "eta": -0.006834,
+        "epsilon": -0.06514
+       }
+      }
+     },
+     "median": {
+      "index": 80,
+      "row": 81,
+      "age": 521.2,
+      "event": 1,
+      "score": 0.003216,
+      "shift": {
+       "theta_C": {
+        "eta_over_eps": -0.0002871,
+        "rbar_over_eta": -0.00193,
+        "eta": -0.008131,
+        "epsilon": -0.005026
+       },
+       "theta_T": {
+        "eta_over_eps": -0.0002206,
+        "rbar_over_eta": -0.002135,
+        "eta": -0.009282,
+        "epsilon": -0.001317
+       }
+      }
+     },
+     "hessian": {
+      "eigenvalues": [
+       0.00155,
+       7.4,
+       647.1,
+       6544.0
+      ],
+      "min_eigenvalue": 0.00681,
+      "min_relative": 9.018e-06,
+      "n_negative": 0,
+      "condition": 269700.0,
+      "n_cut": 0,
+      "n_kept": 4,
+      "rel_cut": 2.633e-06,
+      "free": {
+       "eta": true,
+       "beta": true,
+       "epsilon": true,
+       "kappa": true
+      },
+      "source": "finite_difference per cohort over its own inputs, joined through A (sum_k A_k^T H_k A_k)"
+     }
+    },
+    "share": {
+     "row": 34,
+     "age": 115.0,
+     "event": 1,
+     "term": -1.467,
+     "share": 0.005136
+    },
+    "gap_sd": {
+     "g": 0.0493,
+     "n_deaths": 142,
+     "applicable": true,
+     "flagged": false
+    },
+    "refit_from": "joint_mle",
+    "moved": {
+     "theta_C": {
+      "ratios": {
+       "eta_over_eps": {
+        "log": 0.001633,
+        "ratio": 8.122
+       },
+       "rbar_over_eta": {
+        "log": -0.008322,
+        "ratio": 0.6209
+       },
+       "eta": {
+        "log": -0.006509,
+        "ratio": 0.6015
+       },
+       "epsilon": {
+        "log": -0.06856,
+        "ratio": 0.4496
+       }
+      },
+      "R": {
+       "all4": 3.264,
+       "lead_pair": 3.422,
+       "raw": 4.229
+      }
+     },
+     "theta_T": {
+      "ratios": {
+       "eta_over_eps": {
+        "log": 0.001932,
+        "ratio": 5.261
+       },
+       "rbar_over_eta": {
+        "log": -0.002132,
+        "ratio": 0.3991
+       },
+       "eta": {
+        "log": -0.003485,
+        "ratio": 0.8263
+       },
+       "epsilon": {
+        "log": -0.09245,
+        "ratio": 0.8783
+       }
+      },
+      "R": {
+       "all4": 9.574,
+       "lead_pair": 2.725,
+       "raw": 9.969
+      }
+     },
+     "R": {
+      "all4": 8.662,
+      "lead_pair": 5.008,
+      "raw": 2.923
+     }
+    },
+    "gain_nats": 0.08174,
+    "delta_moves": {},
+    "refits": {
+     "joint_mle": {
+      "status": "ok",
+      "reason": null,
+      "z": {
+       "eta": -45.66,
+       "beta": -5.127,
+       "epsilon": -2.696,
+       "kappa": -7.818
+      },
+      "loglik_stage": -7131.0,
+      "plateau": false,
+      "cpu_s": 772.1,
+      "start": {
+       "z0": {
+        "eta": -4.249,
+        "beta": 0.5922,
+        "epsilon": -7.361,
+        "kappa": -8.824
+       },
+       "z_seed": {
+        "eta": -24.54,
+        "beta": -6.864,
+        "epsilon": -4.767,
+        "kappa": -2.621
+       }
+      }
+     },
+     "warm": {
+      "status": "ok",
+      "reason": null,
+      "z": {
+       "eta": -20.01,
+       "beta": -6.626,
+       "epsilon": -1.496,
+       "kappa": -4.934
+      },
+      "loglik_stage": -7956.0,
+      "plateau": false,
+      "cpu_s": 51.88
+     }
+    },
+    "rule": {
+     "quantities": "all4",
+     "ratio": 4.439,
+     "delta_total_nats": 1.598,
+     "fail_nats": 0.3303,
+     "refit": "mle_stage_and_warm_start",
+     "provisional": false
+    },
+    "standard_start": "the walker's joint MLE stage start, walker.JOINT_START_RULE (as walker.fit starts a joint map), on the reduced pair's map of the reported model: each cohort's single MLE stage mapped into z by least squares on log theta, each effect at its box's middle (delta = 0), the curve-fit seeds mapped likewise as the fallback start (z_alt); it reads nothing of theta-hat",
+    "cpu_s": 472.9,
+    "setup_cpu_s": 45.15,
+    "at_theta_hat": {
+     "gradient": {
+      "eta": 4.579e-06,
+      "beta": -3.088e-05,
+      "epsilon": 1.536e-06,
+      "kappa": -0.0001938
+     },
+     "free_gradient_norm": 0.0001566
+    },
+    "n": 156,
+    "ll_ref": -6969.0,
+    "ll_new": -6620.0,
+    "ll_by_start": {
+     "joint_mle": -3401.0,
+     "warm": -2193.0
+    },
+    "labels": {
+     "all4": "no_flag",
+     "lead_pair": "no_flag",
+     "raw": "no_flag"
+    },
+    "n_reduced": 155
+   }
+  },
+  "coverage": "experimental",
+  "labels": [
+   {
+    "kind": "METHOD",
+    "text": "joint mode (reported): \u03b8_C estimated with the arm, every model on one mesh; configuration J minus widen (widening to the archive's extents is off: 006b refuses it on joint maps, and on G3 it changed 12 of 85 claims and no shape (gate6b M6))"
+   }
+  ],
+  "provenance": {
+   "comparator": {
+    "name": "compare_engine",
+    "version": "1.0.0"
+   },
+   "configuration": {
+    "name": "J minus widen",
+    "numerics": "v1",
+    "grid": {
+     "policy": "jax2-1.0.1",
+     "version": 1
+    },
+    "stages": {
+     "refit": true,
+     "inner_polish": true,
+     "bisect": true,
+     "widen": false,
+     "recentre": true
+    },
+    "exceptions": "raise",
+    "ll_source": "memo",
+    "order": null
+   },
+   "deviation_from_J": "widening to the archive's extents is off: 006b refuses it on joint maps, and on G3 it changed 12 of 85 claims and no shape (gate6b M6)",
+   "numerics": "v1",
+   "grid_policy": "jax2-1.0.1",
+   "stages": {
+    "refit": true,
+    "inner_polish": true,
+    "bisect": true,
+    "widen": false,
+    "recentre": true
+   },
+   "package": {
+    "version": "not installed",
+    "git_sha": "unknown: not a git checkout",
+    "dirty": null
+   },
+   "libraries": {
+    "python": "3.14.6",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "jax": "0.11.1"
+   },
+   "host": {
+    "platform": "Linux-5.14.0-570.62.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "node": "cn841.wexac.weizmann.ac.il"
+   }
+  }
+ }
+}

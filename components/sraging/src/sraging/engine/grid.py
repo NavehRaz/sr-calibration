@@ -12,6 +12,11 @@ records the policy's name and version and the grid it produced. No environment v
 - "model" (version 1): for curves without a cohort; L comes from the model's own mean by a coarse probe
   (as SRK's fp_curves.auto_L). Its probe needs the engine's march, so it is resolved in
   `sraging.engine.curves` (User Story 6).
+- "jax2-1.0.1" (version 1; spec 006b FR-016, research R8): J 1.0.1's grid, by CALLING the frozen port -- its
+  `observation_model.prepare` (the relabel), `estimator._grid` with `MleProfileJax2`'s class constants and
+  `fp_jax.early_schedule` -- so there is one source of truth. A windowed or per-row-delta cohort is refused (the
+  window is W's and H's, `profile_jax2_w` and `profile_jax2_h`); so is a process with SRK_DT_CEILING set, the one
+  environment variable this module reads, to refuse it (J's grid is the rule without the override).
 """
 from __future__ import annotations
 
@@ -21,7 +26,7 @@ import numpy as np
 
 from sraging.errors import UnsupportedOptionError
 
-POLICIES = ("v033", "fixed", "model")
+POLICIES = ("v033", "fixed", "model", "jax2-1.0.1")
 SCHEMES = ("bdf2", "be")
 NSTART = 20
 
@@ -43,6 +48,8 @@ class Grid:
     policy: str
     policy_version: int
     nodes: tuple | None = None
+    #: the uniform step after a graded start ("jax2-1.0.1"; `dt` is None on a node list, as for "fixed")
+    dt_tail: float | None = None
 
     @property
     def uniform(self) -> bool:
@@ -117,7 +124,44 @@ class GridPolicy:
             return Grid(L=self.L, N=self.N, dt=None, nsteps=int(t.size - 1), tau_max=float(t[-1]),
                         Gtol=self.Gtol, scheme=scheme, nstart=NSTART, dt_ceiling=None, policy="fixed",
                         policy_version=self.version, nodes=self.nodes)
+        if self.name == "jax2-1.0.1":
+            return jax2_101_grid(cohort, scheme)
         return v033_grid(cohort, scheme)
+
+
+def jax2_101_grid(cohort, scheme: str = "bdf2") -> Grid:
+    """J 1.0.1's grid (`profile_jax2.fit_inputs`' statements on the frozen port, then `early_schedule`).
+
+    Exact-time data keep the uniform grid (`_grid` puts no `early` mesh without a sampling_dt). The compat modules
+    are imported here, not at module level."""
+    import os
+    from sraging.compat.jax2_101 import estimator as JE, fp_jax as JF, observation_model as OM, settings as JS
+    if os.environ.get("SRK_DT_CEILING") is not None:
+        raise UnsupportedOptionError("SRK_DT_CEILING", "grid policy 'jax2-1.0.1' is J's grid without the dt-ceiling "
+                                     "override; unset SRK_DT_CEILING")
+    if cohort.window is not None:
+        raise UnsupportedOptionError("window", "grid policy 'jax2-1.0.1' refuses a windowed cohort: the window is "
+                                     "W's (profile_jax2_w) and H's (profile_jax2_h), not J's")
+    if np.ndim(cohort.delta) == 1 or getattr(cohort, "entry", None) is not None:
+        raise UnsupportedOptionError("delta", "grid policy 'jax2-1.0.1' takes one delta and no entry ages (J's)")
+    cls = JS.MleProfileJax2
+    d = cohort.delta
+    delta = float(d) if d else None
+    prep = OM.prepare(list(map(float, cohort.ages)), list(map(int, cohort.events)), delta, None,
+                      window_on=cls.WINDOW, relabel_on=cls.RELABEL)
+    t, e = np.asarray(prep.ages, float), np.asarray(prep.events, int)
+    L, kw, ceiling, _floor = JE._grid(t, e, delta, floor_early=cls.FLOOR_EARLY, n_rule=cls.N_RULE,
+                                      dt_rule=cls.DT_RULE, **({"early_all": True} if cls.EARLY_ALL else {}))
+    early = kw.get("early")
+    common = dict(L=float(L), N=int(kw["N"]), tau_max=float(kw["tau_max"]), Gtol=float(kw["Gtol"]), scheme=scheme,
+                  dt_ceiling=None if ceiling is None else float(ceiling), policy="jax2-1.0.1", policy_version=1)
+    if early is None:
+        dt = float(kw["dt"])
+        return Grid(dt=dt, nsteps=int(kw["tau_max"] / dt), nstart=NSTART, **common)
+    nstart = int(early.get("nstart", NSTART))
+    tau = JF.early_schedule(kw["dt"], kw["tau_max"], nstart, early["dt0"], early["ratio"])[1]
+    return Grid(dt=None, nsteps=int(tau.size - 1), nstart=nstart, nodes=tuple(float(x) for x in tau),
+                dt_tail=float(kw["dt"]), **common)
 
 
 def v033_grid(cohort, scheme: str = "bdf2") -> Grid:

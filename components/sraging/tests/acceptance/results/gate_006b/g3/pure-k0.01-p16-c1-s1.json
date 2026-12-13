@@ -1,0 +1,589 @@
+{
+ "N": 3600,
+ "all_starts_failed": false,
+ "archive_points": 16860,
+ "cell": "g3",
+ "claims": {
+  "beta": {
+   "label": "two-sided 95% profile-likelihood interval; theta-hat for kappa and raw beta is one point on a flat ridge; it depends on the start and the box and is not a regression target; its upper end is set by the kappa box (kappa_max = 300), not by the data (spec 003's kappa_max = 3000 study): read it as a lower bound; the data determine combinations such as r-bar and beta/(1+kappa) \u00b7 open above: box-limited (kappa<=300): the upper end is set by the box, not by the data",
+   "label_info": {
+    "edge": "kappa<=300",
+    "kind": "box_limited",
+    "log10_cap_over_floor": null,
+    "regime": null,
+    "side": "upper"
+   },
+   "level": 0.95,
+   "lower": 0.8487052584493864,
+   "point": 1.1794663489807145,
+   "shape": "closed",
+   "upper": 532.3697077003466,
+   "widening": null
+  },
+  "epsilon": {
+   "label": "two-sided 95% profile-likelihood interval",
+   "label_info": null,
+   "level": 0.95,
+   "lower": 0.013704282124295872,
+   "point": 0.03578389651930156,
+   "shape": "closed",
+   "upper": 0.051699550217374705,
+   "widening": null
+  },
+  "eta": {
+   "label": "two-sided 95% profile-likelihood interval",
+   "label_info": null,
+   "level": 0.95,
+   "lower": 0.008807254518003836,
+   "point": 0.011863684237205236,
+   "shape": "closed",
+   "upper": 0.016883213926424234,
+   "widening": null
+  },
+  "kappa": {
+   "label": "not determined by the data inside the prior box (the profile does not close on either side); the value shown is the fit's representative point, not an estimate; theta-hat for kappa and raw beta is one point on a flat ridge; it depends on the start and the box and is not a regression target",
+   "label_info": null,
+   "level": 0.95,
+   "lower": null,
+   "point": null,
+   "shape": "none",
+   "upper": null,
+   "widening": null
+  }
+ },
+ "cluster_key": "k0.01|b130.432|e3.98107",
+ "code_digest": "a0763b1ea937d3d8a18e903501343f5d677b5dde7981c8e25599b17317f41f9e",
+ "cohort_id": "pure-k0.01-p16-c1-s1",
+ "cpu_model": "AMD EPYC 7702 64-Core Processor",
+ "dev": false,
+ "element_cpu_s": 12021.456386,
+ "estimate": {
+  "best_point": {
+   "archive_row": 14850,
+   "loglik": -34346.446733624914,
+   "program": "vg",
+   "theta": {
+    "beta": 1.1671910069420455,
+    "epsilon": 0.03610221021357301,
+    "eta": 0.011880075510755251,
+    "kappa": 0.00101
+   },
+   "z": [
+    -4.432892608943659,
+    0.15460001338356724,
+    -3.3214011907647456,
+    -6.897804948128969
+   ]
+  },
+  "class": "none",
+  "gap_nats": 0.004677023593103513,
+  "loglik": -34346.45141064851,
+  "loglik_program": "f",
+  "params": [
+   "eta",
+   "beta",
+   "epsilon",
+   "kappa"
+  ],
+  "theta_hat": {
+   "beta": 1.1794663489807145,
+   "epsilon": 0.03578389651930156,
+   "eta": 0.011863684237205236,
+   "kappa": 0.005544748268949742
+  },
+  "theta_z": [
+   -4.43427328970592,
+   0.16506208955671187,
+   -3.3302573046705053,
+   -5.194904057055272
+  ]
+ },
+ "fit_call_cpu_s": 12003.239876,
+ "fit_cpu_s": 11694.051855243,
+ "fit_status": "ok",
+ "gap_nats": 0.004677023593103513,
+ "head": "4406d01028e2d3d04ded3cab651ff98cc68f64c7",
+ "host": "cn651.wexac.weizmann.ac.il",
+ "j_stored": {
+  "N": 3600,
+  "best_point_loglik": -34346.44685063959,
+  "claims": {
+   "beta": {
+    "lower": 0.8490287656627086,
+    "point": 1.1643419318536992,
+    "shape": "closed",
+    "upper": 438.11942681247535
+   },
+   "epsilon": {
+    "lower": 0.013474608336791006,
+    "point": 0.035999981663957736,
+    "shape": "closed",
+    "upper": 0.05167260147496535
+   },
+   "eta": {
+    "lower": 0.008815677408344649,
+    "point": 0.01185313884931956,
+    "shape": "closed",
+    "upper": 0.016876077534407414
+   },
+   "kappa": {
+    "lower": null,
+    "point": null,
+    "shape": "none",
+    "upper": null
+   }
+  },
+  "cpu_s": 4678.960829003
+ },
+ "kappa_ends": {
+  "box_limited_hi": true,
+  "box_limited_lo": true,
+  "definition": "walk nodes within 1.92 nats of the walk's best",
+  "kappa_hi": 297.0,
+  "kappa_lo": 0.00101,
+  "theta_hi": [
+   0.010999586140076284,
+   429.3931767474984,
+   0.01713432612669587,
+   297.0
+  ],
+  "theta_lo": [
+   0.011880075510760263,
+   1.1671910069425888,
+   0.036102210213590294,
+   0.00101
+  ]
+ },
+ "leverage": {
+  "R": {
+   "all4": 1.0416276674872944,
+   "lead_pair": 1.0075415944006374,
+   "raw": 1.0416276674872944
+  },
+  "delta_nats": 3.4512809524619983e-06,
+  "delta_total": 0.03450935824366752,
+  "dropped": {
+   "age": 125.0,
+   "event": 1,
+   "row": 10000
+  },
+  "flag": false,
+  "label": "no_flag",
+  "reason": null
+ },
+ "leverage_block": {
+  "R": {
+   "all4": 1.0416276674872944,
+   "lead_pair": 1.0075415944006374,
+   "raw": 1.0416276674872944
+  },
+  "at_theta_hat": {
+   "free_gradient_norm": 0.0067400561908969635,
+   "free_gradient_per_individual": 6.740056190896963e-07,
+   "gradient": {
+    "beta": -0.0027849465679826973,
+    "epsilon": -0.0017240762565433785,
+    "eta": -0.0008776137515751428,
+    "kappa": -0.005824927916686992
+   },
+   "log_distance_to_bounds": {
+    "beta": [
+     27.79608320548526,
+     6.742693189425425
+    ],
+    "epsilon": [
+     24.300763811258044,
+     10.238012583652642
+    ],
+    "eta": [
+     23.196747826222627,
+     11.342028568688058
+    ],
+    "kappa": [
+     1.712851221926865,
+     10.898686531711473
+    ]
+   }
+  },
+  "check_version": "006b/1",
+  "cost": {
+   "cpu_s": 306.35841688399887,
+   "share_of_fit": 0.026197798733605223
+  },
+  "delta_nats": 3.4512809524619983e-06,
+  "delta_total": 0.03450935824366752,
+  "dropped": {
+   "age": 125.0,
+   "event": 1,
+   "row": 10000
+  },
+  "g0": {
+   "below_start": false,
+   "cpu_s": 19.991935007999928,
+   "g0": 0.0,
+   "ll_ref": -34346.45141064851,
+   "ll_warm": -34346.45141064851,
+   "status": "ok",
+   "theta": {
+    "beta": 1.1794663489807145,
+    "epsilon": 0.03578389651930156,
+    "eta": 0.011863684237205236,
+    "kappa": 0.005544748268949742
+   }
+  },
+  "gap_sd": {
+   "applicable": true,
+   "flagged": false,
+   "g": 0.5233548367304728,
+   "n_deaths": 10000
+  },
+  "grid": {
+   "N": 3600,
+   "policy": "jax2-1.0.1",
+   "policy_version": 1
+  },
+  "influence": {
+   "all4": {
+    "median": {
+     "age": 104.0,
+     "event": 1,
+     "row": 7138,
+     "shift": {
+      "epsilon": -0.001060819754134619,
+      "eta": -0.0009025875831220103,
+      "eta_over_eps": 0.00015823217089483432,
+      "rbar_over_eta": -9.752661181624894e-05
+     }
+    },
+    "n_tied_top": 1,
+    "top": {
+     "age": 125.0,
+     "event": 1,
+     "row": 10000,
+     "shift": {
+      "epsilon": 0.04031012179685814,
+      "eta": 0.0332096281398114,
+      "eta_over_eps": -0.00710049365257142,
+      "rbar_over_eta": 0.0035723778284353497
+     }
+    }
+   },
+   "hessian": {
+    "active": [],
+    "condition": 290818.7402562266,
+    "eigenvalues": [
+     0.0061430410608499285,
+     12.230087351232392,
+     15571.31262895633,
+     3556738.5967090153
+    ],
+    "free": {
+     "beta": true,
+     "epsilon": true,
+     "eta": true,
+     "kappa": true
+    },
+    "min_eigenvalue": 0.0061430410608499285,
+    "min_relative": 1.7271556213138552e-09,
+    "n_cut": 1,
+    "n_kept": 3,
+    "n_negative": 0,
+    "rel_cut": 1e-06,
+    "source": "finite_difference"
+   },
+   "lead_pair": {
+    "median": {
+     "age": 105.0,
+     "event": 1,
+     "row": 7643,
+     "shift": {
+      "epsilon": -0.0012720239352301593,
+      "eta": -0.0010630467975942712,
+      "eta_over_eps": 0.00020897713749466512,
+      "rbar_over_eta": -0.00011816482855222274
+     }
+    },
+    "n_tied_top": 1,
+    "top": {
+     "age": 125.0,
+     "event": 1,
+     "row": 10000,
+     "shift": {
+      "epsilon": 0.04031012179685814,
+      "eta": 0.0332096281398114,
+      "eta_over_eps": -0.00710049365257142,
+      "rbar_over_eta": 0.0035723778284353497
+     }
+    }
+   },
+   "raw": {
+    "median": {
+     "age": 104.0,
+     "event": 1,
+     "row": 7138,
+     "shift": {
+      "epsilon": -0.001060819754134619,
+      "eta": -0.0009025875831220103,
+      "eta_over_eps": 0.00015823217089483432,
+      "rbar_over_eta": -9.752661181624894e-05
+     }
+    },
+    "n_tied_top": 1,
+    "top": {
+     "age": 125.0,
+     "event": 1,
+     "row": 10000,
+     "shift": {
+      "epsilon": 0.04031012179685814,
+      "eta": 0.0332096281398114,
+      "eta_over_eps": -0.00710049365257142,
+      "rbar_over_eta": 0.0035723778284353497
+     }
+    }
+   }
+  },
+  "label": "no_flag",
+  "labels": {
+   "all4": "no_flag",
+   "lead_pair": "no_flag",
+   "raw": "no_flag"
+  },
+  "ll_by_start": {
+   "mle_stage": -34334.82149774642,
+   "warm": -34334.82153775831
+  },
+  "ll_new": -34334.82149774642,
+  "ll_ref": -34334.85600710467,
+  "n_tied_top": 1,
+  "provenance": {
+   "calibrator": "profile_engine",
+   "config": {
+    "exceptions": "raise",
+    "grid": {
+     "policy": "jax2-1.0.1",
+     "version": 1
+    },
+    "ll_source": "memo",
+    "name": "J",
+    "numerics": "v1",
+    "order": null,
+    "stages": {
+     "bisect": true,
+     "inner_polish": true,
+     "recentre": true,
+     "refit": true,
+     "widen": true
+    }
+   },
+   "configuration": "J",
+   "cpu": "x86_64",
+   "host": "cn651.wexac.weizmann.ac.il",
+   "library": null,
+   "machine": "x86_64",
+   "refits": "profile_engine's MLE stage (walker.mle_stage) and the walker's L-BFGS-B warm start, each on the reduced cohort's own grid by the same policy",
+   "terms": "the engine at numerics v1 on the 'jax2-1.0.1' grid policy",
+   "version": "1.0.0"
+  },
+  "ratios": {
+   "epsilon": {
+    "log": 0.04078455460719299,
+    "ratio": 1.0416276674872944
+   },
+   "eta": {
+    "log": 0.03327125585578372,
+    "ratio": 1.033830933904951
+   },
+   "eta_over_eps": {
+    "log": -0.00751329875140927,
+    "ratio": 0.992514855523038
+   },
+   "rbar_over_eta": {
+    "log": 0.004110641992784991,
+    "ratio": 1.0041191022699996
+   }
+  },
+  "reason": null,
+  "refit": {
+   "cpu_s": 169.65546288800033,
+   "exc_counts": {},
+   "loglik_stage": -34334.82149774642,
+   "reason": null,
+   "start": "mle_stage",
+   "status": "ok",
+   "theta": {
+    "beta": 1.2227858678802388,
+    "epsilon": 0.0372734966650068,
+    "eta": 0.012265043754503336,
+    "kappa": 0.005243511385253538
+   },
+   "z": {
+    "beta": 0.20113175378771087,
+    "epsilon": -3.2894727500633123,
+    "eta": -4.401002033850136,
+    "kappa": -5.250763893384164
+   }
+  },
+  "refits": {
+   "mle_stage": {
+    "cpu_s": 169.65546288800033,
+    "exc_counts": {},
+    "loglik_stage": -34334.82149774642,
+    "reason": null,
+    "status": "ok",
+    "theta": {
+     "beta": 1.2227858678802388,
+     "epsilon": 0.0372734966650068,
+     "eta": 0.012265043754503336,
+     "kappa": 0.005243511385253538
+    },
+    "z": {
+     "beta": 0.20113175378771087,
+     "epsilon": -3.2894727500633123,
+     "eta": -4.401002033850136,
+     "kappa": -5.250763893384164
+    }
+   },
+   "warm": {
+    "cpu_s": 49.50658266100072,
+    "exc_counts": {},
+    "loglik_stage": -34334.821537769574,
+    "n_grad": 45,
+    "plateau": false,
+    "reason": null,
+    "status": "ok",
+    "theta": {
+     "beta": 1.223670904024004,
+     "epsilon": 0.03725563591406701,
+     "eta": 0.012264719859917707,
+     "kappa": 0.00554024678760447
+    },
+    "z": {
+     "beta": 0.20185527867687958,
+     "epsilon": -3.289952045894718,
+     "eta": -4.401028442142588,
+     "kappa": -5.195716232716109
+    }
+   }
+  },
+  "rule": {
+   "delta_total_nats": 1.92,
+   "fail_nats": 0.1,
+   "provisional": false,
+   "quantities": "all4",
+   "ratio": 1.5,
+   "refit": "mle_stage_and_warm_start"
+  },
+  "share": {
+   "age": 125.0,
+   "event": 1,
+   "row": 10000,
+   "share": 0.00033759680331640386,
+   "term": -11.595252201497127
+  },
+  "version": "1.0.0",
+  "z_source": "estimate.theta_z"
+ },
+ "leverage_cpu_s": 306.35841688399887,
+ "ll_hat": -34346.45141064851,
+ "ll_hat_program": "f",
+ "ll_truth": {
+  "configuration": {
+   "exceptions": "raise",
+   "grid": {
+    "policy": "jax2-1.0.1",
+    "version": 1
+   },
+   "ll_source": "memo",
+   "name": "J",
+   "numerics": "v1",
+   "order": null,
+   "stages": {
+    "bisect": true,
+    "inner_polish": true,
+    "recentre": true,
+    "refit": true,
+    "widen": true
+   }
+  },
+  "cpu_s": 16.639426760999413,
+  "in_box": true,
+  "loglik": -34348.05548443801,
+  "program": "f",
+  "theta": {
+   "beta": 1.3043213867190053,
+   "epsilon": 0.03981071705534969,
+   "eta": 0.012852710802513666,
+   "kappa": 0.01
+  },
+  "z": [
+   -4.354200532495231,
+   0.26568289534546685,
+   -3.223619130191665,
+   -4.605170185988091
+  ]
+ },
+ "ll_truth_cpu_s": 16.6402960000014,
+ "lsf_index": "6",
+ "lsf_jobid": "118103",
+ "n": 10000,
+ "phase": "pilot",
+ "recentring": {
+  "best": {
+   "ll": -34346.446733624914,
+   "program": "vg",
+   "row": 14850,
+   "z": [
+    -4.432892608943659,
+    0.15460001338356724,
+    -3.3214011907647456,
+    -6.897804948128969
+   ]
+  },
+  "enabled": true,
+  "gap_after": 0.004677023593103513,
+  "gap_before": 0.004677023593103513,
+  "ll_after": -34346.45141064851,
+  "ll_before": -34346.45141064851,
+  "ll_before_program": "f",
+  "moved": false,
+  "polish": null,
+  "polish_gain": null,
+  "threshold_nats": 0.01,
+  "z_after": [
+   -4.43427328970592,
+   0.16506208955671187,
+   -3.3302573046705053,
+   -5.194904057055272
+  ],
+  "z_before": [
+   -4.43427328970592,
+   0.16506208955671187,
+   -3.3302573046705053,
+   -5.194904057055272
+  ]
+ },
+ "role": null,
+ "sraging_file": "/home/labs/alon/navehr/sraging_006b/4406d01/pilot/repo/src/sraging/__init__.py",
+ "sraging_from_deploy": true,
+ "stages": {
+  "bisect": 0,
+  "inner_polish": 0,
+  "recentred": false,
+  "refit_fired": false,
+  "refit_rounds": 0,
+  "widen": 0
+ },
+ "status": "ok",
+ "theta_hat": {
+  "beta": 1.1794663489807145,
+  "epsilon": 0.03578389651930156,
+  "eta": 0.011863684237205236,
+  "kappa": 0.005544748268949742
+ },
+ "truth": {
+  "beta": 1.3043213867190053,
+  "epsilon": 0.03981071705534969,
+  "eta": 0.012852710802513666,
+  "kappa": 0.01
+ }
+}

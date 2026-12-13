@@ -1,0 +1,282 @@
+{
+ "phase": "plants",
+ "written_at": "2026-12-10T12:52:44Z",
+ "repo_head": "4a9fc3627d7dd68888f68467f9b847571ecf3914",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_008.toml": "579be45ff247478994df6eefb83703a3c9d6eef2"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 0.11932492256164551,
+ "cpu_s": 0.03167300000000001,
+ "status": "pass",
+ "not_ok": [],
+ "code": [],
+ "n_plants": 15,
+ "n_protocol": 3,
+ "tau_dex": 0.001,
+ "tau_loglik": 0.0001,
+ "tau_record": {
+  "path": "tests/acceptance/results/tau_008.json",
+  "sha256": "a9072f908455790d823f4e2a9b82334664f5c85d7ac18ea8bc6a8352db7c9316"
+ },
+ "reference": {
+  "path": "examples/results/itp_c2016_het3_control_female_ref_nocomb.json",
+  "sha256": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833"
+ },
+ "v033": {
+  "path": "examples/results/itp_c2016_het3_control_female.json",
+  "sha256": "46d050233b1f5e5b167197c4262805a6edfeccefba9a56c51877d43d42b80df7"
+ },
+ "hosts": {
+  "epyc9634": {
+   "path": "tests/acceptance/results/gate_008/tau/epyc9634.json",
+   "sha256": "6a5f86044e65a3c678909ffbf67d1411bd4c9492b999134f7780aaf4173561e9"
+  },
+  "epyc7702": {
+   "path": "tests/acceptance/results/gate_008/tau/epyc7702.json",
+   "sha256": "a20733c217b6eff6be196a605288f1b13e40bc31fe0935a54a38411fd3b45894"
+  }
+ },
+ "plants": [
+  {
+   "id": "P-a",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "epsilon.hi",
+    "loglik"
+   ],
+   "ok": true,
+   "change": "eta and epsilon ends and the log-likelihood replaced by the stored v033 values",
+   "expected_fields": [
+    "epsilon.hi",
+    "loglik"
+   ]
+  },
+  {
+   "id": "P-a\u2032",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "eta.hi.box_limited",
+    "beta.hi.box_limited",
+    "leverage.label",
+    "epsilon.hi",
+    "loglik"
+   ],
+   "ok": true,
+   "change": "the stored v033 result, calibrator set to the reference's",
+   "expected_fields": [
+    "eta.hi.box_limited",
+    "beta.hi.box_limited",
+    "leverage.label",
+    "epsilon.hi",
+    "loglik"
+   ]
+  },
+  {
+   "id": "P-b",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "n",
+    "n_censored"
+   ],
+   "ok": true,
+   "change": "one censored row dropped",
+   "expected_fields": [
+    "n",
+    "n_censored"
+   ]
+  },
+  {
+   "id": "P-c",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "delta"
+   ],
+   "ok": true,
+   "change": "delta x 7 (1 -> 7)",
+   "expected_fields": [
+    "delta"
+   ]
+  },
+  {
+   "id": "P-d",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "epsilon.shape"
+   ],
+   "ok": true,
+   "change": "epsilon's shape closed -> upper_bound",
+   "expected_fields": [
+    "epsilon.shape"
+   ]
+  },
+  {
+   "id": "P-e",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "warnings"
+   ],
+   "ok": true,
+   "change": "a warning added (BASIN_GAIN)",
+   "expected_fields": [
+    "warnings"
+   ]
+  },
+  {
+   "id": "P-f",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "libraries.jax"
+   ],
+   "ok": true,
+   "change": "jax 0.11.1 -> 0.11.0",
+   "expected_fields": [
+    "libraries.jax"
+   ]
+  },
+  {
+   "id": "P-h",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "epsilon.lo"
+   ],
+   "ok": true,
+   "change": "epsilon's lower end moved by 2 tau",
+   "expected_fields": [
+    "epsilon.lo"
+   ]
+  },
+  {
+   "id": "P-i",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "loglik"
+   ],
+   "ok": true,
+   "change": "the log-likelihood moved by 2 tau_loglik",
+   "expected_fields": [
+    "loglik"
+   ]
+  },
+  {
+   "id": "P-k",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "eta.hi.edge",
+    "beta.hi.edge"
+   ],
+   "ok": true,
+   "change": "the box edge kappa<=300 -> kappa<=3000 on each end carrying it",
+   "expected_fields": [
+    "eta.hi.edge",
+    "beta.hi.edge"
+   ]
+  },
+  {
+   "id": "self",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "fields": [],
+   "ok": true,
+   "change": "the reference against itself",
+   "expected_fields": []
+  },
+  {
+   "id": "hosts:epyc9634",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "fields": [],
+   "ok": true,
+   "change": "the P1 fit on epyc9634",
+   "expected_fields": []
+  },
+  {
+   "id": "hosts:epyc7702",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "fields": [],
+   "ok": true,
+   "change": "the P1 fit on epyc7702",
+   "expected_fields": []
+  },
+  {
+   "id": "P-g",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "fields": [],
+   "ok": true,
+   "change": "eta's box-limited upper end moved by 0.5 dex",
+   "expected_fields": []
+  },
+  {
+   "id": "P-j",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "fields": [],
+   "ok": true,
+   "change": "epsilon's lower end moved by tau/2 and the log-likelihood by tau_loglik/2",
+   "expected_fields": []
+  }
+ ],
+ "protocol": [
+  {
+   "id": "Q2 shift",
+   "change": "deaths moved by delta 1.0: equal counts, another fingerprint",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "fields": [
+    "data_sha256"
+   ],
+   "ok": true
+  },
+  {
+   "id": "weeks vs days",
+   "change": "the same fit written in weeks, equal fingerprints",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "fields": [],
+   "ok": true
+  },
+  {
+   "id": "input units",
+   "change": "the tester's time unit is 'input units'",
+   "expected": "refused",
+   "verdict": "refused",
+   "fields": [],
+   "ok": true
+  }
+ ],
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3"
+ },
+ "cap": {
+  "cap_cpu_h": 3.5,
+  "cpu_spent_h": 2.439722222222226e-06,
+  "capped": false,
+  "where": "mac",
+  "cell": "B"
+ }
+}

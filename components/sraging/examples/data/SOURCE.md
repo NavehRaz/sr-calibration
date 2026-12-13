@@ -34,7 +34,8 @@ No single site × sex × year control group reaches 200 mice (the largest has 12
 one cohort year and one sex are pooled, under a rule set before the fit was started: pool only if the sites'
 survival does not differ (log-rank p ≥ 0.05) and the pooled hazard rises without a dip. It did:
 log-rank p = 0.50, and the death rate rises in every 100-day window from day 500 to day 1,300
-([`review/itp_selection.md`](../../specs/001-reference-fit/review/itp_selection.md)). Females, because
+(spec 001's selection review, `specs/001-reference-fit/review/itp_selection.md` in the development repository;
+it is not part of the release). Females, because
 male controls have early deaths "probably related to mouse urinary syndrome" (Miller et al. 2014, Aging Cell,
 doi:10.1111/acel.12170).
 

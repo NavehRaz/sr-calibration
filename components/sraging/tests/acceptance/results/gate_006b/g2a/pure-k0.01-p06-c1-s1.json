@@ -1,0 +1,187 @@
+{
+ "cell": "g2a",
+ "cohort_id": "pure-k0.01-p06-c1-s1",
+ "configuration": {
+  "exceptions": "swallow",
+  "grid": {
+   "policy": "v033",
+   "version": 1
+  },
+  "ll_source": "scipy",
+  "name": "v033@v1",
+  "numerics": "v1",
+  "order": [
+   "eta",
+   "beta",
+   "epsilon",
+   "kappa"
+  ],
+  "stages": {
+   "bisect": false,
+   "inner_polish": false,
+   "recentre": false,
+   "refit": false,
+   "widen": false
+  }
+ },
+ "cpu_model": "AMD EPYC 9754 128-Core Processor",
+ "cpu_s": 343.69362099999995,
+ "element_cpu_s": 346.468325,
+ "fit_cpu_s": 327.71745807,
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "host": "cn810.wexac.weizmann.ac.il",
+ "lsf_index": "6",
+ "lsf_jobid": "100449",
+ "n": 10000,
+ "role": "quick",
+ "side": {
+  "claims": {
+   "beta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": "0x1.6d59ec3f92ef3p-7",
+    "shape": "upper_bound",
+    "upper": "0x1.3cb1507dd1304p+5"
+   },
+   "epsilon": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.125c3cd1fa1f0p-14",
+    "n_components": 1,
+    "point": "0x1.5eaebe193c293p-13",
+    "shape": "closed",
+    "upper": "0x1.2ee161ccfef8bp-10"
+   },
+   "eta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.94377bde5dfc3p-13",
+    "n_components": 1,
+    "point": "0x1.87a4194fcb616p-12",
+    "shape": "closed",
+    "upper": "0x1.992ce12f29fbcp-10"
+   },
+   "kappa": {
+    "level": "0x1.e666666666666p-1",
+    "lower": null,
+    "n_components": 1,
+    "point": null,
+    "shape": "none",
+    "upper": null
+   }
+  },
+  "counters": {
+   "n_alt_start": 0,
+   "n_eval": 835,
+   "n_f": 835,
+   "n_f_calls": 1039,
+   "n_fallback": 16,
+   "n_fallback_improved": 0,
+   "n_g": 5949,
+   "n_g_calls": 7513,
+   "n_grad": 5949,
+   "n_polish": 33,
+   "n_polish_extend": 0,
+   "n_polish_improved": 3,
+   "n_polish_moved": 1,
+   "n_restart": 53,
+   "n_restart_deferred": 2,
+   "n_restart_plateau": 10,
+   "n_restart_skipped": 3,
+   "n_restart_won": 10,
+   "p1_rejections": 26
+  },
+  "grid": {
+   "beta": {
+    "down": "box_edge",
+    "gain_nats": "0x1.7a6be15c00000p-6",
+    "n_nodes": 26,
+    "n_repaired": 1,
+    "n_violations": 1,
+    "new_centre": "0x1.97fdb46c23db6p-5",
+    "old_centre": "0x1.6d59ec3f92ef3p-7",
+    "recentred": true,
+    "up": "dev_stop"
+   },
+   "epsilon": {
+    "down": "dev_stop",
+    "n_nodes": 18,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "eta": {
+    "down": "dev_stop",
+    "n_nodes": 20,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "kappa": {
+    "down": "box_edge",
+    "gain_nats": "0x1.1fe9d9d900000p-6",
+    "n_nodes": 8,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "new_centre": "0x1.b87041f329adap-4",
+    "old_centre": "0x1.19e171e34ddfap-10",
+    "recentred": true,
+    "up": "box_edge"
+   }
+  },
+  "loglik": "-0x1.ec88a87d01550p+14",
+  "status": "ok",
+  "theta_hat": {
+   "beta": "0x1.6d59ec3f92ef3p-7",
+   "epsilon": "0x1.5eaebe193c293p-13",
+   "eta": "0x1.87a4194fcb616p-12",
+   "kappa": "0x1.19e171e34ddfap-10"
+  },
+  "view": "g1-side/1"
+ },
+ "sraging_file": "/home/labs/alon/navehr/sraging_006b/1c27b62/g2a/repo/src/sraging/__init__.py",
+ "sraging_from_deploy": true,
+ "status": "ok",
+ "walk": {
+  "archive_points": 6784,
+  "configuration": {
+   "exceptions": "swallow",
+   "grid": {
+    "policy": "v033",
+    "version": 1
+   },
+   "ll_source": "scipy",
+   "name": "v033@v1",
+   "numerics": "v1",
+   "order": [
+    "eta",
+    "beta",
+    "epsilon",
+    "kappa"
+   ],
+   "stages": {
+    "bisect": false,
+    "inner_polish": false,
+    "recentre": false,
+    "refit": false,
+    "widen": false
+   }
+  },
+  "gap_nats": 0.023097009732737206,
+  "ll_best": -31522.141442347274,
+  "loglik": -31522.164539357007,
+  "loglik_program": "scipy",
+  "refit": {
+   "enabled": false,
+   "fired": false
+  },
+  "stale": "minor",
+  "z_hat": [
+   -7.892597978687346,
+   -4.496348458372311,
+   -8.696209284621863,
+   -6.8351655168152625
+  ]
+ }
+}

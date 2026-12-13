@@ -1,0 +1,192 @@
+{
+ "phase": "f0",
+ "written_at": "2026-12-10T14:02:26Z",
+ "repo_head": "ceddac4d01042ba3a01f8ff5ef66f4d573c0342a",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_008.toml": "ca9a58dcb1e9579015847638d1666a072f5c5f63"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 74.65191221237183,
+ "cpu_s": 0.6340450000000001,
+ "status": "pass",
+ "closure": {
+  "n": 70,
+  "same_files": true,
+  "changed": [
+   "src/sraging/__init__.py"
+  ],
+  "unlisted": []
+ },
+ "groups": {
+  "foundations": {
+   "tests": 24,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 24,
+   "returncode": 0,
+   "summary": "24 passed in 3.62s",
+   "wall_s": 5.5,
+   "paths": [
+    "tests/unit/test_version_008.py",
+    "tests/unit/test_fingerprint.py",
+    "tests/unit/test_cli_cost_line.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "check": {
+   "tests": 158,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 158,
+   "returncode": 0,
+   "summary": "158 passed in 0.79s",
+   "wall_s": 1.3,
+   "paths": [
+    "tests/unit/test_check.py",
+    "tests/unit/test_check_plants.py",
+    "tests/unit/test_cli_check.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "report": {
+   "tests": 58,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 58,
+   "returncode": 0,
+   "summary": "58 passed in 12.32s",
+   "wall_s": 14.0,
+   "paths": [
+    "tests/unit/test_report_content.py",
+    "tests/unit/test_report_render.py",
+    "tests/unit/test_report_verify.py",
+    "tests/unit/test_cli_report.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "exit_tools": {
+   "tests": 72,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 72,
+   "returncode": 0,
+   "summary": "72 passed in 4.02s",
+   "wall_s": 5.1,
+   "paths": [
+    "tests/unit/test_labsheet_008.py",
+    "tests/unit/test_reading_key_008.py",
+    "tests/unit/test_sessions_008.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "compare": {
+   "tests": 26,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 26,
+   "returncode": 0,
+   "summary": "26 passed in 1.21s",
+   "wall_s": 1.8,
+   "paths": [
+    "tests/unit/test_cli_compare.py",
+    "tests/unit/test_gate_008.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "release": {
+   "tests": 32,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 32,
+   "returncode": 0,
+   "summary": "32 passed in 12.33s",
+   "wall_s": 13.1,
+   "paths": [
+    "tests/unit/test_release_008.py",
+    "tests/unit/test_readme.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "docs": {
+   "tests": 15,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 15,
+   "returncode": 0,
+   "summary": "15 passed in 19.68s",
+   "wall_s": 21.1,
+   "paths": [
+    "tests/unit/test_docs_008.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "harness": {
+   "tests": 38,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 38,
+   "returncode": 0,
+   "summary": "38 passed in 2.47s",
+   "wall_s": 3.1,
+   "paths": [
+    "tests/unit/test_ledger_008.py",
+    "tests/unit/test_acceptance_008.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  },
+  "closure_and_bound": {
+   "tests": 35,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 35,
+   "returncode": 0,
+   "summary": "35 passed in 7.14s",
+   "wall_s": 7.6,
+   "paths": [
+    "tests/acceptance/test_results_008.py"
+   ],
+   "skipped_list": [],
+   "failed_list": []
+  }
+ },
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4"
+ },
+ "cap": {
+  "cap_cpu_h": 3.5,
+  "cpu_spent_h": 0.018555168055555554,
+  "capped": false,
+  "where": "mac",
+  "cell": "B"
+ }
+}

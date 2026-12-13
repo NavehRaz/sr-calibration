@@ -1,0 +1,37 @@
+sraging
+Copyright (c) 2026, Naveh Raz, Avi Mayo and Uri Alon
+Released under the BSD 3-Clause License (the LICENSE file at the root of the sr-calibration release that ships
+sraging as components/sraging/).
+
+This notice records the origin and the terms of files in this tree that come from earlier projects or from public
+data. None of them is imported by the sraging library itself.
+
+1. Oracle snapshots: tests/oracle/
+
+   Byte-for-byte snapshots of earlier lab code, used only by the tests, which run each oracle side by side with
+   sraging's port in the same process to check that the port reproduces it. They are never edited (tests/oracle/
+   README.md). The snapshots carry no licence file of their own. They are distributed as part of this release, under
+   its BSD 3-Clause License, by their author, Naveh Raz. Their origins and the notices of their source repositories
+   are:
+
+   - tests/oracle/v033/SRtools_kappa/ and tests/oracle/fp_piecewise_cb191f5/SRtools_kappa/
+     SRtools_kappa (SRK), by Naveh Raz. The source repository is MIT-licensed, Copyright (c) 2026 Naveh Raz.
+   - tests/oracle/v033/sr_calibration_tester/ and tests/oracle/tester_f94ec2b/srbench/
+     sr_calibration_tester (srbench), by Naveh Raz. The source repository has no licence file.
+   - tests/oracle/jax2_3bc5775/mle_profile_jax2/ and tests/oracle/jax2_6884fc8/mle_profile_jax2/
+     The calibrator mle_profile_jax2 from sr_calibration_tester_jax2, by Naveh Raz. The source repository has no
+     licence file. tests/data/jax2_101_SWITCHES.tsv is that calibrator's switch table from the same tree.
+
+2. Legacy presets: src/sraging/data/presets_legacy/
+
+   Byte copies of SRK's Preset_values tables (fitted SR parameters for human life tables, VetCompass dogs and other
+   cohorts), from the SRK snapshot above (MANIFEST.json there lists each file's sha256 and snapshot path). SRK is
+   MIT-licensed, Copyright (c) 2026 Naveh Raz. The terms of the datasets the presets were fitted to are not recorded.
+
+3. Public data
+
+   - examples/data/: ITP C2016 control females from the Mouse Phenome Database (MPD). MPD's terms of use (a waiver
+     of copyright with a citation requirement) are quoted in examples/data/LICENSE; cite as in
+     examples/data/CITATION; derivation in examples/data/SOURCE.md.
+   - tests/data/itp_plus_age0.csv: the same cohort plus one planted age-0 row, on MPD's terms
+     (tests/data/SOURCE.md).

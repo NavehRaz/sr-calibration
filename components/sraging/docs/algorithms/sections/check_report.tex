@@ -1,0 +1,458 @@
+% Section for specs/008-interface-release (T075; FR-003 to FR-009; research R5 to R9; contracts/check.md and
+% contracts/report.md; constitution XII, SC-009). Paths are relative to src/sraging/ unless they start with tools/,
+% tests/, examples/ or specs/. Every measured number carries a verify marker against a committed record: P1's
+% tests/acceptance/results/tau_008.json and its host fits in tests/acceptance/results/gate_008/tau/, P2's refs_008.json,
+% P3's plants_008.json, and the stored results in examples/results/ (the tau sidecar among them).
+% \idv placed just before a marker prints the marker's text in typewriter with "_" as a plain character, for identifiers
+% such as n_censored; the marker itself is unchanged, so the checker reads it as any other.
+\makeatletter
+\newcommand{\idv}{\begingroup\ttfamily\catcode`\_=12\relax\chk@idv}
+\def\chk@idv\verify#1#2#3#4{#4\endgroup}
+\makeatother
+
+\section{Check and report (\texttt{sraging.check}, \texttt{sraging.report})}\label{sec:chk}
+
+\subsection{What they are}\label{sec:chk-intro}
+
+\texttt{sraging check MINE.json REFERENCE.json} compares two stored FitResults and prints PASS or FAIL
+\src{check.py:check, main}. It answers one of two questions. In \emph{install mode} (the default) it asks: does my
+install compute what the reference computes, from the same data and the same command? In \emph{protocol mode}
+(\code{--protocol}) it asks: did I prepare and fit my data as the author did? The function is internal (FR-012); the
+CLI is the interface. The command prints the verdict line, one line per difference, and the lists of what it compared
+and what it did not. \texttt{-{}-json OUT} also writes the check result (schema \code{sraging.check/1}). Exit codes: 0
+PASS, 1 FAIL, 2 a usage error about $\tau$'s source, 4 refused by name, 5 any other failure.
+
+\texttt{sraging report RESULT.json -{}-csv DATA.csv} writes one HTML file and a numbers file from a stored result and its
+data, then verifies them \src{report/__init__.py:write_report, verify}. It never refits. \texttt{-{}-verify DIR} runs the
+verify step on a report already written and writes nothing.
+
+Both read box-limited ends with one function, \code{check.box_flags} (\S\ref{sec:chk-box}). So \code{check}, the
+report, the reading key of the usability sessions (\code{tools/reading_key_008.py}) and P1's choice of ends
+(\code{tools/acceptance_008.py:data_determined_ends}) agree by construction.
+
+\subsection{The box-limited reading}\label{sec:chk-box}
+
+An end of a claim is \emph{box-limited} when the prior box, not the data, sets it. \code{box_flags(claim)} returns, for
+the lower and the upper end, whether it is box-limited and the box edge that sets it \src{check.py:box_flags}:
+\begin{enumerate}[nosep]
+  \item If \code{label_info} is filled, only it is read. \texttt{kind == "box\_limited"} marks one end: the lower end if
+    \code{side} is \code{"lower"}, otherwise the upper end. The edge is \code{label_info.edge}, or ``unknown edge''.
+    Any other kind marks no end.
+  \item If \code{label_info} is empty or null ([T-ENGINE-LABELINFO]), the label text is read. The claim has a
+    box-limited end when the text contains ``box-limited'', ``set by the box'' or ``set by the kappa box''. That end is
+    the lower end when the text contains ``lower end set by the'' or ``lower end is set by the'', and the upper end
+    otherwise. The edge is read from \code{NAME<=N} or \texttt{NAME\_max = N} in the text and written as \code{NAME<=N};
+    otherwise it is ``unknown edge''.
+\end{enumerate}
+So a closed shape alone does not mean two data-determined ends. The public example's install-check reference shows it.
+Its $\eta$ is \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.eta.shape}{}{closed},
+and its upper end is box-limited at
+\idv\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.eta.label_info.edge}{}{kappa<=300}
+(\code{label_info.kind} is
+\idv\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.eta.label_info.kind}{}{box_limited}).
+$\beta$ is \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.beta.shape}{}{closed} with
+the same box-limited upper end. Its lower end,
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.beta.lower}{.3g}{0.0106} per day, is
+set by the data. $\kappa$'s shape is
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.kappa.shape}{}{none}.
+
+The FR-005 test reads the stored G3 row \code{pure-k0.0316-p01-c1-s1}
+(\code{tests/acceptance/results/gate_006b/g3/}). Its $\beta$ has an empty \code{label_info} and the label text ``its
+upper end is set by the kappa box (kappa\_max = 300)''. \code{box_flags} marks the upper end, at \code{kappa<=300}
+\src{tests/unit/test_check.py:test_the_fr005_row_marks_betas_upper_end}.
+
+The report words each claim with these flags \src{report/content.py:_wording, _shape_reading, _open_side}. A closed
+claim whose upper end the box set prints as ``$\ge$ LO (upper end set by the box, EDGE)''. One whose lower end the box
+set prints as ``$\le$ HI (lower end set by the box, EDGE)''. One with both prints as ``not determined by the data
+inside the prior box''. The shape column then reads ``lower end only (upper end set by the box)'', or its mirror, or
+``both ends set by the box''. The value at $\hat\theta$ of a claim open on one side reads ``not a value to quote: open
+above'' (or below).
+
+\subsection{\texorpdfstring{\texttt{check}}{check} in install mode}\label{sec:chk-install}
+
+\paragraph{Refusals first.} In both modes, before anything is compared, a file is refused by name
+(\code{UnsupportedOptionError}, exit 4) if it is a ComparisonResult; if its schema is not one of the FitResult schemas
+\code{result.READABLE}; if its cohort has \code{data_sha256} without \code{data_unit}, or the reverse; or if it has a
+claim quantity other than $\eta$, $\beta$, $\eps$, $\kappa$ and the six combinations \src{check.py:_refuse}.
+
+\paragraph{The categorical layer.} Each field below must be equal. Any difference is a FAIL in layer
+\code{categorical} \src{check.py:_install, _claims_layer, _checks_warnings_leverage}.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{11.2cm}@{}}
+\toprule
+Field & Read from \\
+\midrule
+\endhead
+\code{schema}, \code{status} & \code{schema}, \code{status} \\
+\code{calibrator} & \code{provenance.calibrator}, as name@version \\
+\code{runtime.x64} & \code{provenance.runtime.x64} \\
+\code{n}, \code{n_deaths}, \code{n_censored} & \code{cohort} \\
+\code{delta} & \code{cohort.delta}, or ``continuous'' when \code{cohort.continuous} \\
+\code{window} & \code{cohort.window} when the key is present; else \code{diagnostics.window.window_given}; else none \\
+\code{time_unit} & \code{theta_hat.time_unit} \\
+\code{combinations} & ``MODE (order SOURCE)'' when \code{combinations.on}; else ``not run'' \\
+\code{claims} & the sorted set of claim keys \\
+\code{Q.shape} & each claim present in both results \\
+\code{Q.lo.box_limited}, \code{Q.hi.box_limited} & \code{box_flags}, each end of each claim present in both \\
+\code{Q.lo.edge}, \code{Q.hi.edge} & the edge, compared when both results flag that end \\
+\code{checks.CODE.ran}, \code{checks.CODE.fired} & \code{checks[*]}; a check present in one result only is a
+  difference \\
+\code{warnings} & the sorted set of \code{warnings[*].code} \\
+\code{leverage.label} & \code{diagnostics.leverage.label}, or ``not run'' \\
+\code{libraries.numpy}, \code{.scipy}, \code{.jax}, \code{.jaxlib} & \code{provenance.libraries}, exactly \\
+\code{libraries.python} & \code{provenance.libraries.python} at major.minor; the full version is reported as
+  \code{python.patch} \\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{The numeric layer.} For $\eta$, $\eps$ and each combination present in both results, each end goes through
+these tests in order \src{check.py:_claims_layer}:
+\begin{enumerate}[nosep]
+  \item the shapes differ: the end is not compared (the shape difference is already a FAIL);
+  \item the end's box flags differ: not compared (already a FAIL);
+  \item the reference flags the end box-limited: not compared, listed as ``box-limited, EDGE'';
+  \item the end is absent in both: listed as ``no lower end'' (or upper);
+  \item the end is present in one result only: a categorical difference, never a numeric skip;
+  \item otherwise it is compared, and the check fails unless both values are finite and positive and
+    $|\log_{10}(x_\text{mine}/x_\text{ref})|\le\tau$.
+\end{enumerate}
+The maximised log-likelihood fails unless both values are finite and $|\hat\ell_\text{mine}-\hat\ell_\text{ref}|\le
+\tau_\ell$.
+
+\paragraph{Never compared.} Raw $\beta$ and $\kappa$, all their ends and points: each is a representative point on a
+flat ridge (X). $\hat\theta$ and every claim's point (X). Box-limited ends: only their flag and edge are compared. When
+neither result ran combinations, the combinations are listed as not run. The PASS line names each of these with its
+reason \src{check.py:_raw_and_points, _pass_line}.
+
+\paragraph{The output.} The differences are sorted by layer: preparation, categorical, numeric. A FAIL line reads
+``FAIL (MODE): K difference(s): LAYER FIELD (mine X, reference Y, dex D)'', the dex only for a numeric end. A PASS line
+names the tolerance and its source, what was compared and what was not. The install-check reference checked against
+itself, with its sidecar, gives a line that begins ``PASS (install, tau
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{tau_dex}{g}{0.001} dex and
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{tau_loglik}{g}{0.0001} nats from the
+reference's sidecar)''. The line then names $\eta$'s lower end and both ends of $\eps$ as within $\tau$, and the
+log-likelihood as within $\tau_\ell$. It lists as not compared $\eta$'s upper end (box-limited, \code{kappa<=300}),
+$\beta$, $\kappa$, the points and the combinations (not run), and it reports the Python patch.
+
+\subsection{\texorpdfstring{$\tau$}{tau} and its sidecar}\label{sec:chk-tau}
+
+\paragraph{Where $\tau$ comes from.} Install mode needs two tolerances: $\tau$ in dex on the data-determined ends, and
+$\tau_\ell$ in nats on the log-likelihood. \code{tau_source} takes exactly one source per call
+\src{check.py:tau_source, tau_sidecar_path}:
+\begin{enumerate}[nosep]
+  \item The sidecar \code{STEM.tau.json} beside the reference file, where \code{STEM.json} is the reference's name. It
+    must have schema \code{sraging.tau/1}; an unreadable sidecar, or one of another schema, is refused (exit 4). It is
+    used only if its \code{reference_sha256} equals the sha256 of the reference file's bytes. A sidecar that does not
+    match is ignored.
+  \item Otherwise \texttt{-{}-tau DEX} and \texttt{-{}-tau-loglik NATS}, both finite and $\ge0$.
+\end{enumerate}
+Half of the pair, or the pair given beside a matching sidecar, is a usage error (exit 2). No source at all is refused
+by name (exit 4), with the reason no sidecar was used. \code{check.py} holds no $\tau$ (R7): $\tau$ is
+cohort-specific, so it is kept beside the one reference it was measured on.
+
+\paragraph{The sidecar that ships.} \code{tools/release_008.py:tau_sidecar} writes
+\code{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json} from the frozen \code{[exit]} rules and the
+P1 record (\code{write_tau_sidecar}). It refuses unless \code{[exit]} is frozen, \code{tau_008.json} is an accepted pass
+whose $\tau$ and $\tau_\ell$ equal \code{[exit.tau]}'s, and the reference's sha256 is the one \code{[exit.references]}
+pins and P1 measured against. The sidecar holds $\tau$~=~%
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{tau_dex}{g}{0.001} dex, $\tau_\ell$~=~%
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{tau_loglik}{g}{0.0001} nats, the spreads
+$d$ and $d_\ell$, the hosts, the rule, the record's path, and \code{reference_sha256}, which begins
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{reference_sha256}{.12}{916698499992}.
+P2 recorded the same for the reference it fitted with
+\idv\verify{tests/acceptance/results/refs_008.json}{runs.nocomb.calibrator}{}{profile_jax2@1.0.1} at
+\verify{tests/acceptance/results/refs_008.json}{candidate.tag}{}{v0.2.0rc2}'s commit
+\verify{tests/acceptance/results/refs_008.json}{candidate.commit}{.7}{73896a1}
+(\verify{tests/acceptance/results/refs_008.json}{references.nocomb.sha256}{.12}{916698499992}), and so did P1 for its
+Mac fit (\verify{tests/acceptance/results/tau_008.json}{mac.sha256}{.12}{916698499992}); \code{tau_sidecar} compares the
+full sha256.
+
+\paragraph{How P1 measured it.} The public example was fitted with the install-check command
+(\code{--no-combinations}, \code{profile_jax2} 1.0.1, $\delta$ = 1 day) on three hosts
+\src{tools/acceptance_008.py:phase_tau, tau_compute}. They are the Mac
+(\verify{tests/acceptance/results/tau_008.json}{mac.host}{}{Apple M5 Pro}; its fit is the reference) and two WEXAC
+nodes, an \verify{tests/acceptance/results/tau_008.json}{wexac.epyc9634.cpu_model}{}{AMD EPYC 9634 84-Core Processor}
+and an \verify{tests/acceptance/results/tau_008.json}{wexac.epyc7702.cpu_model}{}{AMD EPYC 7702 64-Core Processor},
+each with the pinned environment checked on the node (Python
+\verify{tests/acceptance/results/tau_008.json}{wexac.epyc9634.env.python}{}{3.14.6} and
+\verify{tests/acceptance/results/tau_008.json}{wexac.epyc7702.env.python}{}{3.14.6}). The ends compared are those
+\code{box_flags} finds data-determined on every host, of $\eta$, $\eps$ and each combination: here $\eta$'s lower end
+and both ends of $\eps$. Then
+\begin{equation}\label{eq:chk-tau}
+\begin{gathered}
+  d=\max_{a,b,\;\text{ends}}\big|\log_{10}(x_a/x_b)\big|,\qquad d_\ell=\max_{a,b}|\hat\ell_a-\hat\ell_b|,\\
+  \tau=\max(10^{-3},5d),\qquad \tau_\ell=\max(10^{-4},5d_\ell),
+\end{gathered}
+\end{equation}
+over the pairs of hosts $a,b$. The reference condition is that every categorical field is equal between every pair of
+hosts (\code{check}'s categorical layer) and $\tau\le0.03$ dex. P1 (\code{tau_008.json}, at
+\verify{tests/acceptance/results/tau_008.json}{repo_head}{.7}{bb0a191}, status
+\verify{tests/acceptance/results/tau_008.json}{status}{}{pass}) measured $d$~=~%
+\verify{tests/acceptance/results/tau_008.json}{d_dex}{.2e}{1.36e-08} dex and $d_\ell$~=~%
+\verify{tests/acceptance/results/tau_008.json}{d_loglik}{.2e}{1.47e-10} nats. So $\tau$ and $\tau_\ell$ are the floors,
+\verify{tests/acceptance/results/tau_008.json}{tau_dex}{g}{0.001} dex and
+\verify{tests/acceptance/results/tau_008.json}{tau_loglik}{g}{0.0001} nats, and the reference condition held
+(\code{reference_condition} \verify{tests/acceptance/results/tau_008.json}{reference_condition}{}{True}).
+Table~\ref{tab:chk-hosts} gives each host's values. The floors are a policy, not a measurement: they sit far above the
+spread across these three hosts, and nothing measured other cases (\S\ref{sec:chk-notcovered}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Mac (the reference) & epyc9634 & epyc7702 \\
+\midrule
+$\eta$, lower end
+  & \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.eta.lower}{.9e}{1.542185862e-05}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc9634.json}{result.claims.eta.lower}{.9e}{1.542185862e-05}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc7702.json}{result.claims.eta.lower}{.9e}{1.542185873e-05} \\
+$\eps$, lower end
+  & \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.epsilon.lower}{.9e}{8.131464867e-04}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc9634.json}{result.claims.epsilon.lower}{.9e}{8.131464882e-04}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc7702.json}{result.claims.epsilon.lower}{.9e}{8.131464628e-04} \\
+$\eps$, upper end
+  & \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.epsilon.upper}{.9e}{1.578766195e-02}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc9634.json}{result.claims.epsilon.upper}{.9e}{1.578766195e-02}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc7702.json}{result.claims.epsilon.upper}{.9e}{1.578766188e-02} \\
+$\beta$, lower end (not compared, X)
+  & \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.beta.lower}{.9e}{1.064949620e-02}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc9634.json}{result.claims.beta.lower}{.9e}{1.064949621e-02}
+  & \verify{tests/acceptance/results/gate_008/tau/epyc7702.json}{result.claims.beta.lower}{.9e}{1.064949591e-02} \\
+log-likelihood (nats)
+  & $\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{loglik}{.10f}{-1956.3349841007}$
+  & $\verify{tests/acceptance/results/gate_008/tau/epyc9634.json}{result.loglik}{.10f}{-1956.3349841006}$
+  & $\verify{tests/acceptance/results/gate_008/tau/epyc7702.json}{result.loglik}{.10f}{-1956.3349841008}$ \\
+\bottomrule
+\end{tabular}
+\caption{The public example fitted on P1's three hosts with the install-check command: the ends \texttt{check}
+compares, $\beta$'s lower end, which it does not, and the maximised log-likelihood. Ends in units of days (per day
+squared for $\eta$). Read from the Mac's fit (the reference) and the two WEXAC fits that \texttt{tau\_008.json}
+pins.}\label{tab:chk-hosts}
+\end{table}
+
+\subsection{Protocol mode}\label{sec:chk-protocol}
+
+\code{--protocol} compares two people's preparations of the same animals: a tester's fit against the author's
+\src{check.py:check, _protocol, _preparation}.
+
+\paragraph{Refusals.} Besides the refusals of \S\ref{sec:chk-install}, a result whose time unit is ``input units'', or
+which has no \code{cohort.data_sha256}, is refused by name (exit 4). Only \texttt{sraging fit-cohort} writes the
+fingerprint, so a result fitted through the Python API carries none. \code{--tau} or \code{--tau-loglik} with
+\code{--protocol} is a usage error (exit 2).
+
+\paragraph{The data fingerprint.} \code{cohort.data_sha256} is the sha256 of the sorted lines \code{AGE,EVENT}, one
+per parsed row of the CSV, with \code{EVENT} 1 or 0 \src{fingerprint.py:data_sha256}. \code{AGE} has six decimals and
+is in days when the time unit converts to days (\code{data_unit} is then \code{"days"}); otherwise it is in the named
+unit. Header names and row order do not change it; a dropped row or a shifted death does. The window is not applied.
+
+\paragraph{Preparation fields first.} There are nine: the fingerprint with its unit, \code{n}, \code{n_deaths},
+\code{n_censored}, $\delta$ (or continuous), the window, the time unit, the calibrator as name@version, and the
+combinations mode. When the unit converts, $\delta$ and the window are compared in days, rounded to $10^{-6}$ day. If
+any field differs, the verdict is FAIL in layer \code{preparation}, naming every differing field, and nothing else is
+compared: not the claims, the checks, the warnings or the leverage label.
+
+\paragraph{The unit exception.} When the time unit is the only difference and both fingerprints are in days, the two
+results hold the same animals in two units. Then each end and point of the tester's claims is converted to the
+reference's unit, by \code{units.factor} raised to the quantity's time power (\code{claims.combinations.LSR_POWER}:
+$\eta$ 2, a rate 1, $\kappa$ 0). The time unit is reported, not failed \src{check.py:_convert_claims}.
+
+\paragraph{Then the claims.} With equal preparations, the claim set, the shapes, the box flags and edges, the checks,
+the warnings and the leverage label must be equal, as in install mode. The data-determined ends of $\eta$, $\eps$ and
+each combination must agree within the fixed \code{PROTOCOL_TAU_DEX}~=~0.03 dex (FR-009; the ceiling the reference
+condition puts on $\tau$). The log-likelihood is not compared. The library versions, \code{schema}, \code{status} and
+\code{runtime.x64} are reported, not gated: the tester's machine is theirs.
+
+\subsection{The plants}\label{sec:chk-plants}
+
+A plant is a copy of the install-check reference with one known change \src{tools/plants_008.py:build}. P-a$'$ starts
+instead from the stored \code{profile_v033} result, with its calibrator set to the reference's. Each plant names the
+exact set of fields \code{check} must report. It passes its test only if \code{check} gives the expected verdict with
+exactly those fields (B2); a must-pass plant passes only with no difference \src{tools/plants_008.py:judge}. A
+must-fail plant that \code{check} passes is CODE and blocks the sessions
+\src{tools/acceptance_008.py:plants_verdict}. In the unit tests, each must-fail plant's test first fails against a stub
+\code{check} that passes everything, then passes against the real \code{check} (V)
+\src{tests/unit/test_check_plants.py}.
+
+P3 (\code{plants_008.json}, at \verify{tests/acceptance/results/plants_008.json}{repo_head}{.7}{4a9fc36}) ran the
+\verify{tests/acceptance/results/plants_008.json}{n_plants}{d}{15} plants of Table~\ref{tab:chk-plants} at P1's $\tau$~=~%
+\verify{tests/acceptance/results/plants_008.json}{tau_dex}{g}{0.001} dex and $\tau_\ell$~=~%
+\verify{tests/acceptance/results/plants_008.json}{tau_loglik}{g}{0.0001} nats, passed as options (the sidecar's
+reading is tested in \code{tests/unit/test_check.py}), and
+\verify{tests/acceptance/results/plants_008.json}{n_protocol}{d}{3} protocol plants
+\src{tools/acceptance_008.py:phase_plants}. Every plant was judged as expected: status
+\verify{tests/acceptance/results/plants_008.json}{status}{}{pass}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\caption{P3's plants: the change, the expected verdict, and the verdict and fields \texttt{check} gave
+(\texttt{plants\_008.json}).}\label{tab:chk-plants}\\
+\toprule
+Plant & Change & Expected & Verdict & Fields \code{check} named \\
+\midrule
+\endfirsthead
+\toprule
+Plant & Change & Expected & Verdict & Fields \code{check} named \\
+\midrule
+\endhead
+P-a & $\eta$'s and $\eps$'s ends and the log-likelihood replaced by the stored v033 values & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[0].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[0].fields[0]}{}{epsilon.hi},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[0].fields[1]}{}{loglik} \\
+P-a$'$ & the stored v033 result, its calibrator set to the reference's & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[1].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[1].fields[0]}{}{eta.hi.box_limited},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[1].fields[1]}{}{beta.hi.box_limited},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[1].fields[2]}{}{leverage.label},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[1].fields[3]}{}{epsilon.hi},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[1].fields[4]}{}{loglik} \\
+P-b & one censored row dropped (\code{n} and \code{n_censored} each lowered by one) & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[2].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[2].fields[0]}{}{n},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[2].fields[1]}{}{n_censored} \\
+P-c & $\delta$ multiplied by 7 (the reference's $\delta$ is
+  \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{cohort.delta}{g}{1} day) & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[3].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[3].fields[0]}{}{delta} \\
+P-d & $\eps$'s shape \code{closed} changed to \code{upper_bound} & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[4].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[4].fields[0]}{}{epsilon.shape} \\
+P-e & a warning code added that the reference lacks & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[5].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[5].fields[0]}{}{warnings} \\
+P-f & jax \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{provenance.libraries.jax}{}{0.11.1}
+  changed to 0.11.0 & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[6].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[6].fields[0]}{}{libraries.jax} \\
+P-h & $\eps$'s lower end moved by $2\tau$ & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[7].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[7].fields[0]}{}{epsilon.lo} \\
+P-i & the log-likelihood moved by $2\tau_\ell$ & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[8].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[8].fields[0]}{}{loglik} \\
+P-k & the box edge
+  \idv\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.eta.label_info.edge}{}{kappa<=300}
+  changed to \code{kappa<=3000} on each end carrying it & FAIL &
+  \verify{tests/acceptance/results/plants_008.json}{plants[9].verdict}{}{FAIL} &
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[9].fields[0]}{}{eta.hi.edge},
+  \idv\verify{tests/acceptance/results/plants_008.json}{plants[9].fields[1]}{}{beta.hi.edge} \\
+self & the reference against itself & PASS &
+  \verify{tests/acceptance/results/plants_008.json}{plants[10].verdict}{}{PASS} & none \\
+hosts & the epyc9634 fit of P1 against the reference & PASS &
+  \verify{tests/acceptance/results/plants_008.json}{plants[11].verdict}{}{PASS} & none \\
+hosts & the epyc7702 fit of P1 against the reference & PASS &
+  \verify{tests/acceptance/results/plants_008.json}{plants[12].verdict}{}{PASS} & none \\
+P-g & $\eta$'s box-limited upper end moved by 0.5 dex & PASS &
+  \verify{tests/acceptance/results/plants_008.json}{plants[13].verdict}{}{PASS} & none (listed as not compared) \\
+P-j & $\eps$'s lower end moved by $\tau/2$ and the log-likelihood by $\tau_\ell/2$ & PASS &
+  \verify{tests/acceptance/results/plants_008.json}{plants[14].verdict}{}{PASS} & none \\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{P-a: v033 against J.} The stored v033 result puts $\eps$'s upper end at
+\verify{examples/results/itp_c2016_het3_control_female.json}{claims.epsilon.upper}{.4g}{0.01553} per day, against the
+reference's \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{claims.epsilon.upper}{.4g}{0.01579},
+and its log-likelihood at $\verify{examples/results/itp_c2016_het3_control_female.json}{loglik}{.4f}{-1956.3352}$
+nats, against $\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.json}{loglik}{.4f}{-1956.3350}$.
+Both move by more than $\tau$ and $\tau_\ell$; the other ends of $\eta$ and $\eps$ move by less, so P-a names exactly
+these two fields. P-a$'$ names them too, plus the two box flags and the leverage label that the v033 result lacks.
+
+\paragraph{The protocol plants.} They run on two copies of the reference with the public example's fingerprint set
+\src{tools/plants_008.py:build_protocol}. Moving every death by $\delta$ keeps the counts and changes the fingerprint
+(a Q2 shift): \verify{tests/acceptance/results/plants_008.json}{protocol[0].verdict}{}{FAIL}, in layer
+\code{preparation}, naming
+\idv\verify{tests/acceptance/results/plants_008.json}{protocol[0].fields[0]}{}{data_sha256} only. The same fit written
+in weeks, with an equal fingerprint, gives
+\verify{tests/acceptance/results/plants_008.json}{protocol[1].verdict}{}{PASS} with the time unit reported. A tester's
+time unit of ``input units'' is \verify{tests/acceptance/results/plants_008.json}{protocol[2].verdict}{}{refused}.
+
+\subsection{The report, its numbers file and verify}\label{sec:chk-report}
+
+\paragraph{Before anything is drawn.} The CSV is read with the result's own $\delta$ (or continuous flag) and time
+unit, and compared with the result's \code{cohort}: \code{n}, deaths and censored; the fingerprint and its unit when the
+result has one; and the fraction of ages off the $\delta$ grid, against what the result's \code{DELTA_GRID} check
+recorded. Any difference refuses the CSV with exit 3, naming each field \src{report/content.py:prepare,
+_check_fit_csv, _delta_diff}. A ComparisonResult takes two CSVs, control then arm, and compares their counts.
+
+\paragraph{The sections.} A fit's report has eight sections in a fixed order \src{report/content.py:_build_fit}:
+\begin{enumerate}[nosep]
+  \item the header: cohort, counts, $\delta$, the time unit read from $\hat\theta$, the calibrator, the sraging
+    version that fitted it and the one that made the report, and a one-line verdict (``clean'' or what fired; a check
+    not run is named NOT RUN);
+  \item data against the fit: Figure 1, the Kaplan--Meier curve with its 95\,\% band and the FP survival curve at both
+    $\kappa$ ends (\code{plots.overlay}); Figure 2, the binned hazard on a log axis (one equal-width bin per 15 deaths,
+    5 to 20 bins) with the model hazard at both $\kappa$ ends;
+  \item the claims table, worded by \S\ref{sec:chk-box}; $\hat\kappa$ and raw $\hat\beta$ read ``representative point
+    on a ridge, not an estimate'' in place of a value (X);
+  \item the combinations' mode, or ``combinations not run: the data-determined removal quantity $\bar r/\eta$ is not
+    reported'';
+  \item the warnings, and each check with ran and fired;
+  \item leverage: the label, the most influential animal's CSV row and the moves it causes, and the rule
+    (Section~\ref{sec:lev});
+  \item provenance, including the sha256 of the result and of the CSV;
+  \item a fixed paragraph pointing to \code{docs/user/reading-the-report.md}.
+\end{enumerate}
+A section that cannot be filled shows a visible ``not available'' box with its reason (no $\kappa$ ends, leverage not
+run, combinations not run); it is never left out. A comparison's report has seven sections, and its figure leaves out
+the arm's windowed model curve and says so.
+
+\paragraph{The numbers file.} Every number the HTML shows sits in a \texttt{span} of class \texttt{n}, whose \texttt{data-k} attribute is its KEY
+\src{report/render.py:render}. \code{STEM.numbers.json} (schema \code{sraging.report-numbers/1}) maps each KEY to its
+value, its displayed text and its source: a path in the result, \code{csv:} for the data, or \code{derived:} with the
+rule \src{report/content.py:_Numbers}. A float shows three significant digits, with an unpadded exponent; the
+log-likelihood shows two decimals. Names, labels, versions, hashes and times are entries too, with value null, so
+every displayed text that holds a digit is in a span. The file also holds both inputs' sha256, the not-available
+markers, and each figure's \code{arrays_sha256}: the hash of the $(x,y)$ arrays the figure plots, by the plots'
+\code{sha} \src{report/figures.py:arrays, digest}. When the report is written, Figure 1 of a fit must be drawn by
+\code{plots.overlay} from exactly those arrays, or the write fails \src{report/figures.py:_figure1_fit}.
+
+\paragraph{Verify.} Verify passes only if all five hold \src{report/__init__.py:verify}:
+\begin{enumerate}[nosep]
+  \item the content rebuilt from the result and the CSV equals the numbers file, key by key (value, of the same type,
+    and text), with the same not-available markers;
+  \item every span's text equals its key's text, and every key has a span;
+  \item the HTML's visible text has no ASCII digit outside a span, except in the fixed strings ``95~\%'', ``spec 006'',
+    ``spec 007'', ``1.0.1+'', ``Figure 1'', ``Figure 2'' and a section number 1 to 8 at the start of a section heading
+    \src{report/render.py:scan, ALLOWED}; text inside \code{style}, \code{script} and \code{template} is skipped;
+  \item each figure's arrays, recomputed, hash to its \code{arrays_sha256};
+  \item the result's and the CSV's sha256 equal the numbers file's.
+\end{enumerate}
+The creation time and the version that made the report are read from the numbers file, so verify can rebuild an older
+report. \texttt{sraging report} runs verify after every write: a failure there exits 5 and keeps the files for
+inspection, and a failed \code{--verify} exits 1. Five planted defects must each fail, and do, in
+\code{tests/unit/test_report_verify.py}: a value changed in the numbers file, a span's text changed, a digit added to a
+table cell outside a span, a figure's array changed, and an input whose sha256 differs.
+
+\subsection{Not covered}\label{sec:chk-notcovered}
+
+\begin{itemize}[nosep]
+  \item \textbf{Removal in the install check.} In install mode \code{check} compares no removal quantity numerically.
+    Raw $\beta$'s ends are excluded under X, and the shipped install-check reference was fitted without combinations,
+    so it has no $\bar r/\eta$ or $\beta/(1+\kappa)$ claim. $\beta$'s lower end, set by the data, agrees across P1's
+    hosts (Table~\ref{tab:chk-hosts}). That agreement is reported here, not gated: \code{check} neither compares nor
+    reports it, and \code{tau_008.json} records only the ends \code{check} compares, so the table reads $\beta$'s three
+    values from the host fits. A removal defect is seen only where it moves $\eta$'s lower end, $\eps$'s ends or the
+    log-likelihood.
+  \item \textbf{A reference with combinations.} Against such a reference, install mode would compare the
+    data-determined ends of each combination, removal combinations included. Only the reference without combinations
+    has a sidecar. No $\tau$ was measured for the tutorial's reference with lead combinations, so \code{check} against
+    it needs \code{--tau} and \code{--tau-loglik}.
+  \item \textbf{$\tau$ beyond P1.} $\tau$ was measured on one cohort, the public example, on three CPU models. It may
+    not transfer to other cohorts; protocol mode uses 0.03 dex for that reason. Operating-system versions, thread
+    counts and Intel CPUs were not measured. $\tau$ and $\tau_\ell$ are the floors of~\eqref{eq:chk-tau}, a policy.
+  \item \textbf{Another calibrator version.} At the frozen $\tau$ and $\tau_\ell$, \code{check} sees a v033 result in
+    place of J's only through $\eps$'s upper end and the log-likelihood (P-a). A version whose results move less than
+    $\tau$ on every compared end and less than $\tau_\ell$ on the log-likelihood would pass, unless its calibrator name
+    or version differs: the categorical layer compares those.
+  \item \textbf{What protocol mode shows.} It shows agreement with the author's preparation and fit, not that either is
+    correct. It gates neither the library versions nor \code{schema}, \code{status} or \code{runtime.x64}; it reports
+    them. It compares no log-likelihood.
+  \item \textbf{The label text.} For results without \code{label_info}, box-limited ends are read from fixed phrases in
+    the label. A label worded otherwise is read as two data-determined ends, and the text marks at most one end. The
+    calibrator fix that fills \code{label_info} everywhere ([T-ENGINE-LABELINFO]) is not in 008.
+  \item \textbf{What verify cannot see.} Verify checks the report against the stored result and its CSV, not the
+    result against the truth: it never refits. It hashes each figure's arrays, not the PNG, so text drawn inside a
+    figure (the $\kappa$ values in its legend) is not scanned. A number written in words, or in superscript digits, is
+    not read as a number.
+\end{itemize}

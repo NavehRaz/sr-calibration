@@ -1,0 +1,190 @@
+{
+ "cell": "g2a",
+ "cohort_id": "het-k0.01-p01-c1-s0",
+ "configuration": {
+  "exceptions": "swallow",
+  "grid": {
+   "policy": "v033",
+   "version": 1
+  },
+  "ll_source": "scipy",
+  "name": "v033@v1",
+  "numerics": "v1",
+  "order": [
+   "eta",
+   "beta",
+   "epsilon",
+   "kappa"
+  ],
+  "stages": {
+   "bisect": false,
+   "inner_polish": false,
+   "recentre": false,
+   "refit": false,
+   "widen": false
+  }
+ },
+ "cpu_model": "Intel(R) Xeon(R) Gold 5320 CPU @ 2.20GHz",
+ "cpu_s": 572.753221,
+ "element_cpu_s": 574.9462120000001,
+ "fit_cpu_s": 558.2334588479999,
+ "head": "1c27b62cabb127bd56ad648bc0a7aa8f0c36a313",
+ "host": "cn749.wexac.weizmann.ac.il",
+ "lsf_index": "8",
+ "lsf_jobid": "81116",
+ "n": 10000,
+ "role": "basin_fires",
+ "side": {
+  "claims": {
+   "beta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.a97d805163293p-4",
+    "n_components": 1,
+    "point": "0x1.27f3129abd608p-4",
+    "shape": "closed",
+    "upper": "0x1.1a31cd05772e3p+6"
+   },
+   "epsilon": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.170fb7935f48ap-9",
+    "n_components": 1,
+    "point": "0x1.fd03bc0b1362ap-9",
+    "shape": "closed",
+    "upper": "0x1.e0d57c6ca852dp-8"
+   },
+   "eta": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.cc5c1e35b9bf6p-11",
+    "n_components": 1,
+    "point": "0x1.15a8cb1c385cap-10",
+    "shape": "closed",
+    "upper": "0x1.0432caa44d649p-9"
+   },
+   "kappa": {
+    "level": "0x1.e666666666666p-1",
+    "lower": "0x1.610a60b06f06bp-4",
+    "n_components": 1,
+    "point": "0x1.97bf3e073455ep-10",
+    "shape": "lower_bound",
+    "upper": null
+   }
+  },
+  "counters": {
+   "n_alt_start": 0,
+   "n_eval": 309,
+   "n_f": 309,
+   "n_f_calls": 373,
+   "n_fallback": 6,
+   "n_fallback_improved": 0,
+   "n_g": 6473,
+   "n_g_calls": 7870,
+   "n_grad": 6473,
+   "n_polish": 59,
+   "n_polish_extend": 1,
+   "n_polish_improved": 6,
+   "n_polish_moved": 5,
+   "n_restart": 35,
+   "n_restart_deferred": 1,
+   "n_restart_plateau": 10,
+   "n_restart_skipped": 6,
+   "n_restart_won": 6,
+   "p1_rejections": 14
+  },
+  "grid": {
+   "beta": {
+    "down": "dev_stop",
+    "gain_nats": "0x1.0f80614974000p+1",
+    "n_nodes": 20,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "new_centre": "0x1.0c4bcb9b29ea8p+5",
+    "old_centre": "0x1.27f3129abd608p-4",
+    "recentred": true,
+    "up": "dev_stop"
+   },
+   "epsilon": {
+    "down": "dev_stop",
+    "n_nodes": 14,
+    "n_repaired": 1,
+    "n_violations": 1,
+    "recentred": false,
+    "up": "dev_stop"
+   },
+   "eta": {
+    "down": "dev_stop",
+    "gain_nats": "0x1.698631d118000p+0",
+    "n_nodes": 19,
+    "n_repaired": 2,
+    "n_violations": 4,
+    "new_centre": "0x1.b80f772fd10cdp-10",
+    "old_centre": "0x1.15a8cb1c385cap-10",
+    "recentred": true,
+    "up": "dev_stop"
+   },
+   "kappa": {
+    "down": "box_edge",
+    "gain_nats": "0x1.0fc040dec0000p+1",
+    "n_nodes": 9,
+    "n_repaired": 0,
+    "n_violations": 0,
+    "new_centre": "0x1.2900000000000p+8",
+    "old_centre": "0x1.97bf3e073455ep-10",
+    "recentred": true,
+    "up": "box_edge"
+   }
+  },
+  "loglik": "-0x1.394cf099e5c40p+15",
+  "status": "ok",
+  "theta_hat": {
+   "beta": "0x1.27f3129abd608p-4",
+   "epsilon": "0x1.fd03bc0b1362ap-9",
+   "eta": "0x1.15a8cb1c385cap-10",
+   "kappa": "0x1.97bf3e073455ep-10"
+  },
+  "view": "g1-side/1"
+ },
+ "sraging_file": "/home/labs/alon/navehr/sraging_006b/1c27b62/g2a/repo/src/sraging/__init__.py",
+ "sraging_from_deploy": true,
+ "status": "ok",
+ "walk": {
+  "archive_points": 6782,
+  "configuration": {
+   "exceptions": "swallow",
+   "grid": {
+    "policy": "v033",
+    "version": 1
+   },
+   "ll_source": "scipy",
+   "name": "v033@v1",
+   "numerics": "v1",
+   "order": [
+    "eta",
+    "beta",
+    "epsilon",
+    "kappa"
+   ],
+   "stages": {
+    "bisect": false,
+    "inner_polish": false,
+    "recentre": false,
+    "refit": false,
+    "widen": false
+   }
+  },
+  "gap_nats": 2.123054608120583,
+  "ll_best": -40100.34686953679,
+  "loglik": -40102.46992414491,
+  "loglik_program": "scipy",
+  "refit": {
+   "enabled": false,
+   "fired": false
+  },
+  "stale": "major",
+  "z_hat": [
+   -6.850254250290447,
+   -2.6275773261671906,
+   -5.55102539313856,
+   -6.46600226740414
+  ]
+ }
+}

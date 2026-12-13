@@ -1,0 +1,104 @@
+# Spec 006b's pre-registered rules (spec.md "Pre-registered rules"; contracts/acceptance.md; the seed gate §3).
+# FROZEN at T041 (2026-11-22) with Naveh's OK, after `stored`, G2a and the pilot's pricing, and after sr-naveh's review
+# (T040; review/sr-naveh_rules_006b.md). A change from here on is a re-registration, Naveh's call.
+frozen = true
+naveh_ok = "Naveh 2026-11-22 at T041 (spec.md Clarifications, Session 2026-11-22): G2a's equal case is its 33 pure synthetic cohorts, stale included; beta gated in R-E, R-C and R-W; R-E's 0.1-dex clause by cohort, R-S 0.25, J's own R-T before the freeze, the G1 re-run on WEXAC at cap 9.6; freeze once stored shows every rule passing J against itself and every real defect failing (stored dev at 7726566: shown)"
+
+# CPU-h per phase (tools/acceptance_006b.py CAPS; tests/unit/test_acceptance_006b.py checks they agree; FR-027).
+# The spec total stays at or under WEXAC 125 and Mac 21 until the freeze re-prices it from the pilot.
+[caps]
+census = 1.0
+ids = 1.5                                         # Naveh 2026-11-18: the rerun's cap; the cell's two earlier attempts (killed, and failed on its profiles) are charged in tasks.md, cell total 2.5
+shim = 0.6
+g1 = 20.0
+pc1 = 2.0
+pc2 = 6.0                                         # Naveh 2026-11-18: moved to WEXAC; the Mac attempt was killed at 19:37 (~2.4 Mac CPU-h unrecorded); J 1.0.1's own fit of this cohort is 2,177 Mac CPU-s
+g2a = 10.0
+g2b = 10.0
+stored = 0.4                                      # J's own R-T (Naveh 2026-11-22): 85 value calls at the truth + 5 at J's best point
+pilot = 82.0                                      # one cell with g3: the pilot is its wave 0 (FR-022)
+g3 = 82.0
+unchanged = 1.25
+claims = 8.2                                      # spec 001's claims re-run at the close (T049)
+g1-rerun = 20.0                                   # WEXAC; Naveh 2026-11-25 (caps-only re-registration): both sides side by side, as G1 ran (G1 took 15.38; the plan expects 16.0); was 9.6, one column (Naveh 2026-11-22); FR-018
+dev = 4.0                                         # fits run outside a cell (006 lost 8.39 Mac CPU-h to process defects)
+
+[budget]
+wexac_cpu_h = 125.0
+mac_cpu_h = 21.0
+
+# --------------------------------------------------------------------------------------------------- the rules
+# G3: profile_engine (J configuration) against J 1.0.1's stored claims (jax2-v6-full-bign) on medium pure 85, paired
+# per cohort. Each cut computed at the real N on stored records (seed gate M5-M11); each real defect shown failing in
+# `stored` (T037) at 0 fits.
+[rules."R-E"]
+what = "same-shape finite eta and epsilon claim ends against J's"
+params = ["eta", "epsilon"]
+tolerance_dex = 0.0049                            # v0.3.3's path-noise p95 (jax2 PREREG_C R2)
+max_share = 0.12                                  # equal share 0.05 at design effect 8.1: P(false fail) 0.019
+max_cohorts_above_0p1_dex = 2                     # by cohort (sr-naveh T040: ends move in eta/epsilon pairs); v0.3.3: 3, fails
+equal_case = "G2a's 33 pure synthetic cohorts, stale included (precondition below): 2/132 = 0.015, upper 0.042, none above 0.1 dex"
+real_defect = "v0.3.3 vs J: share 0.282 (cluster 95 % 0.157-0.401 by stored), 6 ends above 0.1 dex in 3 cohorts (2 clusters)"
+# beta's line (Naveh 2026-11-22, on sr-naveh's T040): J claims beta closed on 44 of the 85 and as an upper bound on 34
+beta = { params = ["beta"], tolerance_dex = 0.01, max_share = 0.20, equal_case = "G2a pure 33: 2/39 = 0.051, upper 0.109; J against J 0/128", real_defect = "v0.3.3 vs J: 0.359 (cluster 95 % 0.239-0.475)" }
+
+[rules."R-S"]
+what = "J's stages fire where J's records show they fired"
+stages = { bisect = 25, inner_polish = 44, widen = 12 }   # J's firing cohorts on medium 85 (seed gate M6)
+min_fraction = 0.25                               # sr-naveh T040: a stage switched off fails at any cut above 0; 0.5 left widen (n 12) a 0.16 false-fail at agreement 0.6
+
+[rules."R-L"]
+what = "the optimum against J's stored best point"
+gate = "ll_engine(theta-hat) >= J's stored best_point loglik - 0.1 nats on all but at most 2 cohorts, and never below it - 1.92"
+tolerance_nats = 0.1
+max_below = 2
+hard_floor_nats = 1.92
+real_defect = "J's own theta-hat without re-centring: 11 of 85 more than 0.1 below its best"
+
+[rules."R-C"]
+what = "closed-claim coverage flips per parameter, eta and epsilon"
+params = ["eta", "beta", "epsilon"]               # beta added (Naveh 2026-11-22, on sr-naveh's T040)
+gate = "(J hit, engine miss) - (engine hit, J miss) <= 2"
+max_net_flips = 2
+real_defect = "J's closed claims narrowed f 0.8: eta 3, epsilon 5, beta 7 (at f 0.9: epsilon 4, beta 3)"
+
+[rules."R-W"]
+what = "information: paired median log-width ratio engine/J, eta, beta and epsilon"
+params = ["eta", "beta", "epsilon"]               # beta added (Naveh 2026-11-22, on sr-naveh's T040)
+ratio_range = [0.97, 1.03]
+narrower_than_null = true                         # the null's closed width is 15.0 dex
+real_defect = "f 0.9 gives 0.90"
+
+[rules."R-K"]
+what = "claim-shape changes among the 340 claims"
+max_changes = 7                                   # P(Poisson(340/140) > 7) = 0.004
+
+[rules."R-A"]
+what = "availability"
+status_ok = 85
+max_extra_declines_per_param = 2
+
+[rules."R-T"]
+what = "truth witness"
+max_nats = 1.92                                   # ll(truth) - ll(theta-hat) on every cohort
+equal_case = "J's own W on the 85 (stored dev at 7726566): -4.42 to -0.123 nats, 0 above 1.92"
+
+[precondition]
+what = "G2a's equal share of eta and epsilon ends moving more than 0.0049 dex (cluster-bootstrap upper 95 %)"
+population = "pure synthetic"                     # Naveh 2026-11-22: G2a's 33 pure synthetic cohorts, stale included, counted as R-E counts (G3's panel is all pure synthetic)
+max_upper = 0.06
+alternative = { tolerance_dex = 0.01, max_share = 0.10 }   # pre-registered; applied at the freeze if the upper bound > 0.06
+
+[g2]
+bound_dex = 0.0049                                # fit only where 2 * spread * w / 7.68 exceeds this (FR-020)
+max_fits = 10
+
+# --------------------------------------------------------------------------------------------------- the panels
+[panel]
+g1 = "tests/acceptance/panel_v1.toml"             # spec 001's 40 (constitution 1.2.3's canonical panel)
+medium85 = "the pure cohorts among the first 360 `main` cohorts of the v6 manifest in `position` order"
+pilot = ["pure-k0.01-p14-c0-s1", "pure-k0.01-p02-c0-s0", "pure-k0.01-p03-c0-s1", "pure-k0.01-p09-c0-s1",
+         "pure-k0.01-p13-c0-s0", "pure-k0.01-p16-c1-s1"]   # research R10: J 1.976 CPU-h stored
+pc1 = "pure-real-Denmark_M_1900_hetro-c2-s0"
+pc1_backup = "pure-real-Denmark_F_1890_hetro-c2-s0"
+pc2 = "the ITP example cohort, as spec 006's itp_control (tools/acceptance_006.py)"

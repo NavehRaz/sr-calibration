@@ -1,0 +1,206 @@
+{
+ "phase": "pilot",
+ "written_at": "2026-11-18T22:32:07Z",
+ "repo_head": "4406d01028e2d3d04ded3cab651ff98cc68f64c7",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_006b.toml": "a4bef924ab4e924150f92228af15e2e084e38229"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 12292.322743177414,
+ "cpu_s": 0.7391019999999999,
+ "status": "pass",
+ "code_digest": "a0763b1ea937d3d8a18e903501343f5d677b5dde7981c8e25599b17317f41f9e",
+ "cohorts": [
+  {
+   "cohort": "pure-k0.01-p14-c0-s1",
+   "j_cpu_s": 412.043902347,
+   "fit_cpu_s": 653.197292929,
+   "r": 1.5852613986237667,
+   "leverage_cpu_s": 206.25691369999993,
+   "leverage_share": 0.3157651079279951,
+   "fit_call_cpu_s": 861.350287,
+   "ll_truth_cpu_s": 11.310355999999956,
+   "element_cpu_s": 874.514586,
+   "element_over_j": 2.122382059335836,
+   "host": "cn653.wexac.weizmann.ac.il"
+  },
+  {
+   "cohort": "pure-k0.01-p02-c0-s0",
+   "j_cpu_s": 466.134502993,
+   "fit_cpu_s": 706.71605846,
+   "r": 1.516120462918431,
+   "leverage_cpu_s": 184.47785272099998,
+   "leverage_share": 0.2610353203562324,
+   "fit_call_cpu_s": 893.237909,
+   "ll_truth_cpu_s": 15.607692000000043,
+   "element_cpu_s": 910.3463989999999,
+   "element_over_j": 1.9529693535980766,
+   "host": "cn653.wexac.weizmann.ac.il"
+  },
+  {
+   "cohort": "pure-k0.01-p03-c0-s1",
+   "j_cpu_s": 472.052000882,
+   "fit_cpu_s": 559.860625856,
+   "r": 1.186014728906847,
+   "leverage_cpu_s": 142.095203383,
+   "leverage_share": 0.2538046021110045,
+   "fit_call_cpu_s": 704.033295,
+   "ll_truth_cpu_s": 11.788248000000067,
+   "element_cpu_s": 717.319389,
+   "element_over_j": 1.519577054349379,
+   "host": "cn653.wexac.weizmann.ac.il"
+  },
+  {
+   "cohort": "pure-k0.01-p09-c0-s1",
+   "j_cpu_s": 500.109586062,
+   "fit_cpu_s": 532.8525267629999,
+   "r": 1.065471531867299,
+   "leverage_cpu_s": 175.79114265400005,
+   "leverage_share": 0.32990580662515606,
+   "fit_call_cpu_s": 710.584793,
+   "ll_truth_cpu_s": 11.628935999999953,
+   "element_cpu_s": 723.7197140000001,
+   "element_over_j": 1.4471222591407766,
+   "host": "cn653.wexac.weizmann.ac.il"
+  },
+  {
+   "cohort": "pure-k0.01-p13-c0-s0",
+   "j_cpu_s": 586.024721366,
+   "fit_cpu_s": 912.321648191,
+   "r": 1.5567972048421694,
+   "leverage_cpu_s": 169.5539533629999,
+   "leverage_share": 0.1858488765439256,
+   "fit_call_cpu_s": 1084.4283840000003,
+   "ll_truth_cpu_s": 15.901140999999825,
+   "element_cpu_s": 1101.8333240000002,
+   "element_over_j": 1.8801823264924236,
+   "host": "cn653.wexac.weizmann.ac.il"
+  },
+  {
+   "cohort": "pure-k0.01-p16-c1-s1",
+   "j_cpu_s": 4678.960829003,
+   "fit_cpu_s": 11694.051855243,
+   "r": 2.49928398262201,
+   "leverage_cpu_s": 306.35841688399887,
+   "leverage_share": 0.026197798733605223,
+   "fit_call_cpu_s": 12003.239876,
+   "ll_truth_cpu_s": 16.6402960000014,
+   "element_cpu_s": 12021.456386,
+   "element_over_j": 2.5692577530215295,
+   "host": "cn651.wexac.weizmann.ac.il"
+  }
+ ],
+ "reprice": {
+  "what": "G3 re-priced from the pilot: sum over medium pure 85 of J's stored CPU x median r x (1 + the median leverage share of the fit), r = profile_engine's fit CPU (the FitResult's own count) / J's stored cpu_seconds; the stop reads the cell's spend (g3's ledger, the pilot's waves included) plus the re-priced CPU of the cohorts without a pilot row against the cap",
+  "j_cpu_h": 28.03033964071972,
+  "n_cohorts": 85,
+  "n_remaining": 79,
+  "spent_cpu_h": 4.542854155555555,
+  "cap_cpu_h": 82.0,
+  "median_r": 1.5364588338803002,
+  "r": {
+   "min": 1.065471531867299,
+   "max": 2.49928398262201,
+   "n": 6
+  },
+  "leverage_overhead": 0.25741996123361843,
+  "leverage_overhead_n": 6,
+  "leverage_overhead_pooled": 0.0786595047559343,
+  "per_cohort_factor": 1.931974007334818,
+  "repriced_cpu_h": 54.15388760263728,
+  "remaining_cpu_h": 50.335380935378645,
+  "over_cap": false,
+  "element_cross_check": {
+   "median_element_over_j": 1.9165758400452502,
+   "repriced_cpu_h": 53.72227174366608,
+   "remaining_cpu_h": 49.93419923558119,
+   "over_cap": false,
+   "what": "the same price at the elements' own CPU (fit, leverage, ll(truth), compile and I/O), reported beside it, not gating"
+  }
+ },
+ "mechanics": {
+  "n_expected": 6,
+  "n_rows": 6,
+  "missing": [],
+  "errors": [],
+  "not_from_deploy": [],
+  "incomplete": {},
+  "other_code_digest": [],
+  "hosts": [
+   "cn651.wexac.weizmann.ac.il",
+   "cn653.wexac.weizmann.ac.il"
+  ],
+  "cpu_models": [
+   "AMD EPYC 7702 64-Core Processor"
+  ],
+  "complete": true
+ },
+ "sealed": "no rule is evaluated on the pilot's rows (T038, FR-022): they are read for CPU and mechanics only and are G3's wave 0 under the frozen rules (gate_006b/g3/)",
+ "head": "4406d01028e2d3d04ded3cab651ff98cc68f64c7",
+ "ids": [
+  "pure-k0.01-p14-c0-s1",
+  "pure-k0.01-p02-c0-s0",
+  "pure-k0.01-p03-c0-s1",
+  "pure-k0.01-p09-c0-s1",
+  "pure-k0.01-p13-c0-s0",
+  "pure-k0.01-p16-c1-s1"
+ ],
+ "price_source": "jax2-v6-full-bign cpu_seconds (pins_003g.json)",
+ "plan": [
+  [
+   "pure-k0.01-p14-c0-s1",
+   "pure-k0.01-p02-c0-s0",
+   "pure-k0.01-p03-c0-s1",
+   "pure-k0.01-p09-c0-s1",
+   "pure-k0.01-p13-c0-s0",
+   "pure-k0.01-p16-c1-s1"
+  ]
+ ],
+ "expected_cpu_h": 4.618545367244521,
+ "waves": [
+  {
+   "wave": 1,
+   "job_id": "118103",
+   "head": "4406d01028e2d3d04ded3cab651ff98cc68f64c7",
+   "n": 6,
+   "states": {
+    "DONE": 6
+   },
+   "element_cpu_s": 16349.189798,
+   "elements_cpu_s": 16349.189798,
+   "lsf_cpu_s": 12056.0,
+   "missing": [],
+   "phase": "pilot"
+  }
+ ],
+ "stopped": false,
+ "unsubmitted": [],
+ "packed": {
+  "logs": "sraging_006b/4406d01/pilot/logs '*.out'",
+  "tree": "sraging_006b/4406d01/pilot"
+ },
+ "rows_dir": "tests/acceptance/results/gate_006b/g3",
+ "ledger": "tests/acceptance/results/gate_006b/g3_ledger.json",
+ "manifests_sha256": {
+  "tests/acceptance/rules_006b.toml": "0b3b62da213b5bf7baa7e54b733f6c2ebbc4bfcd5ec43c9957012b25b926e353"
+ },
+ "cap": {
+  "cap_cpu_h": 82.0,
+  "cpu_spent_h": 4.542856713333333,
+  "capped": false,
+  "where": "wexac"
+ }
+}
