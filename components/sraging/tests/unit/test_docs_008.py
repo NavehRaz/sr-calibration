@@ -267,8 +267,10 @@ def test_the_tutorial_states_the_time_before_each_fit():
     text = open(os.path.join(DOCS, "tutorial.md")).read()
     quick = text.index("--no-combinations --json mine.json")
     full = text.index("--time-unit days --json full.json")
-    assert text.rfind("about 30 minutes", 0, quick) >= 0                 # P2's measured costs (costs_008.json)
-    assert text.rfind("about 1.6 hours", 0, full) > quick
+    e = json.load(open(os.path.join(REPO, "src", "sraging", "data", "costs_008.json")))["entries"]   # P2's measured costs
+    mins, hours = 5 * round(e[0]["cpu_s"] / 300), round(e[1]["cpu_s"] / 3600, 1)
+    assert text.rfind(f"about {mins} minutes", 0, quick) >= 0, mins
+    assert text.rfind(f"about {hours:g} hours", 0, full) > quick, hours
 
 
 def test_the_install_page_names_the_unsupported_computers():

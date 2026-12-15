@@ -130,18 +130,22 @@ import ledger_008 as L  # noqa: E402
 
 #: each phase's literal status in its committed JSON
 EXPECTED = {"t001": "pass", "claims": "pass", "f0": "pass", "census": "pass", "refs": "pass", "tau": "pass",
-            "plants": "pass", "compare_cli": "pass"}
+            "plants": "pass", "compare_cli": "pass",
+            "rehearsal": "fail"}                 # T068: fail while its 22 DOCS/CODE fixes are pending; T069 re-runs it
 #: phases whose record lands later, with the task that writes it
-PENDING = {"rehearsal": "T068", "sessions": "T074", "unchanged": "T077"}
-#: records re-judged on Naveh's word without a new run: the rule each names
-REJUDGED = {"refs": "Naveh 2026-12-10, 'Re-judge, no refit'", "compare_cli": "R11 as amended 2026-12-10 (Naveh)"}
+PENDING = {"sessions": "T074", "unchanged": "T077"}
+#: records re-judged on Naveh's word without a new run: the rule each names (rc2's refs record was re-judged, Naveh
+#: 2026-12-10 'Re-judge, no refit'; rc3's is a new acceptance run, T069, so refs is no longer here)
+REJUDGED = {"compare_cli": "R11 as amended 2026-12-10 (Naveh)"}
 FREEZE = "7b98504"                               # rules_008.toml [exit] frozen = true (T064, Naveh "Freeze it")
 FREEZE_REL = "tests/acceptance/results/freeze_008.json"
 RULES_REL = B.RULES_REL
 #: each release candidate's tag and the commit it names (local tags; v0.2.0rc2 moved to its ship commit, Naveh
-#: 2026-12-10); the commit where P1, P2 and P3's fits ran for rc2
-CANDIDATES = {"v0.2.0rc1": "d426da1", "v0.2.0rc2": "5e90e5e"}
+#: 2026-12-10; v0.2.0rc3 names the commit P2's fits ran at until it moves to rc3's ship commit, T069); the commits
+#: where P2's fits ran for rc2 and rc3
+CANDIDATES = {"v0.2.0rc1": "d426da1", "v0.2.0rc2": "b74c0c5", "v0.2.0rc3": "2fb4bb0"}
 RC2_FITS_AT = "73896a1"
+RC3_FITS_AT = "2fb4bb0"
 
 
 def rname(phase):
@@ -294,6 +298,26 @@ def test_the_compare_call_is_recomputed_from_its_archived_row():
     assert v["status"] == d["status"] and v["checks"] == d["checks"]
 
 
+
+def test_the_rehearsal_is_recomputed_from_its_record_check_and_findings():
+    """T068: the session record validates and its S1-S5 recompute to the stored ones; the protocol check, blind
+    reference, keys and findings are the committed bytes; rehearsal_verdict on them gives the record's verdict."""
+    import sessions_008 as S
+    d = load("rehearsal")
+    for row in [d["session"], d["protocol_check"], d["blind_reference"], d["findings"], *d["keys"]]:
+        assert file_sha(row["path"]) == row["sha256"], row["path"]
+    rec = json.load(open(os.path.join(REPO, d["session"]["path"])))
+    S.validate_record(rec)
+    s = S.recompute_s(rec)
+    assert {k: s[k] for k in ("S1", "S2", "S3", "S4", "S5")} == d["session"]["s"]
+    prot = json.load(open(os.path.join(REPO, d["protocol_check"]["path"])))
+    blind = json.load(open(os.path.join(REPO, d["blind_reference"]["path"])))
+    findings = json.load(open(os.path.join(REPO, d["findings"]["path"])))
+    v = B.rehearsal_verdict([], {**prot, "reference_data_sha256": blind["cohort"]["data_sha256"]}, rec, findings)
+    assert {k: v[k] for k in ("status", "reasons", "fixes_pending", "findings_by_class")} == \
+           {k: d[k] for k in ("status", "reasons", "fixes_pending", "findings_by_class")}
+    assert rec["fingerprints"]["reference"] == blind["cohort"]["data_sha256"] == d["blind_reference"]["data_sha256"]
+
 # ------------------------------------------------------------------------------------------------- the pins
 def test_the_pins():
     """The references in [exit.references], refs_008.json and on disk agree; the public fingerprint is each
@@ -331,20 +355,22 @@ def test_the_freeze_is_the_commit_that_set_frozen_and_the_re_registrations_chain
     assert [r["rules_sha256_before"] for r in fz["re_registrations"]] == chain[:-1]
     assert chain[-1] == fz["rules_sha256"] == file_sha(RULES_REL) == sha("HEAD")
     assert all(r["naveh_ok"].startswith("Naveh ") for r in fz["re_registrations"])
-    last = fz["re_registrations"][-1]
+    last = [r for r in fz["re_registrations"] if "references" in r][-1]       # the last that changed [exit]
     assert last["references"] == {k: v["sha256"] for k, v in rules_at("HEAD")["exit"]["references"].items()}
 
 
 def test_each_candidate_tag_names_its_commit_and_the_references_stand():
-    """rc1 and rc2 are local tags on their recorded commits. The references stand: src at the last candidate equals
-    src where P2's fits ran, but costs_008.json (T057; the re-registration names them)."""
+    """rc1, rc2 and rc3 are local tags on their recorded commits. The references stand: src at the last candidate
+    equals src where P2's fits ran, but costs_008.json (T057; the re-registration names them). rc2's record was
+    re-judged after its fits (fit_head); rc3's fits ran at the record's own repo_head."""
     for tag, commit in CANDIDATES.items():
         assert git("rev-parse", f"{tag}^{{commit}}").stdout.startswith(commit), tag
     last = max(CANDIDATES, key=lambda t: t.split("rc")[1])
     assert last == B.CANDIDATE_TAG
     refs = load("refs")
-    assert refs["fit_head"].startswith(RC2_FITS_AT) and refs["candidate"]["tag"] == B.CANDIDATE_TAG
-    moved = git("diff", "--name-only", refs["fit_head"], B.CANDIDATE_TAG, "--", "src").stdout.split()
+    fits_at = refs.get("fit_head") or refs["repo_head"]
+    assert fits_at.startswith(RC3_FITS_AT) and refs["candidate"]["tag"] == B.CANDIDATE_TAG
+    moved = git("diff", "--name-only", fits_at, B.CANDIDATE_TAG, "--", "src").stdout.split()
     assert [f for f in moved if f != B.COSTS_REL] == [], moved
 
 
@@ -387,8 +413,14 @@ _TAG = ("19720a6 (Naveh 2026-12-10, 'Move the tag to the ship commit'): check (a
         "test_the_rc2_refs_record_may_be_rejudged_and_each_check_refuses_its_plant)")
 _ORDER = ("bb0a191: the references and costs_008.json are moved into place after the record instead of before it; the "
           "fits, their sha256 and the verdict are computed as before (the order is why the record read development)")
+_RC3_CLI = ("af63f74 (rc3's code fixes, Naveh 2026-12-14 'Fix all 22'): compare_cli's element calls `sraging.cli.main` "
+            "with `compare`, which runs _main_compare; it prints and writes through none of the names af63f74 changed. "
+            "In cli.py those are help and description strings (build_parser, _add_compare, _add_fit_set, _add_clean: "
+            "argparse parses the same argv to the same namespace) and _print_result, _shape_column, provenance_line, "
+            "cost_line and window_refused, which fit-cohort and fit-set call; in check.py, add_parser's help strings "
+            "and box_flags, shape_reading and _protocol, which check and report call")
 #: src/ commits after a result, each checked: sha -> ((files), reason)
-REVIEWED: dict = {}
+REVIEWED: dict = {"af63f74": (("src/sraging/check.py", "src/sraging/cli.py"), _RC3_CLI)}
 #: tools/ names changed after a result, each checked: "tools/<file>.py:<name>" -> ((shas), reason)
 REVIEWED_FUNCTIONS: dict = {
     "tools/acceptance_008.py:phase_refs": (("bb0a191", "cdf42e1"), _ORDER + "; " + _REJUDGE),
@@ -399,8 +431,18 @@ REVIEWED_FUNCTIONS: dict = {
 _RE1 = ("579be45, re-registration 1 (Naveh 2026-12-10, 'Yes: E 4.8, T 5.9, WEXAC 8', freeze_008.json): caps E and T "
         "and the WEXAC total rose for the strict re-run; a cap decides only when a cell stops, and each record's own "
         "cap is read from the rules it ran with (test_each_result_records_its_cap_and_stayed_under_it)")
+_RE3 = ("626bef4, re-registration 3 (Naveh 2026-12-13, 'Raise L to 4.0, Mac to 18', freeze_008.json): cap L and the "
+        "Mac total rose for the rehearsal's fits with combinations; no committed record ran in cell L, and the Mac "
+        "total decides only when a run would start past it")
+_RE4 = ("d887cbb, re-registration 4 (Naveh 2026-12-14, 'Fix all 22, re-run P1-P3', freeze_008.json): caps E, T and B and "
+        "both totals rose for rc3; a cap decides only when a cell stops, and each record's own cap is read from the rules "
+        "it ran with")
+_RE5 = ("8b7b871, re-registration 5 (Naveh 2026-12-14, 'E 7.2, B 5.0, Mac 21.5' and 'H 2.8, A 5.2; totals per "
+        "session', freeze_008.json): caps E, B, H and A and the Mac total rose; a cap decides only when a cell stops, "
+        "and each record's own cap is read from the rules it ran with")
+_RE_ALL = ("579be45", "626bef4", "d887cbb", "8b7b871"), "; ".join((_RE1, _RE3, _RE4, _RE5))
 #: rules sections changed after a result, each checked: (phase or "*", section) -> ((shas), reason)
-REVIEWED_SECTIONS: dict = {("*", "caps"): (("579be45",), _RE1), ("*", "budget"): (("579be45",), _RE1)}
+REVIEWED_SECTIONS: dict = {("*", "caps"): _RE_ALL, ("*", "budget"): _RE_ALL}
 
 
 def ran_at(phase) -> str:
@@ -540,16 +582,21 @@ def test_each_result_ran_at_the_code_and_rules_it_reads_now(phase):
 
 
 def test_staleness_sees_a_code_change_and_a_rules_change_and_not_a_comment():
-    """Planted: bb0a191 rewrote phase_refs after the fits' head, and refs' fits reach it; re-registration 1 changed
-    [caps] after f0's first head. Twin: a docstring-only change is not content."""
+    """Planted: bb0a191 rewrote phase_refs after rc2's fits' head, and refs' fits reach it; without its REVIEWED entry,
+    af63f74's check.py is a stale item of compare_cli (code), and re-registration 5 (8b7b871) a stale [caps] of rc3's
+    refs (rules); re-registration 1 changed [caps] after f0's first head. Twin: a docstring-only change is not
+    content."""
     assert ("tools/acceptance_008.py", "phase_refs") in reach_code(ELEMENT["refs"])[0]
     assert "bb0a191" in name_changes("tools/acceptance_008.py", "phase_refs", RC2_FITS_AT)
-    saved = dict(REVIEWED_FUNCTIONS)
-    try:
-        REVIEWED_FUNCTIONS.clear()
-        assert any(nm == "phase_refs" for _, nm, _ in stale_items("refs"))
-    finally:
-        REVIEWED_FUNCTIONS.update(saved)
+    for table, phase, item in ((REVIEWED, "compare_cli", ("src/sraging/check.py", None, ["af63f74"])),
+                               (REVIEWED_SECTIONS, "refs", (RULES_REL, "[caps]", ["8b7b871"]))):
+        saved = dict(table)
+        try:
+            table.clear()
+            assert item in stale_items(phase), phase
+        finally:
+            table.update(saved)
+        assert item not in stale_items(phase), phase
     assert "579be45" in [s[:7] for s in _commits("e27dc21", RULES_REL)]
     assert A3.without_docstrings('def f():\n    """a"""\n    return 1  # b\n') == \
         A3.without_docstrings("def f():\n    return 1\n")

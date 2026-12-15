@@ -39,9 +39,10 @@ the lower and the upper end, whether it is box-limited and the box edge that set
     \code{side} is \code{"lower"}, otherwise the upper end. The edge is \code{label_info.edge}, or ``unknown edge''.
     Any other kind marks no end.
   \item If \code{label_info} is empty or null ([T-ENGINE-LABELINFO]), the label text is read. The claim has a
-    box-limited end when the text contains ``box-limited'', ``set by the box'' or ``set by the kappa box''. That end is
-    the lower end when the text contains ``lower end set by the'' or ``lower end is set by the'', and the upper end
-    otherwise. The edge is read from \code{NAME<=N} or \texttt{NAME\_max = N} in the text and written as \code{NAME<=N};
+    box-limited end when the text contains ``box-limited'', ``set by the box'' or ``set by the kappa box''. Each side is
+    read from its own words (spec 008 T069): the lower end when the text contains ``lower end set by the'' or ``lower
+    end is set by the'', the upper end when it contains ``upper end set by the'', ``upper end is set by the'' or ``open
+    above'', both when it names both, and the upper end when it names neither. The edge is read from \code{NAME<=N} or \texttt{NAME\_max = N} in the text and written as \code{NAME<=N};
     otherwise it is ``unknown edge''.
 \end{enumerate}
 So a closed shape alone does not mean two data-determined ends. The public example's install-check reference shows it.
@@ -65,7 +66,8 @@ The report words each claim with these flags \src{report/content.py:_wording, _s
 claim whose upper end the box set prints as ``$\ge$ LO (upper end set by the box, EDGE)''. One whose lower end the box
 set prints as ``$\le$ HI (lower end set by the box, EDGE)''. One with both prints as ``not determined by the data
 inside the prior box''. The shape column then reads ``lower end only (upper end set by the box)'', or its mirror, or
-``both ends set by the box''. The value at $\hat\theta$ of a claim open on one side reads ``not a value to quote: open
+``both ends set by the box''; a one-sided claim whose only end the box set reads ``not determined (its only end is the
+box's)'' \src{check.py:shape_reading}, and the terminal's claims table prints the same column (T069). The value at $\hat\theta$ of a claim open on one side reads ``not a value to quote: open
 above'' (or below).
 
 \subsection{\texorpdfstring{\texttt{check}}{check} in install mode}\label{sec:chk-install}
@@ -159,13 +161,13 @@ pins and P1 measured against. The sidecar holds $\tau$~=~%
 \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{tau_dex}{g}{0.001} dex, $\tau_\ell$~=~%
 \verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{tau_loglik}{g}{0.0001} nats, the spreads
 $d$ and $d_\ell$, the hosts, the rule, the record's path, and \code{reference_sha256}, which begins
-\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{reference_sha256}{.12}{916698499992}.
+\verify{examples/results/itp_c2016_het3_control_female_ref_nocomb.tau.json}{reference_sha256}{.12}{a70ff0b1c5c8}.
 P2 recorded the same for the reference it fitted with
 \idv\verify{tests/acceptance/results/refs_008.json}{runs.nocomb.calibrator}{}{profile_jax2@1.0.1} at
-\verify{tests/acceptance/results/refs_008.json}{candidate.tag}{}{v0.2.0rc2}'s commit
-\verify{tests/acceptance/results/refs_008.json}{candidate.commit}{.7}{73896a1}
-(\verify{tests/acceptance/results/refs_008.json}{references.nocomb.sha256}{.12}{916698499992}), and so did P1 for its
-Mac fit (\verify{tests/acceptance/results/tau_008.json}{mac.sha256}{.12}{916698499992}); \code{tau_sidecar} compares the
+\verify{tests/acceptance/results/refs_008.json}{candidate.tag}{}{v0.2.0rc3}'s commit
+\verify{tests/acceptance/results/refs_008.json}{candidate.commit}{.7}{2fb4bb0}
+(\verify{tests/acceptance/results/refs_008.json}{references.nocomb.sha256}{.12}{a70ff0b1c5c8}), and so did P1 for its
+Mac fit (\verify{tests/acceptance/results/tau_008.json}{mac.sha256}{.12}{a70ff0b1c5c8}); \code{tau_sidecar} compares the
 full sha256.
 
 \paragraph{How P1 measured it.} The public example was fitted with the install-check command
@@ -187,7 +189,7 @@ and both ends of $\eps$. Then
 \end{equation}
 over the pairs of hosts $a,b$. The reference condition is that every categorical field is equal between every pair of
 hosts (\code{check}'s categorical layer) and $\tau\le0.03$ dex. P1 (\code{tau_008.json}, at
-\verify{tests/acceptance/results/tau_008.json}{repo_head}{.7}{bb0a191}, status
+\verify{tests/acceptance/results/tau_008.json}{repo_head}{.7}{8b7b871}, status
 \verify{tests/acceptance/results/tau_008.json}{status}{}{pass}) measured $d$~=~%
 \verify{tests/acceptance/results/tau_008.json}{d_dex}{.2e}{1.36e-08} dex and $d_\ell$~=~%
 \verify{tests/acceptance/results/tau_008.json}{d_loglik}{.2e}{1.47e-10} nats. So $\tau$ and $\tau_\ell$ are the floors,
@@ -260,8 +262,9 @@ $\eta$ 2, a rate 1, $\kappa$ 0). The time unit is reported, not failed \src{chec
 \paragraph{Then the claims.} With equal preparations, the claim set, the shapes, the box flags and edges, the checks,
 the warnings and the leverage label must be equal, as in install mode. The data-determined ends of $\eta$, $\eps$ and
 each combination must agree within the fixed \code{PROTOCOL_TAU_DEX}~=~0.03 dex (FR-009; the ceiling the reference
-condition puts on $\tau$). The log-likelihood is not compared. The library versions, \code{schema}, \code{status} and
-\code{runtime.x64} are reported, not gated: the tester's machine is theirs.
+condition puts on $\tau$). The log-likelihood is not compared. The library versions, \code{schema} and
+\code{runtime.x64} are reported, not gated: the tester's machine is theirs. The fit's \code{status} is gated, compared
+first (spec 008 T069): a fit that did not finish is not a preparation the protocol can pass on.
 
 \subsection{The plants}\label{sec:chk-plants}
 
@@ -274,7 +277,7 @@ must-fail plant that \code{check} passes is CODE and blocks the sessions
 \code{check} that passes everything, then passes against the real \code{check} (V)
 \src{tests/unit/test_check_plants.py}.
 
-P3 (\code{plants_008.json}, at \verify{tests/acceptance/results/plants_008.json}{repo_head}{.7}{4a9fc36}) ran the
+P3 (\code{plants_008.json}, at \verify{tests/acceptance/results/plants_008.json}{repo_head}{.7}{ebe4e3d}) ran the
 \verify{tests/acceptance/results/plants_008.json}{n_plants}{d}{15} plants of Table~\ref{tab:chk-plants} at P1's $\tau$~=~%
 \verify{tests/acceptance/results/plants_008.json}{tau_dex}{g}{0.001} dex and $\tau_\ell$~=~%
 \verify{tests/acceptance/results/plants_008.json}{tau_loglik}{g}{0.0001} nats, passed as options (the sidecar's
@@ -381,8 +384,9 @@ _check_fit_csv, _delta_diff}. A ComparisonResult takes two CSVs, control then ar
     version that fitted it and the one that made the report, and a one-line verdict (``clean'' or what fired; a check
     not run is named NOT RUN);
   \item data against the fit: Figure 1, the Kaplan--Meier curve with its 95\,\% band and the FP survival curve at both
-    $\kappa$ ends (\code{plots.overlay}); Figure 2, the binned hazard on a log axis (one equal-width bin per 15 deaths,
-    5 to 20 bins) with the model hazard at both $\kappa$ ends;
+    $\kappa$ ends (\code{plots.overlay}); Figure 2, the binned hazard on a log axis (one bin per 15 deaths, 5 to 20
+    bins, the inner edges at the deaths' age quantiles, \src{report/content.py:hazard_edges}) with the model hazard at
+    both $\kappa$ ends;
   \item the claims table, worded by \S\ref{sec:chk-box}; $\hat\kappa$ and raw $\hat\beta$ read ``representative point
     on a ridge, not an estimate'' in place of a value (X);
   \item the combinations' mode, or ``combinations not run: the data-determined removal quantity $\bar r/\eta$ is not

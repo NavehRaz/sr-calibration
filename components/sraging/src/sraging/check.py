@@ -26,6 +26,7 @@ _BOX_TEXT = re.compile(r"box-limited|set by the (?:kappa )?box")
 _EDGE_LE = re.compile(r"\b([A-Za-z][A-Za-z_]*)\s*<=\s*([0-9][0-9.eE+-]*)")
 _EDGE_MAX = re.compile(r"\b([A-Za-z]+)_max\s*=\s*([0-9][0-9.eE+-]*)")
 _LOWER_SIDE = re.compile(r"lower end (?:is )?set by the")
+_UPPER_SIDE = re.compile(r"upper end (?:is )?set by the|open above")
 UNKNOWN_EDGE = "unknown edge"
 
 
@@ -51,9 +52,31 @@ def box_flags(claim: dict) -> dict:
     text = claim.get("label") or ""
     if not _BOX_TEXT.search(text):
         return out
-    side = "lo" if _LOWER_SIDE.search(text) else "hi"
-    out[side] = {"box_limited": True, "edge": _edge_from_text(text)}
+    # R6 (T069, Naveh "Fix both"): each side from its own words, so a label naming both ends marks both; a box-limited
+    # label naming no side is the upper end's, as before
+    lo, hi = bool(_LOWER_SIDE.search(text)), bool(_UPPER_SIDE.search(text))
+    for side in (("lo",) if lo else ()) + (("hi",) if hi or not lo else ()):
+        out[side] = {"box_limited": True, "edge": _edge_from_text(text)}
     return out
+
+
+def shape_reading(claim: dict, flags: dict | None = None) -> str:
+    """A claim's shape as the report's and the terminal's shape column print it (T063; T069 R05, R06): an end the box
+    set is never read as the data's, so a closed claim with a box end is one-sided, and a one-sided claim whose only
+    end is the box's is not determined."""
+    f = box_flags(claim) if flags is None else flags
+    shape = claim.get("shape")
+    lo, hi = f["lo"]["box_limited"], f["hi"]["box_limited"]
+    if shape == "closed":
+        if lo and hi:
+            return "both ends set by the box"
+        if hi:
+            return "lower end only (upper end set by the box)"
+        if lo:
+            return "upper end only (lower end set by the box)"
+    if (shape == "upper_bound" and hi) or (shape == "lower_bound" and lo):
+        return "not determined (its only end is the box's)"
+    return shape
 
 
 # ================================================================================ check (FR-008, FR-009; R7; T019)
@@ -455,6 +478,9 @@ def _convert_claims(cm, frm, to) -> dict:
 
 def _protocol(m, r) -> _Acc:
     acc = _Acc()
+    # T069 (Naveh "Fix both"): a fit that did not finish is not a preparation the protocol can pass on, so status is
+    # gated (categorical) in protocol mode; schema and runtime.x64 stay reported
+    acc.cat("status", m.get("status"), r.get("status"))
     pm, pr = _preparation(m), _preparation(r)
     differing = [k for k in PREPARATION if pm[k] != pr[k]]
     units_only = (differing == ["time_unit"] and (m.get("cohort") or {}).get("data_unit") == "days"
@@ -478,7 +504,6 @@ def _protocol(m, r) -> _Acc:
         acc.exclude("combinations", NOT_RUN)
     acc.exclude("libraries", "reported, not gated: the tester's machine is theirs")
     acc.report("schema", m.get("schema"), r.get("schema"))
-    acc.report("status", m.get("status"), r.get("status"))
     acc.report("runtime.x64", _x64(m), _x64(r))
     lm, lr = _libraries(m), _libraries(r)
     for lib in (*LIBRARIES, "python"):
@@ -613,18 +638,18 @@ def add_parser(subparsers):
         description="Compare MINE (a FitResult JSON) with REFERENCE. Install mode (the default): every categorical "
                     "field equal, the data-determined ends within tau and the log-likelihood within tau_loglik, tau "
                     "from the reference's sidecar <stem>.tau.json or from --tau and --tau-loglik. --protocol: the "
-                    "preparation fields first (the data fingerprint, n, deaths, censored, delta, window, time unit, "
-                    "calibrator, combinations), then shapes, box flags, checks, warnings and the leverage label, and "
+                    "fit's status and the preparation fields first (the data fingerprint, n, deaths, censored, delta, "
+                    "window, time unit, calibrator, combinations), then shapes, box flags, checks, warnings and the leverage label, and "
                     "the ends within 0.03 dex. Exit 0 PASS, 1 FAIL, 2 usage, 4 refused by name, 5 other.")
     q.add_argument("mine", metavar="MINE.json", help="your FitResult (sraging fit-cohort --json)")
     q.add_argument("reference", metavar="REFERENCE.json", help="the reference FitResult")
     q.add_argument("--protocol", action="store_true",
-                   help="compare preparations (B1): fixed 0.03 dex, no log-likelihood; both results need "
-                        "cohort.data_sha256 and a named time unit")
+                   help="compare how two people prepared the same cohort: 0.03 dex (dex: log10 units) on the "
+                        "ends, no log-likelihood; both results need a data fingerprint and a named time unit")
     q.add_argument("--tau", type=float, metavar="DEX",
-                   help="the tolerance on the data-determined ends, in dex (only without a matching sidecar)")
+                   help="the tolerance on the data-determined ends, in dex (log10 units; only without a matching sidecar)")
     q.add_argument("--tau-loglik", type=float, metavar="NATS",
-                   help="the tolerance on the maximised log-likelihood, in nats (given with --tau)")
+                   help="the tolerance on the maximised log-likelihood, in nats (natural-log units; given with --tau)")
     q.add_argument("--json", metavar="OUT", help="also write the check result (sraging.check/1) here")
     return q
 

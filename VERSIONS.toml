@@ -22,7 +22,7 @@ preprint = "TBD"                       # bioRxiv DOI once posted
 id      = "sraging"
 kind    = "code"
 repo    = "~/code/sraging"
-ref     = "v0.2.0rc2"                  # release candidate 2026-12-10: commit 5e90e5e (local tag, not pushed), spec 008; sent by the sraging session (manifest change 20261210-151758; Naveh T054: the methods session edits). Released 0.1.0 had "v0.1.1" (d368157)
+ref     = "v0.2.0rc3"                  # release candidate 3, 2026-12-15: commit 1634c58 (local annotated tag, not pushed), spec 008, the T068 rehearsal's fixes; sent by the sraging session (manifest change 20261215-131116; Naveh T054: the methods session edits). Released 0.1.0 and 0.1.1 had "v0.1.1" (d368157)
 paths   = ["src", "pyproject.toml", "uv.lock", "README.md", "docs/algorithms", "docs/user", "NOTICE", "examples", "divergences", "tests", "tools"]   # docs/planning and specs are internal process, not released; tools/ holds the test and acceptance harnesses the tests import
 # tests: Naveh 2026-11-23 ("the tests and their results should be easily accessible"). Left out: the data-cleaning
 # tests of spec 005 and the project inventory, which name or pin the studies' unpublished files.

@@ -615,13 +615,13 @@ The worked example's cohort under `profile_jax2`:
 <!-- verify-output:examples/results/itp_c2016_het3_control_female_jax2.json -->
 ```text
 sraging 0.1.0 · calibrator profile_jax2@1.0.1 · n=304 (303 deaths, 1 censored) · delta=1 · fit cost 2084 CPU-s (measured)
-parameter  claim           theta-hat        lower        upper  label
-eta        closed         3.5791e-05   1.5422e-05   0.00021462  two-sided 95% profile-likelihood interval · open above: box-limited (kappa<=300): the upper end is set by the box, not by the data
-beta       closed           0.031667     0.010649       132.17  two-sided 95% profile-likelihood interval; theta-hat for kappa and raw beta is one point on a flat ridge; it depends on the start and the box and is not a regression target; its upper end is set by the kappa box (kappa_max = 300), not by the data (spec 003's kappa_max = 3000 study): read it as a lower bound; the data determine combinations such as r-bar and beta/(1+kappa) · open above: box-limited (kappa<=300): the upper end is set by the box, not by the data
-epsilon    closed          0.0023692   0.00081315     0.015788  two-sided 95% profile-likelihood interval
-kappa      none                0.001                            not determined by the data inside the prior box (the profile does not close on either side); the value shown is the fit's representative point, not an estimate; theta-hat for kappa and raw beta is one point on a flat ridge; it depends on the start and the box and is not a regression target
-eta_over_eps closed           0.015107     0.011308     0.021478  open above: box-limited (kappa<=300): the upper end is set by the box, not by the data
-rbar_over_eta closed             878.65       629.76       1207.7  
+parameter  claim                                        theta-hat        lower        upper  label
+eta        lower end only (upper end set by the box)   3.5791e-05   1.5422e-05   0.00021462  two-sided 95% profile-likelihood interval · open above: box-limited (kappa<=300): the upper end is set by the box, not by the data
+beta       lower end only (upper end set by the box)     0.031667     0.010649       132.17  two-sided 95% profile-likelihood interval; theta-hat for kappa and raw beta is one point on a flat ridge; it depends on the start and the box and is not a regression target; its upper end is set by the kappa box (kappa_max = 300), not by the data (spec 003's kappa_max = 3000 study): read it as a lower bound; the data determine combinations such as r-bar and beta/(1+kappa) · open above: box-limited (kappa<=300): the upper end is set by the box, not by the data
+epsilon    closed                                       0.0023692   0.00081315     0.015788  two-sided 95% profile-likelihood interval
+kappa      none                                             0.001                            not determined by the data inside the prior box (the profile does not close on either side); the value shown is the fit's representative point, not an estimate; theta-hat for kappa and raw beta is one point on a flat ridge; it depends on the start and the box and is not a regression target
+eta_over_eps lower end only (upper end set by the box)     0.015107     0.011308     0.021478  open above: box-limited (kappa<=300): the upper end is set by the box, not by the data
+rbar_over_eta closed                                          878.65       629.76       1207.7  
 loglik -1956.3349841006857  (wall 8086 s, cpu 2084 s)
 leverage: flat_valley_slide -- dropped row 74 (age 53, death); eta/eps 1.2104x, rbar/eta 0.83967x, eta 0.55502x, eps 0.45854x; refit gains 0.51419 nats (by the MLE stage); cost 133.61 s CPU (6% of the fit)
 note: profile_jax2's claims assume no external mortality: on the tester's hazard arm v0.3.3's closed eta claims covered the truth 8 times in 261 (PREREG_C:104); use profile_jax2_h for a cohort with external deaths

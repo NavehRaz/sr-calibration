@@ -214,9 +214,9 @@
   },
   "n_eval": 0,
   "n_grad": 11903,
-  "compile_s": 0.6932424160186201,
-  "seed_s": 19.455247499980032,
-  "mle_s": 33.92566012497991,
+  "compile_s": 1.3179743750952184,
+  "seed_s": 31.394067166140303,
+  "mle_s": 51.764328290941194,
   "solver": {
    "N": 900,
    "dt": 0.0003831620814843195,
@@ -802,7 +802,7 @@
     "floor_binds": false
    }
   },
-  "code": "sraging 0.2.0rc2 @ 73896a1361af; numerics jax2; calibrator profile_jax2@1.0.1",
+  "code": "sraging 0.2.0rc3 @ 2fb4bb025133; numerics jax2; calibrator profile_jax2@1.0.1",
   "kappa_ends": {
    "definition": "archive points within 1.92 nats of ll_best",
    "kappa_lo": 0.0010000000000000002,
@@ -907,7 +907,7 @@
     "screen_mass": 1e-06
    },
    "n_screened": 0,
-   "cost_s": 0.6582100000005084
+   "cost_s": 0.7030690000001414
   },
   "leverage": {
    "version": "003f/2",
@@ -1088,7 +1088,7 @@
     ],
     "loglik_stage": -1942.131363545952,
     "relabelled": 0,
-    "cpu_s": 65.90533200000027,
+    "cpu_s": 81.08500700000059,
     "start": "mle_stage"
    },
    "refits": {
@@ -1103,7 +1103,7 @@
      ],
      "loglik_stage": -1942.131363545952,
      "relabelled": 0,
-     "cpu_s": 65.90533200000027
+     "cpu_s": 81.08500700000059
     },
     "warm": {
      "status": "ok",
@@ -1118,7 +1118,7 @@
      "plateau": false,
      "n_grad": 41,
      "exc_counts": {},
-     "cpu_s": 8.60394499999984
+     "cpu_s": 10.3164969999998
     }
    },
    "n_tied_top": 1,
@@ -1170,7 +1170,7 @@
     ],
     "ll_ref": -1956.3349841006857,
     "ll_warm": -1956.3349841006857,
-    "cpu_s": 3.5891050000000178
+    "cpu_s": 4.330791000000318
    },
    "warm_termination": {
     "status": "ok",
@@ -1179,11 +1179,11 @@
     "nit": 0,
     "nfev": 15,
     "moved": 0.0,
-    "cpu_s": 3.6045039999999062
+    "cpu_s": 4.261335000000145
    },
    "cost": {
-    "cpu_s": 89.99227500000052,
-    "share_of_fit": 0.0527095975127948
+    "cpu_s": 109.3837569999996,
+    "share_of_fit": 0.040762344801943476
    }
   },
   "notes": [
@@ -1199,13 +1199,13 @@
   ]
  },
  "timing": {
-  "wall_s": 5896.902784582926,
-  "cpu_s": 1707.322371
+  "wall_s": 8287.727128916886,
+  "cpu_s": 2683.451051
  },
  "provenance": {
   "package": {
-   "version": "0.2.0rc2",
-   "git_sha": "73896a1361af7a13063a9f9e5d6e4d7d0baad455",
+   "version": "0.2.0rc3",
+   "git_sha": "2fb4bb0251331e74dce737b105ae097070fc54da",
    "dirty": false
   },
   "numerics": "jax2",
@@ -1247,7 +1247,7 @@
    "machine": "arm64",
    "node": "MC06268844"
   },
-  "created_at": "2026-12-10T10:20:51Z"
+  "created_at": "2026-12-14T13:29:03Z"
  },
  "nuisance": null,
  "mechanisms": {
@@ -1273,12 +1273,12 @@
    "eta_over_eps",
    "rbar_over_eta"
   ],
-  "cost_s": 4064.1786629999997,
-  "fit_cost_s": 1707.322371,
+  "cost_s": 5146.1169549999995,
+  "fit_cost_s": 2683.451051,
   "evals": 26726,
   "param_claims_contradicted": [],
   "combination_claims_contradicted": [],
-  "ratio_to_fit": 2.380440116074599,
+  "ratio_to_fit": 1.9177234304617838,
   "order": [
    "eta_over_eps",
    "rbar_over_eta"

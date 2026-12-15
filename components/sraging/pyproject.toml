@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sraging"
-version = "0.2.0rc2"
+version = "0.2.0rc3"
 description = "The SR (saturating-removal) ageing model: Fokker-Planck/JAX fitting of survival data."
 readme = "README.md"
 requires-python = "==3.14.*"

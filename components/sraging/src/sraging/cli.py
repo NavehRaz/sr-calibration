@@ -33,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True, parser_class=_Parser)
     f = sub.add_parser("fit-cohort", help=f"fit one cohort (default calibrator {registry.DEFAULT})",
                        description=f"Fit one survival cohort (CSV: age, event) with a calibrator (default "
-                                   f"{registry.DEFAULT}). See contracts/cli.md.")
+                                   f"{registry.DEFAULT}). See docs/user/tutorial.md and docs/user/prepare-data.md.")
     f.add_argument("--csv", required=True, help="two columns: age, event (1 death, 0 right-censored)")
     g = f.add_mutually_exclusive_group(required=True)
     g.add_argument("--delta", type=float, help="recording resolution, in the ages' units (> 0)")
@@ -43,10 +43,10 @@ def build_parser() -> argparse.ArgumentParser:
     f.add_argument("--time-unit", default="input units", help="label for theta-hat's time unit")
     f.add_argument("--window", nargs=2, type=float, metavar=("LO", "HI"),
                    help="fit the time range [LO, HI] (HI may be inf), as the tester's window rule applies it; only "
-                        "profile_jax2_w (h = 0) and profile_jax2_h (h fitted) fit a window (spec 006)")
+                        "profile_jax2_w (h = 0) and profile_jax2_h (h fitted) fit a window")
     f.add_argument("--calibrator", default=registry.DEFAULT, help=f"NAME[@VERSION] (default {registry.DEFAULT}; also "
                                                                     "profile_jax2_h, profile_jax2_w (fits a window), "
-                                                                    "profile_v033, profile_engine (opt-in, spec 006b))")
+                                                                    "profile_v033, profile_engine (opt-in))")
     cg = f.add_mutually_exclusive_group()
     cg.add_argument("--combinations", choices=("lead", "all"), default=None,
                     help="jax2 calibrators: 'lead' (the default, the frozen lead group) or 'all' (all six); "
@@ -64,8 +64,9 @@ def build_parser() -> argparse.ArgumentParser:
 def _add_compare(sub):
     """spec 008 FR-011 (research R11): a thin wrapper over spec 007's sraging.compare.compare."""
     from sraging.compare.scope import EXPERIMENTAL_LINE
-    q = sub.add_parser("compare", help="compare a treated arm with its own control (experimental, spec 007)",
-                       description=f"{EXPERIMENTAL_LINE}. Reads both CSVs as cohorts with the same data options, calls "
+    q = sub.add_parser("compare", help="compare a treated arm with its own control (experimental)",
+                       description=f"{EXPERIMENTAL_LINE.replace(' (spec 007)', '')}. Reads both CSVs as cohorts with "
+                                   "the same data options, calls "
                                    "sraging.compare.compare and prints its decision, effects and coverage label; "
                                    "--json writes the ComparisonResult.")
     q.add_argument("--control", required=True, help="the control's CSV (age, event)")
@@ -162,19 +163,19 @@ def _add_input(q, *, cage):
 
 def _add_fit_set(sub):
     from sraging import registry
-    q = sub.add_parser("fit-set", help="fit every cohort of a set, one spawned process per fit (spec 005)",
+    q = sub.add_parser("fit-set", help="fit every cohort of a set, one spawned process per fit",
                        description="Fit each cohort of a long CSV or a directory in its own process, W at a time; "
-                                   "results do not depend on W. See specs/005-data-plots-cli/contracts/cli.md.")
+                                   "results do not depend on W.")
     _add_input(q, cage=False)
     q.add_argument("--calibrator", default=registry.DEFAULT, help=f"NAME[@VERSION] (default {registry.DEFAULT})")
     q.add_argument("--window", nargs=2, type=float, metavar=("LO", "HI"),
-                   help="fit every cohort on [LO, HI] (HI may be inf); profile_jax2_w or profile_jax2_h (spec 006)")
+                   help="fit every cohort on [LO, HI] (HI may be inf); profile_jax2_w or profile_jax2_h")
     q.add_argument("--workers", type=int, default=1, help="processes at a time (default 1); provenance only")
     q.add_argument("--out", required=True, help="writes <cohort>.json, summary.csv and run.json here")
 
 
 def _add_clean(sub):
-    q = sub.add_parser("clean", help="the MAD cage cleaning: flags, removes only with --drop (spec 005)",
+    q = sub.add_parser("clean", help="the MAD cage cleaning: flags, removes only with --drop",
                        description="Judge each cage against the others of its cohort (sraging.cleaning). Writes "
                                    "cleaning.csv and cleaning.json; a cleaned set only with --drop.")
     _add_input(q, cage=True)
@@ -212,14 +213,19 @@ def _print_result(r, args, out):
                      f"CPU-s")
     else:                              # spec 003: the calibrator's own measured cost (no declared reference cost)
         cost_text = f"fit cost {_fmt(r.timing.get('cpu_s'))} CPU-s (measured)"
+    win = (r.diagnostics or {}).get("window") or {}
+    fitted = (f" as given · fitted on the window: {win['n_rows_kept']} rows, {win['n_deaths_fitted']} deaths"
+              if win.get("n_rows_kept") is not None and win.get("n_deaths_fitted") is not None else "")   # T069 R10
     print(f"sraging {sraging.__version__} · calibrator {cal.get('name')}@{cal.get('version')} · "
-          f"n={c['n']} ({c['n_deaths']} deaths, {c['n_censored']} censored) · {res} · {cost_text}",
+          f"n={c['n']} ({c['n_deaths']} deaths, {c['n_censored']} censored){fitted} · {res} · {cost_text}",
           file=out)
     th = r.theta_hat.as_dict() if r.theta_hat is not None else {}
-    print(f"{'parameter':10s} {'claim':12s} {'theta-hat':>12s} {'lower':>12s} {'upper':>12s}  label",
+    shapes = [_shape_column(cl) for cl in r.claims]                         # T069 R06: as the report reads them
+    w = max([12] + [len(s) for s in shapes])
+    print(f"{'parameter':10s} {'claim':{w}s} {'theta-hat':>12s} {'lower':>12s} {'upper':>12s}  label",
           file=out)
-    for cl in r.claims:
-        print(f"{cl.parameter:10s} {cl.shape:12s} {_fmt(th.get(cl.parameter, cl.point)):>12s} {_fmt(cl.lower):>12s} "
+    for cl, shape in zip(r.claims, shapes):
+        print(f"{cl.parameter:10s} {shape:{w}s} {_fmt(th.get(cl.parameter, cl.point)):>12s} {_fmt(cl.lower):>12s} "
               f"{_fmt(cl.upper):>12s}  {cl.label}", file=out)
     print(f"loglik {r.loglik!r}  (wall {_fmt(r.timing.get('wall_s'))} s, cpu {_fmt(r.timing.get('cpu_s'))} s)",
           file=out)
@@ -251,13 +257,22 @@ def _print_result(r, args, out):
     print(provenance_line(r), file=out)
 
 
+def _shape_column(cl) -> str:
+    """The claims table's shape column (T069 R06): `sraging.check.shape_reading` on the claim, as the report's."""
+    from sraging.check import shape_reading
+    d = cl.to_dict() if hasattr(cl, "to_dict") else dict(vars(cl))
+    return shape_reading(d)
+
+
 def provenance_line(r) -> str:
     """The run's provenance line. For profile_engine, whose J grid has no single dt (dt and dt_ceiling are None), the
     grid's policy and mesh summary are printed instead ([T-ENGINE-CLI-PROVENANCE], spec 008 FR-013); every other
     calibrator's line is unchanged."""
     p = r.provenance
     pk, g = p.get("package", {}), p.get("grid", {})
-    head = (f"provenance: sraging {pk.get('version')} @ {str(pk.get('git_sha'))[:12]}"
+    sha = str(pk.get("git_sha"))
+    sha = sha[:12] if all(ch in "0123456789abcdef" for ch in sha) else sha      # T069 R09: never cut a reason
+    head = (f"provenance: sraging {pk.get('version')} @ {sha}"
             f"{' (dirty)' if pk.get('dirty') else ''} · numerics {p.get('numerics')} · engine {p.get('engine')} · ")
     if (p.get("calibrator") or {}).get("name") == "profile_engine" and g.get("policy"):
         m = g.get("mesh") or {}
@@ -298,7 +313,8 @@ def cost_line(name: str, version: str, mode: str, costs: dict) -> str:
     if e is None:
         return NOT_MEASURED
     return (f"cost: {want} {_MODE_TEXT[mode]} took {e['cpu_s']:,.0f} CPU-s ({e['wall_s'] / 60.0:.0f} min) on "
-            f"{e['cohort']} (n {e['n']}, {e['host']}); your cohort's cost depends on its size and your machine.")
+            f"{e['cohort']} (n {e['n']}, {e['host']}); your cohort's cost depends on its data and your machine, not "
+            f"mainly on its size.")
 
 
 def _combinations_mode(name: str, combos) -> str:
@@ -329,7 +345,7 @@ def window_refused(calibrator: str):
     if spec.name in PJ.WINDOW_FITTERS and spec.version != "1.0.0":
         return None
     return (f"{spec.name}@{spec.version} does not fit a window; use profile_jax2_w (h = 0) or profile_jax2_h "
-            "(h fitted), which apply the tester's window rule (spec 006)")
+            "(h fitted), which apply the tester's window rule")
 
 
 def window_line(r):

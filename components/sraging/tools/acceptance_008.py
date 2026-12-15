@@ -815,7 +815,7 @@ def phase_f0(args):
 RC1_TAG = "v0.2.0rc1"
 #: the candidate whose src the references and tau are measured at: rc1 at T057/T058; rc2 after T063's report fixes
 #: (Naveh 2026-12-10: "Fix and re-run P1 and P2"), a src change, so a new P2, P1 and P3, re-registered at T064
-CANDIDATE_TAG = "v0.2.0rc2"
+CANDIDATE_TAG = "v0.2.0rc3"
 PUBLIC_CSV_REL = "examples/data/itp_c2016_het3_control_female.csv"
 #: the public example's fingerprint, computed from the raw CSV with the stdlib (tests/unit/test_fingerprint.py)
 PUBLIC_SHA256 = "52f4570d70993b771f04b911755805ffe078e782b20d36e94cea07e6d2af105e"
@@ -943,7 +943,7 @@ def _show_bytes(head: str, rel: str) -> bytes | None:
     return p.stdout if p.returncode == 0 else None
 
 
-def refs_rejudge_problems(prev: dict, record_commit: str, *, head: str = "HEAD", entries=None) -> list:
+def refs_rejudge_problems(prev: dict, record_commit: str, *, head: str = "HEAD", entries=None, tag: str | None = None) -> list:
     """Why a development-labelled P2 record may not be re-judged as an acceptance run without a refit (Naveh
     2026-12-10, "Re-judge, no refit"). rc2's record read development only because phase_refs moved its own outputs into
     place before writing it (fixed in bb0a191); the re-judge checks, from committed files at `head` and the Mac ledger,
@@ -958,16 +958,17 @@ def refs_rejudge_problems(prev: dict, record_commit: str, *, head: str = "HEAD",
         spans the record's writing;
     (e) the commit holding the record sits directly on the run's head (no commit during the run).
     Empty = the record stands for the candidate."""
+    tag = tag or CANDIDATE_TAG                         # the record's candidate (rc2's record names rc2's tag)
     import datetime
     import hashlib
     probs = []
     fit_commit = (prev.get("candidate") or {}).get("commit") or ""
     if prev.get("phase") != "refs" or prev.get("status") != "pass":
         probs.append("(a) not a passing refs record")
-    if (prev.get("candidate") or {}).get("tag") != CANDIDATE_TAG or not fit_commit or prev.get("repo_head") != fit_commit:
-        probs.append(f"(a) the run did not start at the commit its record names for {CANDIDATE_TAG}")
-    elif [f for f in A3.git("diff", "--name-only", fit_commit, CANDIDATE_TAG, "--", "src").split() if f != COSTS_REL]:
-        probs.append(f"(a) src at {CANDIDATE_TAG} differs from the run's commit {fit_commit[:7]} beyond {COSTS_REL}")
+    if (prev.get("candidate") or {}).get("tag") != tag or not fit_commit or prev.get("repo_head") != fit_commit:
+        probs.append(f"(a) the run did not start at the commit its record names for {tag}")
+    elif [f for f in A3.git("diff", "--name-only", fit_commit, tag, "--", "src").split() if f != COSTS_REL]:
+        probs.append(f"(a) src at {tag} differs from the run's commit {fit_commit[:7]} beyond {COSTS_REL}")
     for key, rel, *_ in REF_FITS:
         want = (prev.get("references") or {}).get(key, {}).get("sha256")
         raw = _show_bytes(head, rel)
@@ -978,7 +979,7 @@ def refs_rejudge_problems(prev: dict, record_commit: str, *, head: str = "HEAD",
         pkg = (json.loads(raw).get("provenance") or {}).get("package") or {}
         if not fit_commit or pkg.get("git_sha") != fit_commit or pkg.get("dirty") is not False:
             probs.append(f"(b) {rel}'s provenance is not the run's clean checkout: {pkg}")
-    moved = [f for f in A3.git("diff", "--name-only", fit_commit or CANDIDATE_TAG, head, "--", "src").split()
+    moved = [f for f in A3.git("diff", "--name-only", fit_commit or tag, head, "--", "src").split()
              if f != COSTS_REL]
     if moved:
         probs.append(f"(c) src changed since the run's commit: {moved}")
@@ -1267,6 +1268,89 @@ def phase_plants(args):
         sys.exit(1)
 
 
+# ------------------------------------------------------------------------------------------ the rehearsal (T068)
+REHEARSAL_DIR_REL = "specs/008-interface-release/review/rehearsal"
+REHEARSAL_SESSION_REL = "specs/008-interface-release/review/sessions/rehearsal.json"
+REHEARSAL_FINDINGS_REL = f"{REHEARSAL_DIR_REL}/findings.json"
+REHEARSAL_PROTOCOL_REL = f"{REHEARSAL_DIR_REL}/protocol_check.json"
+REHEARSAL_BLIND_REL = f"{REHEARSAL_DIR_REL}/blind_reference.json"
+REHEARSAL_KEYS_REL = (f"{REHEARSAL_DIR_REL}/agent/key_my_cohort.json",
+                      f"{REHEARSAL_DIR_REL}/agent/key_my_cohort_noA030.json")
+FINDING_CLASSES = ("MODEL", "CODE", "DOCS", "ENV", "USER", "MODALITY")
+
+
+def rehearsal_verdict(record_problems, protocol: dict, record: dict, findings: dict) -> dict:
+    """contracts/acceptance.md `rehearsal`: the session record validates (`record_problems` empty); its protocol check
+    against the blind reference PASSES, or each difference carries a class; every finding has an id and one of the
+    rules' classes; every DOCS and CODE finding names the candidate that fixed it (`fixed_in`) before any human
+    session. Until T069 ships those fixes the verdict is fail with `fixes_pending` listing them."""
+    reasons = []
+    if record_problems:
+        reasons.append(f"session record invalid: {record_problems}")
+    if protocol.get("verdict") != "PASS":
+        unclassified = [d.get("field") for d in protocol.get("differences") or [] if d.get("class") not in FINDING_CLASSES]
+        if unclassified or not protocol.get("differences"):
+            reasons.append(f"protocol check {protocol.get('verdict')} with unclassified differences {unclassified}")
+    ref_fp = protocol.get("reference_data_sha256")
+    if ref_fp and (record.get("fingerprints") or {}).get("reference") != ref_fp:
+        reasons.append("the record's reference fingerprint is not the blind reference's")
+    fs = findings.get("findings") or []
+    ids = [f.get("id") for f in fs]
+    bad = [f.get("id") for f in fs if not f.get("id") or f.get("class") not in FINDING_CLASSES]
+    if bad or len(set(ids)) != len(ids):
+        reasons.append(f"findings without an id or a rules class, or repeated ids: {bad}")
+    pending = [f["id"] for f in fs if f.get("class") in ("DOCS", "CODE") and not f.get("fixed_in")]
+    if pending:
+        reasons.append(f"{len(pending)} DOCS/CODE findings not yet fixed in a candidate (T069)")
+    by_class = {c: sum(1 for f in fs if f.get("class") == c) for c in FINDING_CLASSES}
+    return {"status": "fail" if reasons else "pass", "reasons": reasons, "fixes_pending": pending,
+            "findings_by_class": {c: n for c, n in by_class.items() if n}, "n_findings": len(fs)}
+
+
+def phase_rehearsal(args):
+    """T068 (FR-023, SC-004; cell L, fit-free here: the fits ran in the session and are charged to L): validate the
+    rehearsal's session record, recompute S1-S5, read the protocol check against the blind reference and the
+    observer's classified findings; rehearsal_008.json. Pass iff rehearsal_verdict (every DOCS and CODE finding fixed
+    in a later candidate, so the T068 run records fail with the fixes pending; T069 re-runs it naming rc3)."""
+    import sessions_008 as S
+    rec = json.load(open(os.path.join(REPO, REHEARSAL_SESSION_REL)))
+    try:
+        S.validate_record(rec)
+        problems = []
+    except S.SessionRecordError as e:
+        problems = [str(e)]
+    prot = json.load(open(os.path.join(REPO, REHEARSAL_PROTOCOL_REL)))
+    blind = json.load(open(os.path.join(REPO, REHEARSAL_BLIND_REL)))
+    findings = json.load(open(os.path.join(REPO, REHEARSAL_FINDINGS_REL)))
+    run = start("rehearsal", dev=args.dev)
+    budget = Budget("rehearsal", cap_for("rehearsal"))
+    if prot.get("reference", {}).get("sha256") != file_sha256(os.path.join(REPO, REHEARSAL_BLIND_REL)):
+        problems.append("protocol_check.json's reference is not the committed blind reference")
+    prot_v = {**prot, "reference_data_sha256": blind["cohort"]["data_sha256"]}
+    v = rehearsal_verdict(problems, prot_v, rec, findings)
+    s = S.recompute_s(rec)
+    print(f"[rehearsal] {v['status']}: record {'valid' if not problems else 'INVALID'}; protocol {prot['verdict']}; "
+          f"S {[s[k] for k in ('S1', 'S2', 'S3', 'S4', 'S5')]}; findings {v['findings_by_class']}; pending "
+          f"{len(v['fixes_pending'])}", flush=True)
+    rel = lambda p: {"path": p, "sha256": file_sha256(os.path.join(REPO, p))}   # noqa: E731
+    finish(run, {**v,
+                 "session": {**rel(REHEARSAL_SESSION_REL), "pseudonym": rec["pseudonym"], "kind": rec["kind"],
+                             "s": {k: s[k] for k in ("S1", "S2", "S3", "S4", "S5")}, "why": s.get("why"),
+                             "misreadings": rec["reading"]["misreadings"], "t": rec["t"],
+                             "wall_min": rec["wall_min"], "fits": rec["fits"],
+                             "sr_calibration_commit": rec["sr_calibration_commit"],
+                             "sraging_commit": rec["sraging_commit"]},
+                 "protocol_check": {**rel(REHEARSAL_PROTOCOL_REL), "verdict": prot["verdict"],
+                                    "differences": prot.get("differences")},
+                 "blind_reference": {**rel(REHEARSAL_BLIND_REL), "data_sha256": blind["cohort"]["data_sha256"]},
+                 "keys": [rel(k) for k in REHEARSAL_KEYS_REL],
+                 "findings": {**rel(REHEARSAL_FINDINGS_REL), "candidate": findings.get("candidate"),
+                              "list": findings["findings"]},
+                 "cell_L_spent_h": round(L.cell_spent_h("L"), 3)}, budget)
+    if v["status"] != "pass":
+        sys.exit(1)
+
+
 # ------------------------------------------------------------------------------------------------- the table
 def _todo(name):
     def phase(args):
@@ -1284,6 +1368,7 @@ PHASE_FUNCS["f0"] = phase_f0
 PHASE_FUNCS["refs"] = phase_refs
 PHASE_FUNCS["tau"] = phase_tau
 PHASE_FUNCS["plants"] = phase_plants
+PHASE_FUNCS["rehearsal"] = phase_rehearsal
 
 
 def main(argv=None):

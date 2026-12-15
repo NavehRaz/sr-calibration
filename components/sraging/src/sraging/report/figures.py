@@ -17,9 +17,9 @@ import io
 
 import numpy as np
 
-from sraging.plots.cohort import _edges, _unit_label, binned_hazard, km_steps
+from sraging.plots.cohort import _unit_label, binned_hazard, km_steps
 from sraging.plots.style import DPI, LEGEND, sha
-from sraging.report.content import control_model, hazard_bins, kappa_ends
+from sraging.report.content import control_model, hazard_bins, hazard_edges, kappa_ends
 from sraging.survival import km
 
 GRID = 200                     # ages per model curve, as plots.overlay draws them (0 to the last age)
@@ -39,7 +39,7 @@ def fit_arrays(prep) -> dict:
     from sraging.plots.overlay import _params
     fit, cohort = prep.result, prep.cohorts[0]
     k, f1 = _km_arrays(cohort, "km")
-    mid, h, _, _ = binned_hazard(cohort, _edges(cohort, hazard_bins(cohort.n_deaths)))
+    mid, h, _, _ = binned_hazard(cohort, hazard_edges(cohort.ages, cohort.events, hazard_bins(cohort.n_deaths)))
     f2 = {"hazard": (mid, h)}
     ends = kappa_ends(fit)
     if ends is not None:

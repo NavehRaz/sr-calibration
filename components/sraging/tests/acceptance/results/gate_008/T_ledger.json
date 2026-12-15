@@ -52,6 +52,32 @@
     "DONE": 1
    },
    "wave": 2
+  },
+  {
+   "element_cpu_s": 3856.7,
+   "elements_cpu_s": 3230.547982383,
+   "head": "8b7b871765defc416d4f17ff9e354a9b81f1dace",
+   "job_id": "895542",
+   "lsf_cpu_s": 3856.7,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 1
+  },
+  {
+   "element_cpu_s": 5337.0,
+   "elements_cpu_s": 4648.210508943001,
+   "head": "8b7b871765defc416d4f17ff9e354a9b81f1dace",
+   "job_id": "895546",
+   "lsf_cpu_s": 5337.0,
+   "missing": [],
+   "n": 1,
+   "states": {
+    "DONE": 1
+   },
+   "wave": 2
   }
  ]
 }

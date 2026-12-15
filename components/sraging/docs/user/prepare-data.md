@@ -27,8 +27,9 @@ age,event
 
 5. **Ages are counted from birth** (or hatching, or whatever starts the life you study), not from the day the animal
    entered your study. If every animal entered the study at the same age, the deaths before that age were never seen:
-   such a cohort is fitted on a window (`--window` with `--calibrator profile_jax2_w`; the README's "Fit a time
-   range"). Animals that entered at different ages are not covered by this version.
+   such a cohort is fitted on a window (`--window` with `--calibrator profile_jax2_w`; the
+   [component README](../../README.md), section "Fit a time range"). Animals that entered at different ages are not
+   covered by this version.
 6. **One file is one group**: one sex, one strain or genotype, one treatment. No check detects a file that mixes
    groups that age differently (for example both sexes pooled): the fit runs, and describes neither group.
 
@@ -39,21 +40,27 @@ age,event
    one δ for the whole file; if your interval changed during the study (daily for some animals, weekly for others),
    this page does not cover it: ask first ([troubleshooting](troubleshooting.md), "Still stuck").
 8. **With δ, a death at age t is scored as happening somewhere between t and t + δ**, so t must be the last age at
-   which the individual was known to be alive.
+   which the individual was known to be alive. If your animals were born on different days but checked on the same
+   calendar days, keep each animal's exact age: the ages are then not multiples of δ, and the `DELTA_GRID` warning
+   fires on every fit. That warning is expected then.
 9. **If you know exact death times** (not a check every δ), use `--continuous` instead of `--delta`.
 
-## Animals found dead at a check (Q1)
+## Animals found dead at a check
 
 10. **An animal found dead at a check died after the previous check: subtract δ from its age.** A mouse found dead
     at the check on day 112, with weekly checks, gets age 105 (and δ = 7). If your records already give the last day
     each animal was seen alive, that day is its age: do not subtract δ again. The example cohort's file is already
     shifted (`examples/data/SOURCE.md`).
-11. **An animal found dead at the first check gets age 0.** That is allowed for deaths with δ: it is scored as dying
-    between the start and the first check. Do not drop it and do not give it a small invented age.
+11. **An animal found dead at the first check gets age 0**, if it was not seen alive between birth and that check
+    (checks began at birth). That is allowed for deaths with δ: it is scored as dying between the start and the first
+    check. Do not drop it and do not give it a small invented age. If the animal was seen alive at the study's start
+    (as when animals enter the study after birth), that day is the check before, and rule 10 applies: an animal born
+    12 days before the first check and seen alive at the start, 7 days before it, gets age 12 − 7 = 5, not 0. One
+    such early death can decide the whole fit: the fit then warns `AGE0_DEATHS`, and rule 22 says what to do.
 12. **If you forget to subtract δ, the fit runs without any warning and every death is scored one interval late.** No
     check can catch this, so check the file before fitting.
 
-## Animals still alive (censored) (Q2)
+## Animals still alive (censored)
 
 13. **A censored animal keeps the last age at which it was seen alive; do not subtract δ.** An animal alive at the
     final check on day 112 has age 112 and event 0.
@@ -69,7 +76,7 @@ age,event
 17. **If the deaths include a constant background risk from outside causes that you cannot separate**, the
     calibrator `profile_jax2_h` fits a constant external death rate as well (`--calibrator profile_jax2_h`). Use it
     only if such deaths are expected at the same rate at every age; its accuracy on very sharp cohorts is limited
-    (see the README's notes on profile_jax2_h).
+    (the [component README](../../README.md), section "Choosing a calibrator", on `profile_jax2_h`).
 
 ## What sraging refuses
 
@@ -79,7 +86,7 @@ age,event
     row per individual.
 20. **A cohort with fewer deaths than the calibrator's free parameters** (4) is refused.
 
-## The prior box (Q3)
+## The prior box
 
 21. **The fit searches η, β and ε between 1e-12 and 1000, and κ between 0.001 and 300, in the unit of your ages.**
     An interval end that sits at one of these edges was set by this range, not by your data; the report says so as
@@ -96,7 +103,32 @@ counts.
 uv run sraging fit-cohort --csv my_cohort.csv --delta 7 --time-unit days --json my_cohort.fit.json
 ```
 
-How long the fit takes depends on the cohort and the machine more than on the number of animals (Q4). The example
-cohort took about 30 minutes without the combination claims and about 1.6 hours with them ([tutorial](tutorial.md)).
-A cohort recorded at a δ that is small next to its lifespan, or whose deaths fall in a narrow range of ages, can take
-many hours (the README's paragraph on cost).
+How long the fit takes depends on the cohort's data and your machine, not mainly on its size (the number of animals).
+The example cohort took about 45 minutes without the combination claims and about 2.2 hours with them
+([tutorial](tutorial.md)). A cohort recorded at a δ that is small next to its lifespan, or whose deaths fall in a
+narrow range of ages, can take many hours (the [component README](../../README.md), section "Fit a cohort", its
+paragraph on cost).
+
+## After the fit: a death that decides it
+
+22. **When `AGE0_DEATHS` or `FLOORED_DEATHS` fires, refit without those deaths, with a cut-off age you state, and
+    compare the two fits.** The model gives a death before age δ essentially no probability (`AGE0_DEATHS`),
+    and `FLOORED_DEATHS` lists, with their ages, deaths the fit cannot describe (scored by its arithmetic or its time
+    grid rather than by the model). One such death can decide the whole fit: in the authors' usability test one
+    early death changed every claim. Keep the deaths in your file (rule 11): the refit is a second fit beside the
+    first, by either of two routes, both supported:
+    - **A window, on the same file:** `--window <cut-off> inf --calibrator profile_jax2_w`. For `AGE0_DEATHS` the
+      cut-off is δ; for early deaths that `FLOORED_DEATHS` lists, an age just above them. With δ the cut-off must be
+      a multiple of δ, and `inf` needs δ.
+    - **The default command on a copy of your file without those rows** (for any listed death, at any age; state
+      which rows you left out).
+
+For weekly checks (δ = 7), the window route of rule 22 reads:
+
+```bash
+uv run sraging fit-cohort --csv my_cohort.csv --delta 7 --time-unit days --window 7 inf --calibrator profile_jax2_w --json my_cohort.w7.fit.json
+```
+
+`sraging report` makes the windowed fit's report from the same file (`--csv my_cohort.csv`). If the claims change,
+report both fits and the cut-off. [Reading the report](reading-the-report.md) says what each warning does to the
+claims.

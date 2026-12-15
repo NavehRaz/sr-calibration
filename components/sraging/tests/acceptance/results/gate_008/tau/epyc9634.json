@@ -1,14 +1,14 @@
 {
- "head": "bb0a191f484067ec8ca498d4a91a17297d6dae0c",
+ "head": "8b7b871765defc416d4f17ff9e354a9b81f1dace",
  "mode": "tau",
  "id": "epyc9634",
  "status": "ok",
  "model": "epyc9634",
  "returncode": 0,
  "stderr": [
-  "cost: profile_jax2@1.0.1 without combinations took 1,820 CPU-s (30 min) on the public example (n 304, Apple M5 Pro); your cohort's cost depends on its size and your machine."
+  "cost: profile_jax2@1.0.1 without combinations took 2,646 CPU-s (45 min) on the public example (n 304, Apple M5 Pro); your cohort's cost depends on its data and your machine, not mainly on its size."
  ],
- "fit_sha256": "16bcb4123819dd8e966b0d9b0150dd71c2dddda6f7ca878d59a68104642e3202",
+ "fit_sha256": "7a1c920d100627947a653aef8caacecffe26c5276336d8f964c913af6d8d0d2b",
  "result": {
   "schema": "sraging.fitresult/4",
   "status": "ok",
@@ -191,9 +191,9 @@
    },
    "n_eval": 0,
    "n_grad": 11332,
-   "compile_s": 9.10222215950489,
-   "seed_s": 39.120863150805235,
-   "mle_s": 59.10826546698809,
+   "compile_s": 10.390963084995747,
+   "seed_s": 43.71004579402506,
+   "mle_s": 66.57703745923936,
    "solver": {
     "N": 900,
     "dt": 0.0003831620814843195,
@@ -878,7 +878,7 @@
      "screen_mass": 1e-06
     },
     "n_screened": 0,
-    "cost_s": 1.4470414070001425
+    "cost_s": 1.5893032519998087
    },
    "leverage": {
     "version": "003f/2",
@@ -895,7 +895,7 @@
     "provenance": {
      "calibrator": "profile_jax2",
      "version": "1.0.1",
-     "host": "cn113.wexac.weizmann.ac.il",
+     "host": "cn117.wexac.weizmann.ac.il",
      "machine": "x86_64",
      "cpu": "x86_64",
      "library": null
@@ -1059,7 +1059,7 @@
      ],
      "loglik_stage": -1942.131363545937,
      "relabelled": 0,
-     "cpu_s": 125.53901254399989,
+     "cpu_s": 121.62138958100013,
      "start": "mle_stage"
     },
     "refits": {
@@ -1074,7 +1074,7 @@
       ],
       "loglik_stage": -1942.131363545937,
       "relabelled": 0,
-      "cpu_s": 125.53901254399989
+      "cpu_s": 121.62138958100013
      },
      "warm": {
       "status": "ok",
@@ -1089,7 +1089,7 @@
       "plateau": false,
       "n_grad": 39,
       "exc_counts": {},
-      "cpu_s": 17.816511493000235
+      "cpu_s": 18.22104361599986
      }
     },
     "n_tied_top": 1,
@@ -1141,7 +1141,7 @@
      ],
      "ll_ref": -1956.3349841006116,
      "ll_warm": -1956.3349841006116,
-     "cpu_s": 7.468987878999997
+     "cpu_s": 8.030687340999975
     },
     "warm_termination": {
      "status": "ok",
@@ -1150,17 +1150,17 @@
      "nit": 1,
      "nfev": 10,
      "moved": 0.0,
-     "cpu_s": 7.538150866999786
+     "cpu_s": 7.970740481000121
     },
     "cost": {
-     "cpu_s": 179.65975784400007,
-     "share_of_fit": 0.061766448668633435
+     "cpu_s": 178.91364875299996,
+     "share_of_fit": 0.05891027643308696
     }
    }
   },
   "timing": {
-   "wall_s": 3117.3599059656262,
-   "cpu_s": 2908.694958453
+   "wall_s": 3254.167011221871,
+   "cpu_s": 3037.053288253
   },
   "provenance": {
    "package": {
@@ -1205,9 +1205,9 @@
    "host": {
     "platform": "Linux-5.14.0-570.62.1.el9_6.x86_64-x86_64-with-glibc2.34",
     "machine": "x86_64",
-    "node": "cn113.wexac.weizmann.ac.il"
+    "node": "cn117.wexac.weizmann.ac.il"
    },
-   "created_at": "2026-12-10T12:25:32Z"
+   "created_at": "2026-12-15T10:23:09Z"
   },
   "nuisance": null,
   "mechanisms": {
@@ -1233,9 +1233,9 @@
    "order_source": "off (combinations=False)"
   }
  },
- "element_cpu_s": 3101.394476386,
- "peak_rss_mb": 937.65234375,
- "host": "cn113.wexac.weizmann.ac.il",
+ "element_cpu_s": 3230.547982383,
+ "peak_rss_mb": 927.12109375,
+ "host": "cn117.wexac.weizmann.ac.il",
  "cpu_model": "AMD EPYC 9634 84-Core Processor",
  "python": "3.14.6",
  "env": {
@@ -1243,6 +1243,6 @@
   "problems": [],
   "python": "3.14.6"
  },
- "lsf_jobid": "466952",
+ "lsf_jobid": "895542",
  "lsf_index": "1"
 }

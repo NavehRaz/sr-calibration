@@ -185,10 +185,10 @@ def verify(report_dir, result_path, csv_paths) -> VerifyResult:
 def add_parser(subparsers):
     """`sraging report` (contracts/cli.md), added to cli.py's subparsers."""
     q = subparsers.add_parser(
-        "report", help="one self-contained HTML report and its numbers file from a stored result (spec 008)",
+        "report", help="one self-contained HTML report and its numbers file from a stored result",
         description="Write one HTML file (figures embedded, no script) and a numbers file from a stored FitResult or "
                     "ComparisonResult and its CSV, then verify them. It never refits. A ComparisonResult takes --csv "
-                    "twice: --csv control.csv --csv arm.csv. See specs/008-interface-release/contracts/cli.md.")
+                    "twice: --csv control.csv --csv arm.csv. See docs/user/reading-the-report.md.")
     q.add_argument("result", metavar="RESULT.json", help="a FitResult (schema /1 to /4) or a ComparisonResult (/1)")
     q.add_argument("--csv", action="append", required=True, metavar="DATA.csv",
                    help="the data the result was fitted on (age, event); re-read with the result's own delta or "

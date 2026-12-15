@@ -1,14 +1,14 @@
 {
  "schema": "sraging.tau/1",
- "reference_sha256": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833",
+ "reference_sha256": "a70ff0b1c5c8eac43018b01b641e9f6dbe0c53725485025fc39b47c5e240e854",
  "tau_dex": 0.001,
  "tau_loglik": 0.0001,
  "d_dex": 1.3563414342435262e-08,
  "d_loglik": 1.468833943363279e-10,
  "hosts": [
   "mac: Apple M5 Pro",
-  "epyc9634: AMD EPYC 9634 84-Core Processor (cn113)",
-  "epyc7702: AMD EPYC 7702 64-Core Processor (cn653)"
+  "epyc9634: AMD EPYC 9634 84-Core Processor (cn117)",
+  "epyc7702: AMD EPYC 7702 64-Core Processor (cn652)"
  ],
  "rule": "tau = max(1e-3 dex, 5 d), tau_l = max(1e-4 nats, 5 d_l), over P1's hosts (spec 008 R9)",
  "record": "tests/acceptance/results/tau_008.json"

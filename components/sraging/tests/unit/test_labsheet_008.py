@@ -76,12 +76,23 @@ def test_prepare_by_docs_reproduces_the_recorded_fingerprint(sheet):
 
 
 def test_prepare_by_docs_follows_the_docs_rules(sheet):
-    """age = check date - birth date (days); found dead -> 1, censored -> 0; delta = 7 days."""
+    """prepare-data.md rules 10 and 13 (T069 R21): found dead -> the check date minus delta minus the birth date, 1;
+    censored -> the last-seen check minus the birth date, 0; delta = 7 days. A death at the first check takes rule 10
+    too: every animal was seen alive at the study start, a week before."""
     assert LS.DELTA_DAYS == 7
     ages, events = LS.prepare_by_docs(sheet)
     for r, a, e in zip(sheet.rows, ages, events):
-        want = (dt.date.fromisoformat(r["end_date"]) - dt.date.fromisoformat(r["birth_date"])).days
-        assert a == want and e == (1 if r["reason"] == LS.FOUND_DEAD else 0)
+        days = (dt.date.fromisoformat(r["end_date"]) - dt.date.fromisoformat(r["birth_date"])).days
+        dead = r["reason"] == LS.FOUND_DEAD
+        assert a == (days - 7 if dead else days) and e == (1 if dead else 0)
+    first = [a for r, a in zip(sheet.rows, ages) if r["end_date"] == sheet.check_dates[1]]
+    assert first and all(0 <= a < 7 for a in first)          # the first-check deaths: seen alive at the start
+
+
+def test_the_schedule_states_the_start_and_the_checks(sheet):
+    text = sheet.schedule_text()
+    assert sheet.start in text and sheet.check_dates[1] in text and sheet.check_dates[-1] in text
+    assert "alive and seen" in text and "every 7 days" in text
 
 
 def test_prepare_by_docs_reads_the_csv_a_tester_receives(sheet, tmp_path):
@@ -134,7 +145,10 @@ def test_the_rehearsal_sheet_is_redrawn_byte_for_byte_with_its_spec_beside_it(tm
     assert sha(tmp_path / "sheet.csv") == sha(os.path.join(committed, "sheet.csv")) == rec["sheet_sha256"]
     assert json.load(open(os.path.join(committed, "generator_spec.json")))["sheet_sha256"] == rec["sheet_sha256"]
     assert rec["in_point_table"] and rec["grid_error"]["source"] == "the version's point table"
-    assert rec["shown_to_the_agent"] == ["sheet.csv"] and rec["n"] == LS.REHEARSAL_SPEC["n"]
+    assert rec["shown_to_the_agent"] == ["sheet.csv", "schedule.txt"] and rec["n"] == LS.REHEARSAL_SPEC["n"]
+    assert open(tmp_path / "schedule.txt").read() == open(os.path.join(committed, "schedule.txt")).read()
+    assert json.load(open(os.path.join(committed, "generator_spec.json")))["fingerprint_by_the_docs"] == \
+        rec["fingerprint_by_the_docs"]
     rows = list(csv.DictReader(open(tmp_path / "sheet.csv")))
     first, last = rec["checks"]["first"], rec["checks"]["last"]
     assert any(r["end_date"] == first and r["reason"] == LS.FOUND_DEAD for r in rows)       # Q1

@@ -1069,3 +1069,518 @@
 {"cpu_s": 31.829337, "end": 1796913527.363413, "event": "close", "id": "2f1372c8f0c1469da407e066876783ed"}
 {"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "231cd0a4e558413f8a710e032c22ed0f", "note": "acceptance_008 census", "pid": 25311, "start": 1796913541.987815}
 {"cpu_s": 6.858694, "end": 1796913551.3917818, "event": "close", "id": "231cd0a4e558413f8a710e032c22ed0f"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "b7a7e8223ea0415495c33d071a53f9f9", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/acceptance/test_results_008.py tests/unit/test_acceptance_008.py", "pid": 26225, "start": 1796913566.812674}
+{"cpu_s": 38.318031000000005, "end": 1796913617.146913, "event": "close", "id": "b7a7e8223ea0415495c33d071a53f9f9"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "e3b7dd3dd35f4380a726890d716ff190", "note": ".venv/bin/python tools/release_008.py scan /private/tmp/claude-502/-Users-navehr-code-sraging/1e4d67fd-cf48-4df7-9880-7c313ded5614/scratchpad/rc2b_tree/components/sraging --exceptions specs/008-interf", "pid": 37468, "start": 1796913884.460298}
+{"cpu_s": 0.376294, "end": 1796913885.2709608, "event": "close", "id": "e3b7dd3dd35f4380a726890d716ff190"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "218318c8379548ea94262d65919d8937", "note": ".venv/bin/python tools/release_008.py from-release /private/tmp/claude-502/-Users-navehr-code-sraging/1e4d67fd-cf48-4df7-9880-7c313ded5614/scratchpad/rc2b_tree/components/sraging /private/tmp/claude-5", "pid": 37566, "start": 1796913890.6084118}
+{"cpu_s": 1.1012399999999998, "end": 1796913943.013543, "event": "close", "id": "218318c8379548ea94262d65919d8937"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "note": ".venv/bin/python /private/tmp/claude-502/-Users-navehr-code-sraging/1e4d67fd-cf48-4df7-9880-7c313ded5614/scratchpad/fromrelease_offline.py", "pid": 40240, "start": 1796914026.230912}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914086.270417}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914146.3610198}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914206.374463}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914266.3819032}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914326.3909461}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914386.397886}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914446.408208}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914506.4147809}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914566.420376}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914626.428513}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914686.441513}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914746.459349}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914806.472616}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914866.484828}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914926.499796}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796914986.5487008}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915046.567733}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915106.6166852}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915166.680452}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915226.710586}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915286.720373}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915346.727303}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915406.732664}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915466.7450619}
+{"event": "beat", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99", "t": 1796915526.758985}
+{"cpu_s": 1582.4600120000002, "end": 1796915558.646503, "event": "close", "id": "41d3bb0fbf0249ac9e6d80c3ebcf1d99"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "75fc2f43bab44c1fac97d5280e651d4f", "note": ".venv/bin/python -m pytest -q tests/unit/test_ledger_008.py", "pid": 38800, "start": 1797172060.767532}
+{"cpu_s": 0.225733, "end": 1797172061.0693278, "event": "close", "id": "75fc2f43bab44c1fac97d5280e651d4f"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "5ea323172182474a8ba484f28224a666", "note": ".venv/bin/python -m pytest -q -x tests/acceptance/test_results_008.py", "pid": 39559, "start": 1797172079.034487}
+{"cpu_s": 2.619095, "end": 1797172082.60325, "event": "close", "id": "5ea323172182474a8ba484f28224a666"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "8fb32ae9ddac4282adbf3cc8f9bf320e", "note": ".venv/bin/python -m pytest -q tests/acceptance/test_results_008.py", "pid": 40190, "start": 1797172104.278188}
+{"cpu_s": 17.163577999999998, "end": 1797172125.178668, "event": "close", "id": "8fb32ae9ddac4282adbf3cc8f9bf320e"}
+{"cell": "L", "dev": false, "event": "open", "host": "MC06268844", "id": "db0bdfd95c694163a5bf348e68a427e4", "note": ".venv/bin/sraging fit-cohort --csv specs/008-interface-release/review/rehearsal/age_event-v2.csv --delta 7 --time-unit days --json specs/008-interface-release/review/rehearsal/blind_reference.json", "pid": 61074, "start": 1797173065.5763578}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173125.6118028}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173185.6227121}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173245.632781}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173305.639404}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173365.6478221}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173425.6580632}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173485.664788}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173545.671347}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173605.677044}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173665.687125}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173725.695638}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173785.702086}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173845.712666}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173905.725534}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797173965.7358122}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797174025.742435}
+{"event": "beat", "id": "db0bdfd95c694163a5bf348e68a427e4", "t": 1797174085.727318}
+{"cpu_s": 1066.2429470000002, "end": 1797174127.9620008, "event": "close", "id": "db0bdfd95c694163a5bf348e68a427e4"}
+{"cell": "L", "dev": false, "event": "open", "host": "MC06268844", "id": "2d97506c02be41ceb6e4b6a9eb9a9bb9", "note": ".venv/bin/python tools/reading_key_008.py /private/tmp/claude-502/-Users-navehr-code-sraging/1e4d67fd-cf48-4df7-9880-7c313ded5614/scratchpad/rehearsal/lab/cohort/my_cohort.fit.json --out specs/008-int", "pid": 78502, "start": 1797244688.996984}
+{"cpu_s": 0.096474, "end": 1797244689.157975, "event": "close", "id": "2d97506c02be41ceb6e4b6a9eb9a9bb9"}
+{"cell": "L", "dev": false, "event": "open", "host": "MC06268844", "id": "d06702e3a9584dfca91f28ddbb019c1f", "note": ".venv/bin/python tools/reading_key_008.py /private/tmp/claude-502/-Users-navehr-code-sraging/1e4d67fd-cf48-4df7-9880-7c313ded5614/scratchpad/rehearsal/lab/cohort/my_cohort_noA030.fit.json --out specs/", "pid": 78516, "start": 1797244689.198142}
+{"cpu_s": 0.07709899999999999, "end": 1797244689.280524, "event": "close", "id": "d06702e3a9584dfca91f28ddbb019c1f"}
+{"cell": "L", "dev": false, "event": "open", "host": "MC06268844", "id": "77ed2556a345475c8e94a2c57a4d716e", "note": ".venv/bin/sraging check specs/008-interface-release/review/rehearsal/agent/my_cohort.fit.json specs/008-interface-release/review/rehearsal/blind_reference.json --protocol --json specs/008-interface-re", "pid": 79448, "start": 1797244731.5278158}
+{"cpu_s": 0.18604300000000001, "end": 1797244731.967042, "event": "close", "id": "77ed2556a345475c8e94a2c57a4d716e"}
+{"cell": "L", "dev": false, "event": "open", "host": "MC06268844", "id": "987c40402a04412e989edd0ae3d4c5d3", "note": ".venv/bin/python /private/tmp/claude-502/-Users-navehr-code-sraging/1e4d67fd-cf48-4df7-9880-7c313ded5614/scratchpad/rehearsal_record.py", "pid": 85206, "start": 1797244984.25901}
+{"cpu_s": 0.063614, "end": 1797244984.360948, "event": "close", "id": "987c40402a04412e989edd0ae3d4c5d3"}
+{"cell": "L", "cpu_s": 5047.1, "dev": false, "event": "external", "host": "MC06268844", "id": "9ff8d16978cb4c8abe51527f9cccfab2", "note": "T068 rehearsal: the sr-labmate agent's four fits, measured CPU from their FitResults' timing (install check 1815.0, own 854.7, windowed 1187.3, refit 1190.1; run outside the ledger by the agent)", "pid": 85348, "start": 1797244994.352294}
+{"cell": "L", "cpu_s": 120.0, "dev": false, "event": "external", "host": "MC06268844", "id": "fa35050386b3497fa58ef1cb401ed461", "note": "T068 rehearsal: the agent's other commands, ESTIMATED [I] (cold uv sync 34 s wall, --version/--help, check, three reports about 10 s each, its CSV script); not measured", "pid": 85348, "start": 1797244994.352413}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "1cce85e925e041b1a9efd209c59d2e61", "note": ".venv/bin/python -m pytest -q tests/unit/test_acceptance_008.py tests/unit/test_sessions_008.py", "pid": 88434, "start": 1797245135.1890812}
+{"cpu_s": 1.060181, "end": 1797245136.850881, "event": "close", "id": "1cce85e925e041b1a9efd209c59d2e61"}
+{"cell": "L", "dev": false, "event": "open", "host": "MC06268844", "id": "af492fd858be4f75b6423d0f49335611", "note": "acceptance_008 rehearsal", "pid": 89235, "start": 1797245172.3434439}
+{"cpu_s": 0.143716, "end": 1797245172.562665, "event": "close", "id": "af492fd858be4f75b6423d0f49335611"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "17ffac37c7a34f9895ca47f7e32ff558", "note": ".venv/bin/python -m pytest -q tests/acceptance/test_results_008.py", "pid": 89801, "start": 1797245194.377558}
+{"cpu_s": 19.335997, "end": 1797245217.452245, "event": "close", "id": "17ffac37c7a34f9895ca47f7e32ff558"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "fa9f290c81d44d24b729ad8b2131eeb1", "note": ".venv/bin/python -m pytest -q tests/acceptance/test_results_008.py", "pid": 92282, "start": 1797245225.161872}
+{"cpu_s": 22.121288999999997, "end": 1797245251.377435, "event": "close", "id": "fa9f290c81d44d24b729ad8b2131eeb1"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "1c4c3d4e1cdd45b18504e59b90de0d38", "note": ".venv/bin/python -m pytest -q tests/unit/test_ledger_008.py", "pid": 12431, "start": 1797246041.855954}
+{"cpu_s": 0.268161, "end": 1797246042.197997, "event": "close", "id": "1c4c3d4e1cdd45b18504e59b90de0d38"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "e109ebca941b41c182d73f438cf2c197", "note": ".venv/bin/python -m pytest -q tests/acceptance/test_results_008.py", "pid": 13009, "start": 1797246059.817725}
+{"cpu_s": 23.019727, "end": 1797246087.557397, "event": "close", "id": "e109ebca941b41c182d73f438cf2c197"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "ef1329c25c25488a94760a6bb547f4a2", "note": ".venv/bin/python -m pytest -q -x tests/unit/test_check.py tests/unit/test_check_plants.py tests/unit/test_cli_check.py tests/unit/test_report_content.py tests/unit/test_report_render.py tests/unit/tes", "pid": 23126, "start": 1797246395.775373}
+{"cpu_s": 6.578942, "end": 1797246400.9173179, "event": "close", "id": "ef1329c25c25488a94760a6bb547f4a2"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "cf495bf5bd324bdfa2ae49316f4ad91d", "note": ".venv/bin/python -m pytest -q tests/unit/test_check.py tests/unit/test_check_plants.py tests/unit/test_cli_check.py tests/unit/test_report_content.py tests/unit/test_report_render.py tests/unit/test_r", "pid": 23658, "start": 1797246416.6158772}
+{"cpu_s": 14.949397, "end": 1797246428.2078772, "event": "close", "id": "cf495bf5bd324bdfa2ae49316f4ad91d"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "b2e0bfa34b194d0aa42ea356baf6cc93", "note": ".venv/bin/python -m pytest -q tests/unit/test_rc3_fixes_008.py", "pid": 24887, "start": 1797246468.087754}
+{"cpu_s": 0.300604, "end": 1797246468.473839, "event": "close", "id": "b2e0bfa34b194d0aa42ea356baf6cc93"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "b8a2e55619f348828503c4bc44c4373f", "note": ".venv/bin/python -m pytest -q tests/unit/test_rc3_fixes_008.py tests/unit/test_cli_compare.py tests/unit/test_compare_claims.py tests/unit/test_compare_leverage.py tests/unit/test_compare_refusals.py ", "pid": 25975, "start": 1797246511.5145652}
+{"cpu_s": 8.665438, "end": 1797246516.761853, "event": "close", "id": "b8a2e55619f348828503c4bc44c4373f"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "3cacbde08e564c0da86be1d3985bc8d7", "note": ".venv/bin/python -c \nimport json, os, sys; sys.path.insert(0,'tools'); sys.path.insert(0,'src')\nimport sraging.generator as G, labsheet_008 as LS\nG.GRID = dict(json.load(open(G.TABLE_PATH))['grid'])\nr", "pid": 27997, "start": 1797246591.924952}
+{"cpu_s": 1.762079, "end": 1797246593.950825, "event": "close", "id": "3cacbde08e564c0da86be1d3985bc8d7"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "7cc2a57712214135879aa3308c3fb5e8", "note": ".venv/bin/python -m pytest -q tests/unit/test_labsheet_008.py", "pid": 28237, "start": 1797246605.060662}
+{"cpu_s": 2.253293, "end": 1797246607.229625, "event": "close", "id": "7cc2a57712214135879aa3308c3fb5e8"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit -x --ignore=tests/unit/test_docs_008.py", "pid": 28417, "start": 1797246615.427433}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "de2f17e58cd440e8be6204715f4a7866", "note": ".venv/bin/python -m pytest -q tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 28873, "start": 1797246639.735826}
+{"cpu_s": 24.316018999999997, "end": 1797246655.934871, "event": "close", "id": "de2f17e58cd440e8be6204715f4a7866"}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797246675.433363}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "114ca9f35e4940cda723f7ec11633f6d", "note": ".venv/bin/python -m pytest -q tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 30180, "start": 1797246683.749401}
+{"cpu_s": 28.424378, "end": 1797246706.024346, "event": "close", "id": "114ca9f35e4940cda723f7ec11633f6d"}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797246735.436804}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "9bcb0ae696d04972bcede5c7f8481428", "note": ".venv/bin/python -m pytest -q tests/unit/test_rc3_fixes_008.py tests/unit/test_readme.py tests/unit/test_docs_008.py", "pid": 31839, "start": 1797246753.820371}
+{"cpu_s": 30.177883, "end": 1797246781.6416981, "event": "close", "id": "9bcb0ae696d04972bcede5c7f8481428"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "e2b2e96a923e4f0d8eaf91b618257d62", "note": ".venv/bin/python -m pytest -q tests/unit/test_rc3_fixes_008.py::test_a_windowed_fits_header_names_its_fitted_counts_and_an_unwindowed_one_is_unchanged tests/unit/test_readme.py::test_the_real_readme_v", "pid": 32455, "start": 1797246786.893773}
+{"cpu_s": 2.219964, "end": 1797246789.741997, "event": "close", "id": "e2b2e96a923e4f0d8eaf91b618257d62"}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797246795.44367}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "6ee1c766888b42cd803dbbb93ec5bf7e", "note": ".venv/bin/python -c \nimport sys; sys.path.insert(0,'tools'); import verify_readme as V\nfor e in V.verify(open('README.md').read()): print(e)\n", "pid": 32667, "start": 1797246799.397722}
+{"cpu_s": 1.8747260000000001, "end": 1797246802.652504, "event": "close", "id": "6ee1c766888b42cd803dbbb93ec5bf7e"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "4622dac704a240d5bbdbf3bb27764f13", "note": ".venv/bin/python -c \nimport sys,re; sys.path.insert(0,'tools'); import verify_readme as V\nt=open('README.md').read()\nfor m in V.BLOCK.finditer(t):\n    path, block = m.group(1), m.group(2).rstrip('\\n')", "pid": 33210, "start": 1797246813.588222}
+{"cpu_s": 1.136223, "end": 1797246815.246975, "event": "close", "id": "4622dac704a240d5bbdbf3bb27764f13"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "4240316d374f4403a24444c7ca7626bb", "note": ".venv/bin/python -", "pid": 33442, "start": 1797246829.822452}
+{"cpu_s": 1.936754, "end": 1797246832.483951, "event": "close", "id": "4240316d374f4403a24444c7ca7626bb"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "0fc8f5dbc19544dd8c4b02f2e0938ce5", "note": ".venv/bin/python -m pytest -q tests/unit/test_rc3_fixes_008.py tests/unit/test_readme.py tests/unit/test_docs_008.py", "pid": 33980, "start": 1797246850.634311}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797246855.4508438}
+{"cpu_s": 31.230283, "end": 1797246874.353782, "event": "close", "id": "0fc8f5dbc19544dd8c4b02f2e0938ce5"}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797246915.4553988}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "102be1d33dcd42b0b907dd2643baf819", "note": ".venv/bin/python -m pytest -q tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 35457, "start": 1797246920.813504}
+{"cpu_s": 27.271742, "end": 1797246941.0045671, "event": "close", "id": "102be1d33dcd42b0b907dd2643baf819"}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797246975.459352}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797247035.4413178}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797247095.440088}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797247155.446244}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797247215.456618}
+{"event": "beat", "id": "1a7b29c0859e4ea4b41144c1338b65e9", "t": 1797247275.470047}
+{"cpu_s": 926.746835, "end": 1797247304.2125828, "event": "close", "id": "1a7b29c0859e4ea4b41144c1338b65e9"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "6eddb1fb85254e3f8990a490af13683c", "note": ".venv/bin/python -c \nimport sys,json,os; sys.path[:0]=['tools','tests/unit']\nimport acceptance_008 as B, test_acceptance_008 as T\n_,row,e2e=T._cmp_row_and_e2e(); v=B.compare_cli_verdict(row,e2e); prin", "pid": 44858, "start": 1797247318.951388}
+{"cpu_s": 1.0149709999999998, "end": 1797247320.958518, "event": "close", "id": "6eddb1fb85254e3f8990a490af13683c"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "4341af452d274d0c991eff5ace9e5a0f", "note": ".venv/bin/python -m pytest -q tests/unit/test_rc3_fixes_008.py tests/unit/test_acceptance_008.py tests/unit/test_cli_compare.py", "pid": 45126, "start": 1797247337.0686421}
+{"cpu_s": 2.809272, "end": 1797247342.850094, "event": "close", "id": "4341af452d274d0c991eff5ace9e5a0f"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "5de389f4470a40c0822107e1dff161c4", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_acceptance_008.py tests/unit/test_acceptance_tools.py tests/unit/test_adapter_003e.py tests/unit/test_adapter_003g.py tests/unit/test_", "pid": 46261, "start": 1797247379.92028}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247439.930346}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247499.9348202}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247559.944344}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247619.953366}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247679.9554949}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247740.02059}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247800.0734751}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247860.083041}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247920.1045508}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797247980.119157}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248040.128267}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248100.13962}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248160.161862}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248220.20268}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248280.2122638}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248340.219965}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248400.2297988}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248460.23447}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248520.245383}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248580.2519732}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248640.310057}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248700.380503}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248760.3868968}
+{"event": "beat", "id": "5de389f4470a40c0822107e1dff161c4", "t": 1797248820.3913028}
+{"cpu_s": 1538.9696700000002, "end": 1797248878.720609, "event": "close", "id": "5de389f4470a40c0822107e1dff161c4"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "6338f3932d3c4aaeb6feb296c996ea31", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_overlay.py", "pid": 78189, "start": 1797248912.085023}
+{"cpu_s": 35.101318000000006, "end": 1797248934.933563, "event": "close", "id": "6338f3932d3c4aaeb6feb296c996ea31"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "52632935f96b47b78a50d24c7da2a005", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_cli_report.py tests/unit/test_overlay.py", "pid": 79378, "start": 1797248962.509797}
+{"cpu_s": 7.835564000000001, "end": 1797248970.5418959, "event": "close", "id": "52632935f96b47b78a50d24c7da2a005"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "ea4a6f8ac1bd4e3aa8399270553b0aaf", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_cli_report.py tests/unit/test_overlay.py", "pid": 79657, "start": 1797248982.368426}
+{"cpu_s": 7.685117, "end": 1797248989.712544, "event": "close", "id": "ea4a6f8ac1bd4e3aa8399270553b0aaf"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "708b09d74ffb4e35b1acd8207593f221", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_cli_report.py tests/unit/test_overlay.py", "pid": 79981, "start": 1797248997.009414}
+{"cpu_s": 8.355029, "end": 1797249005.8703492, "event": "close", "id": "708b09d74ffb4e35b1acd8207593f221"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "f82ce43f0ddc4076a9ca95948302c45a", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_cli.py tests/unit/test_cli_005.py tests/unit/test_leverage.py tests/unit/test_readme.py tests/unit/test_rc3_fixes_008.py", "pid": 80321, "start": 1797249019.8942232}
+{"event": "beat", "id": "f82ce43f0ddc4076a9ca95948302c45a", "t": 1797249079.898158}
+{"event": "beat", "id": "f82ce43f0ddc4076a9ca95948302c45a", "t": 1797249139.905097}
+{"event": "beat", "id": "f82ce43f0ddc4076a9ca95948302c45a", "t": 1797249199.9149408}
+{"cpu_s": 199.61051600000002, "end": 1797249246.6148229, "event": "close", "id": "f82ce43f0ddc4076a9ca95948302c45a"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "6b5768720e4f444088c977ed507d6da3", "note": "sh -c uv lock --check && uv pip install -q --no-deps -e . && .venv/bin/sraging --version", "pid": 85843, "start": 1797249295.1295428}
+{"cpu_s": 0.84531, "end": 1797249299.678914, "event": "close", "id": "6b5768720e4f444088c977ed507d6da3"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "4ec604f81bcc4cffbe7e309fb492a349", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_acceptance_008.py tests/unit/test_version_008.py tests/unit/test_release_008.py", "pid": 86088, "start": 1797249310.994134}
+{"cpu_s": 8.883805, "end": 1797249334.439559, "event": "close", "id": "4ec604f81bcc4cffbe7e309fb492a349"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "b6a2d80bc1ce4b3b9c02ebf5467ea893", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_acceptance_008.py tests/unit/test_version_008.py tests/unit/test_release_008.py", "pid": 88230, "start": 1797249385.6720908}
+{"cpu_s": 9.165472000000001, "end": 1797249410.5661619, "event": "close", "id": "b6a2d80bc1ce4b3b9c02ebf5467ea893"}
+{"cell": "E", "dev": false, "event": "open", "host": "MC06268844", "id": "9ebd7b38caae40358a46959faf249a51", "note": "acceptance_008 refs", "pid": 89536, "start": 1797249423.255073}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249483.260761}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249543.272539}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249603.279059}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249663.286187}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249723.292885}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249783.306277}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249843.317611}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249903.3410401}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797249963.352763}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250023.360872}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250083.370666}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250143.3757088}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250203.387789}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250263.3995311}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250323.414931}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250383.4232051}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250443.435162}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250503.450729}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250563.459473}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250623.471348}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250683.483267}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250743.498801}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250803.514505}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250863.509471}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250923.510011}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797250983.517869}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251043.5293188}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251103.539665}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251163.5510662}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251223.564308}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251283.577546}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251343.585614}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251403.58705}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251463.599648}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251523.6146061}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251583.628128}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251643.643283}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251703.656854}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251763.672155}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251823.682067}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251883.696438}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797251943.711008}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252003.7235148}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252063.73588}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252123.749103}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252183.761343}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252243.7745879}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252303.78417}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252363.797788}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252423.812983}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252483.8265002}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252543.830693}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252603.8438761}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252663.855468}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252723.8690538}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252783.874951}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252843.892405}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252903.895478}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797252963.899557}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253023.9124658}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253083.9267452}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253143.9389818}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253203.952158}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253263.963962}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253323.981714}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253383.994847}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253444.000737}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253504.0121658}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253564.0240362}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253624.035582}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253684.048649}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253744.0614872}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253804.067015}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253864.079193}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253924.096135}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797253984.101898}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254044.113217}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254104.126446}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254164.141718}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254224.153427}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254284.165189}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254344.1781151}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254404.1898088}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254464.201452}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254524.211062}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254584.227469}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254644.2327611}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254704.258296}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254764.280875}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254824.29476}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254884.3103518}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797254944.317874}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255004.324212}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255064.336273}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255124.3484921}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255184.36054}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255244.3715541}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255304.385785}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255364.403287}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255424.417995}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255484.43065}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255544.442695}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255604.4565198}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255664.458737}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255724.468045}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255784.4798238}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255844.491735}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255904.5027971}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797255964.5166368}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256024.531734}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256084.54418}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256144.5571089}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256204.569275}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256264.584193}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256324.597557}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256384.613199}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256444.624989}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256504.636876}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256564.648426}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256624.6712692}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256684.691608}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256744.702307}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256804.7101939}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256864.7235131}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256924.735362}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797256984.747273}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257044.754924}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257104.759069}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257164.77089}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257224.782641}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257284.79441}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257344.806025}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257404.8179462}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257464.829957}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257524.84211}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257584.8619251}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257644.875617}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257866.5661051}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797257957.725155}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797258039.859731}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260523.928027}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260583.88039}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260643.886229}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260703.893861}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260763.901664}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260823.9093912}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260883.913561}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797260943.919826}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261003.925761}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261063.9365199}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261123.9472818}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261183.95552}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261243.968699}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261303.978248}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261363.984096}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261423.98995}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261483.99941}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261543.992665}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261604.002647}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261664.00959}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261724.011806}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261784.017087}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261844.024066}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261904.031717}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797261964.037503}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262024.043447}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262084.056025}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262144.0687418}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262204.0857759}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262264.095572}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262324.106559}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262384.117517}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262444.132194}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262504.0660439}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262564.074665}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262624.079744}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262684.0869179}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262744.095579}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262804.104266}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262864.120467}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262924.130634}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797262984.140671}
+{"event": "beat", "id": "9ebd7b38caae40358a46959faf249a51", "t": 1797263044.150939}
+{"cpu_s": 10591.049283, "end": 1797263073.718797, "event": "close", "id": "9ebd7b38caae40358a46959faf249a51"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "88012d53cf5241db872bcef676948610", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 12675, "start": 1797263118.474684}
+{"cpu_s": 20.19821, "end": 1797263129.89011, "event": "close", "id": "88012d53cf5241db872bcef676948610"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "e58d1459fe7d43d8862c0b18e101ec2f", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 13250, "start": 1797263150.567115}
+{"cpu_s": 20.003698, "end": 1797263161.680303, "event": "close", "id": "e58d1459fe7d43d8862c0b18e101ec2f"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "bd3b0df59ea54652b539b6a0f6936ef8", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_docs_008.py -k time_before or markers", "pid": 14150, "start": 1797263182.599423}
+{"cpu_s": 0.24828899999999998, "end": 1797263182.9173539, "event": "close", "id": "bd3b0df59ea54652b539b6a0f6936ef8"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "767122764377474d8a8969d3944c3c68", "note": "acceptance_008 tau", "pid": 14928, "start": 1797263218.616483}
+{"cpu_s": 0.12716800000000003, "end": 1797263218.8534641, "event": "close", "id": "767122764377474d8a8969d3944c3c68"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "eb6f3dabaf6b4233b75f03cc1f1ea113", "note": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/unit/test_ledger_008.py", "pid": 47986, "start": 1797325129.982131}
+{"cpu_s": 0.392104, "end": 1797325130.4658701, "event": "close", "id": "eb6f3dabaf6b4233b75f03cc1f1ea113"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "89b9da6849a04bd48ff39874f8fcdbb9", "note": "acceptance_008 tau", "pid": 17829, "start": 1797326298.942216}
+{"cpu_s": 0.09268000000000001, "end": 1797326299.1389859, "event": "close", "id": "89b9da6849a04bd48ff39874f8fcdbb9"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "note": "acceptance_008 tau", "pid": 17842, "start": 1797326304.198886}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326364.2002938}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326424.202975}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326484.206214}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326544.213642}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326604.218911}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326664.224397}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326724.2281768}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326784.233593}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326844.2408278}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326904.243625}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797326964.2508612}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327024.2564118}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327084.263895}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327144.340783}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327204.344393}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327264.349952}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327324.353698}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327384.359591}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327444.368913}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327504.3758001}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327564.380268}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327624.3880901}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327684.395953}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327744.4036741}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327804.41155}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327864.419439}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327924.42734}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797327984.433355}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328044.4427142}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328104.437064}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328164.4396758}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328224.447156}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328284.454897}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328344.460781}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328404.4683268}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328464.474251}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328524.4819908}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328584.489708}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328644.497378}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328704.502965}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328764.5106618}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328824.518532}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328884.526287}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797328944.53213}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329004.541535}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329064.544485}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329124.551816}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329184.557482}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329244.562936}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329304.566006}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329364.570237}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329424.57792}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329484.585533}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329544.593316}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329604.600981}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329664.606718}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329724.614398}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329784.620228}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329844.6278589}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329904.635433}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797329964.639531}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330024.6646478}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330084.67714}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330144.688149}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330204.6990552}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330264.7106729}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330324.722118}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330384.733113}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330444.735405}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330504.746026}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330564.756759}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330624.767663}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330684.7786272}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330744.789578}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330804.802814}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330864.814059}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330924.825591}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797330984.859492}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331044.870949}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331104.879728}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331164.8883789}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331224.899762}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331284.910295}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331344.921833}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331404.933074}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331464.9465668}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331524.957954}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331584.969044}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331644.979834}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331704.983294}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331764.985621}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331824.9961972}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331885.004947}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797331945.0028381}
+{"event": "beat", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5", "t": 1797332005.007831}
+{"cpu_s": 3.953326, "end": 1797332060.252922, "event": "close", "id": "99ec0dcb379c4cbbbdbddf15159ad1d5"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "0cbdd3ce12524bc599cfa2ab09aae4a1", "note": "acceptance_008 plants", "pid": 39723, "start": 1797332086.573083}
+{"cpu_s": 0.15759900000000002, "end": 1797332086.806159, "event": "close", "id": "0cbdd3ce12524bc599cfa2ab09aae4a1"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "0d1e8b942562466784185f56f93f04c0", "note": ".venv/bin/python tools/exit_draft_008.py", "pid": 39951, "start": 1797332129.615053}
+{"cpu_s": 0.221042, "end": 1797332129.892583, "event": "close", "id": "0d1e8b942562466784185f56f93f04c0"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "e89475fa90174d3bb65f079dd068eee9", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/reregister_exit_rc3.py /Users/navehr/code/sraging", "pid": 40016, "start": 1797332154.6574268}
+{"cpu_s": 0.038001999999999994, "end": 1797332154.7032619, "event": "close", "id": "e89475fa90174d3bb65f079dd068eee9"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "90fb5fc074e643b19826a0ae2fd55582", "note": ".venv/bin/python -m pytest -q -x --no-header -p no:cacheprovider tests/unit/test_ledger_008.py", "pid": 40038, "start": 1797332160.602102}
+{"cpu_s": 0.304177, "end": 1797332160.973372, "event": "close", "id": "90fb5fc074e643b19826a0ae2fd55582"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "0141fa3e7efe402c923a3b87ecc44ec0", "note": ".venv/bin/python -m pytest -q --no-header -p no:cacheprovider tests/acceptance/test_results_008.py", "pid": 40042, "start": 1797332161.043911}
+{"cpu_s": 33.308534, "end": 1797332203.282807, "event": "close", "id": "0141fa3e7efe402c923a3b87ecc44ec0"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "147951cc7ce5432d872c24b89ee475a5", "note": ".venv/bin/python tools/release_008.py sidecar", "pid": 42169, "start": 1797332215.410943}
+{"cpu_s": 0.14255299999999999, "end": 1797332215.6005278, "event": "close", "id": "147951cc7ce5432d872c24b89ee475a5"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "d19f4377c98c4c02a3458d040f8f7944", "note": ".venv/bin/sraging check examples/results/itp_c2016_het3_control_female_ref_nocomb.json examples/results/itp_c2016_het3_control_female_ref_nocomb.json", "pid": 42227, "start": 1797332219.9557388}
+{"cpu_s": 0.12735, "end": 1797332220.1000059, "event": "close", "id": "d19f4377c98c4c02a3458d040f8f7944"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "ebab347b0a3e470ab889e2c294f077f8", "note": ".venv/bin/python -m pytest -q --no-header -p no:cacheprovider tests/unit/test_docs_008.py tests/unit/test_readme_008.py", "pid": 42231, "start": 1797332220.197401}
+{"cpu_s": 0.23269099999999998, "end": 1797332220.4647229, "event": "close", "id": "ebab347b0a3e470ab889e2c294f077f8"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "1fababf5b8de40e6826e2837b1fbb4dc", "note": ".venv/bin/python -m pytest -q --no-header -p no:cacheprovider tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 42263, "start": 1797332224.831775}
+{"cpu_s": 23.325794, "end": 1797332238.0430698, "event": "close", "id": "1fababf5b8de40e6826e2837b1fbb4dc"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "c7e61933fb8d4bbdbcbb1691245630a5", "note": ".venv/bin/python -m pytest -q --no-header -p no:cacheprovider tests/unit/test_docs_008.py tests/unit/test_readme.py", "pid": 42357, "start": 1797332245.662889}
+{"cpu_s": 22.649183, "end": 1797332257.676793, "event": "close", "id": "c7e61933fb8d4bbdbcbb1691245630a5"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "635530d86ecd4eb4ab63226f316d5002", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/tex_verify.py", "pid": 42548, "start": 1797332281.79773}
+{"cpu_s": 0.09295999999999999, "end": 1797332281.911492, "event": "close", "id": "635530d86ecd4eb4ab63226f316d5002"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "0d734781638649f38e5a3ea4e43ccad0", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/tex_verify.py", "pid": 42554, "start": 1797332284.24035}
+{"cpu_s": 0.106748, "end": 1797332284.357176, "event": "close", "id": "0d734781638649f38e5a3ea4e43ccad0"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "4ee928c6d8034d2ba286067e5edb6626", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/tex_fix.py", "pid": 42598, "start": 1797332294.65094}
+{"cpu_s": 0.8794659999999999, "end": 1797332295.543212, "event": "close", "id": "4ee928c6d8034d2ba286067e5edb6626"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "accf8abf806f43329abfadbfa5cfea85", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/tex_verify.py", "pid": 42603, "start": 1797332295.650502}
+{"cpu_s": 1.3245719999999999, "end": 1797332296.998434, "event": "close", "id": "accf8abf806f43329abfadbfa5cfea85"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "683e325e528d4423ac933d3abd024e44", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/tex_build.py", "pid": 42654, "start": 1797332304.391145}
+{"cpu_s": 2.091743, "end": 1797332306.769365, "event": "close", "id": "683e325e528d4423ac933d3abd024e44"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "ec25f8d6e38e4238ba15eca139392a5c", "note": "acceptance_008 f0", "pid": 42787, "start": 1797332336.1455731}
+{"event": "beat", "id": "ec25f8d6e38e4238ba15eca139392a5c", "t": 1797332396.1513019}
+{"cpu_s": 79.663443, "end": 1797332411.582743, "event": "close", "id": "ec25f8d6e38e4238ba15eca139392a5c"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "e57e285ac3b54752a0dbea4a4c5058b0", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/stale.py compare_cli", "pid": 45592, "start": 1797332451.4372659}
+{"cpu_s": 15.74714, "end": 1797332471.1251578, "event": "close", "id": "e57e285ac3b54752a0dbea4a4c5058b0"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "5b4fa8ca2b3946c88c54376b4fc42426", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/defs_changed.py", "pid": 46925, "start": 1797332483.530878}
+{"cpu_s": 0.41712899999999997, "end": 1797332484.010838, "event": "close", "id": "5b4fa8ca2b3946c88c54376b4fc42426"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "5593e5ae15ed4c178b769f4fcad7fef2", "note": ".venv/bin/python /private/tmp/claude-502/s/264503909861/scratchpad/stale2.py", "pid": 47263, "start": 1797332543.110571}
+{"cpu_s": 24.358926999999998, "end": 1797332572.8625522, "event": "close", "id": "5593e5ae15ed4c178b769f4fcad7fef2"}
+{"cell": "B", "dev": true, "event": "open", "host": "MC06268844", "id": "b9060b4fbdf14ea3b86fab09498fbc41", "note": ".venv/bin/python -m pytest -q --no-header -p no:cacheprovider tests/acceptance/test_results_008.py", "pid": 49009, "start": 1797332586.619158}
+{"cpu_s": 34.430602, "end": 1797332629.165162, "event": "close", "id": "b9060b4fbdf14ea3b86fab09498fbc41"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "860aea2c4cff455d8ddc911726b929e7", "note": "acceptance_008 f0", "pid": 51097, "start": 1797332650.648063}
+{"event": "beat", "id": "860aea2c4cff455d8ddc911726b929e7", "t": 1797332710.653173}
+{"cpu_s": 83.756283, "end": 1797332730.244998, "event": "close", "id": "860aea2c4cff455d8ddc911726b929e7"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "84c78196282a4614b7ad46c09f255d56", "note": "acceptance_008 f0", "pid": 53954, "start": 1797332755.009143}
+{"event": "beat", "id": "84c78196282a4614b7ad46c09f255d56", "t": 1797332815.016001}
+{"cpu_s": 81.349007, "end": 1797332831.063593, "event": "close", "id": "84c78196282a4614b7ad46c09f255d56"}
+{"cell": "B", "dev": false, "event": "open", "host": "MC06268844", "id": "3a105efb9efd4ce1b20cc3b4dc6909ee", "note": "acceptance_008 census", "pid": 56750, "start": 1797332842.3560581}
+{"cpu_s": 5.495667, "end": 1797332849.226876, "event": "close", "id": "3a105efb9efd4ce1b20cc3b4dc6909ee"}

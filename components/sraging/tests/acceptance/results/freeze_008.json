@@ -5,7 +5,7 @@
  "date": "2026-12-10",
  "naveh_ok": "Naveh 2026-12-10 at T064 (spec.md Clarifications, Session 2026-12-10): 'Freeze it' (the draft [exit] after sr-naveh's T062 fixes, c3944a8) and 'Apply S7 as written'",
  "rules": "tests/acceptance/rules_008.toml",
- "rules_sha256": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4",
+ "rules_sha256": "a5b7ad28d46e6d1e813812f95048c7f718b7851ace161600bb6563940ebd028f",
  "frozen_rules_sha256": "06a68d25888098f7dbed556480a58f31da7ed05af78115d20266637cda394970",
  "draft": "specs/008-interface-release/review/exit_draft_008.toml",
  "draft_sha256": "19709ffa53f26735981458c31ba43739df4c6705f82da5a12665902c177ee88c",
@@ -36,6 +36,48 @@
    },
    "rules_sha256_before": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3",
    "rules_sha256_after": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4"
+  },
+  {
+   "date": "2026-12-13",
+   "task": "T067 (the rehearsal's cell, before the blind reference)",
+   "change": "caps.L 1.5 -> 4.0; budget.mac 16.0 -> 18.0",
+   "naveh_ok": "Naveh 2026-12-13 at T067: 'Raise L to 4.0, Mac to 18' (gate §4 priced L as two fits without combinations, 2,084 s each; the docs' own-cohort command and rule (II) fit with combinations, 5,866.4 CPU-s on the public example (costs_008.json): the blind reference 1.63 + the agent's install check 0.51 + the agent's own-cohort fit 1.63 + the cold install, about 3.8 CPU-h; the Mac had 13.81 of 16 spent)",
+   "rules_sha256_before": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4",
+   "rules_sha256_after": "1644fa6c5330011a6f56f5782258b3f1d128036cee557ef7226b41e27c8d8e81"
+  },
+  {
+   "date": "2026-12-14",
+   "task": "T069 (rc3: the rehearsal's fixes, a new P2, P1 and P3)",
+   "change": "caps.E 4.8 -> 7.0; caps.T 5.9 -> 7.9; caps.B 3.5 -> 4.0; budget.mac 18.0 -> 20.0; budget.wexac 8.0 -> 10.0",
+   "naveh_ok": "Naveh 2026-12-14 at T069: 'Fix all 22, re-run P1-P3' (E 7.0, T 7.9, B 4.0, WEXAC 10, Mac 20: spent plus 1.25 x rc2's measured re-runs, P2 2.14 and P1 2.61 CPU-h; the testers' H cells left to T070), 'Fix both' (the queued protocol-status and box_flags questions) and 'Keep the closure; defer them' (R07 and R08's texts inside spec 001's claims closure)",
+   "rules_sha256_before": "1644fa6c5330011a6f56f5782258b3f1d128036cee557ef7226b41e27c8d8e81",
+   "rules_sha256_after": "5064b1f30082dfc5297d7b96663d7472501eef9621c18b22bf09e6887678449e"
+  },
+  {
+   "date": "2026-12-14",
+   "task": "T069 (rc3's rest) and T070 (the sessions re-priced from the rehearsal's measured times)",
+   "change": "caps.E 7.0 -> 7.2; caps.B 4.0 -> 5.0; budget.mac 20.0 -> 21.5; caps.H 2.6 -> 2.8; caps.A 1.3 -> 5.2",
+   "naveh_ok": "Naveh 2026-12-14: 'E 7.2, B 5.0, Mac 21.5' (rc3's P2 measured 2.94 CPU-h with other sessions' jobs on the Mac, E at 7.18 of 7.0 mid-run; B's remaining f0, census, P3, rehearsal re-run and from-release; U at T077) and, at T070, 'H 2.8, A 5.2; totals per session' (H: one ITP-size lead fit measured 1.63 CPU-h idle, 2.21 busy; A: the docs' own-cohort command with combinations on an EPYC node, about 4.2 CPU-h; the Mac total rises by 2.8 when Naveh names each tester and WEXAC by 5.2 when he approves each adjudication)",
+   "rules_sha256_before": "5064b1f30082dfc5297d7b96663d7472501eef9621c18b22bf09e6887678449e",
+   "rules_sha256_after": "8d9dcdc2c4e43580c5e7f302e6dfb505dd24ac0a7b561b56d3276b1ac60ea031"
+  },
+  {
+   "date": "2026-12-15",
+   "task": "T069 (P1, P2 and P3 re-run at v0.2.0rc3)",
+   "change": "[exit.tau], [exit.references] and [exit.plants] from the re-run's records (refs_008.json, tau_008.json, plants_008.json); tau, tau_l, d, d_l and the plants' verdicts and fields unchanged; the session rules, tolerances and scoring unchanged",
+   "naveh_ok": "Naveh 2026-12-14 at T069: 'Fix all 22, re-run P1-P3' (the rehearsal's fixes change src/sraging/check.py, report/ and cli.py, so a new P2, P1 and P3 at v0.2.0rc3; P2 passed at 2fb4bb0, P1 at 8b7b871, P3 at ebe4e3d)",
+   "references": {
+    "nocomb": "a70ff0b1c5c8eac43018b01b641e9f6dbe0c53725485025fc39b47c5e240e854",
+    "lead": "0dee89c5cced626da0bcf9901aa04a4f16dd3d24b52faae17db2d6f798c2cbf5"
+   },
+   "tau": {
+    "d_dex": 1.3563414342435262e-08,
+    "d_loglik": 1.468833943363279e-10,
+    "tau_dex": 0.001,
+    "tau_loglik": 0.0001
+   },
+   "rules_sha256_before": "8d9dcdc2c4e43580c5e7f302e6dfb505dd24ac0a7b561b56d3276b1ac60ea031",
+   "rules_sha256_after": "a5b7ad28d46e6d1e813812f95048c7f718b7851ace161600bb6563940ebd028f"
   }
  ]
 }

@@ -5,8 +5,8 @@
    "id": "sraging",
    "include": true,
    "repo": "~/code/sraging",
-   "ref": "v0.2.0rc2",
-   "commit": "b74c0c5f47fb18e27fab78b19c8a378f5d60dda8",
+   "ref": "v0.2.0rc3",
+   "commit": "1634c584ba848358810d1e656f05d0637658b863",
    "paths": [
     "src",
     "pyproject.toml",
@@ -56,8 +56,8 @@
     "tests/acceptance/results/compare_cli_008.json",
     "tests/acceptance/results/gate_008/compare_cli/**"
    ],
-   "files": 1356,
-   "archive_sha256": "466fb7882c7ad8ff61ed5b6124758723c2f31c6b9ec32e54e5a11bf5cfee885d"
+   "files": 1358,
+   "archive_sha256": "7aa7e06ee56794d15927e7224f3bb167e730adabada506356e84787d2740f1ec"
   },
   {
    "id": "calibrator-1.0.1",

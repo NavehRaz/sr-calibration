@@ -134,11 +134,13 @@ def test_wexac_cells_are_capped_from_their_wave_ledgers(tmp_path):
 def test_the_committed_rules_file_is_the_data_models():
     """rules_008.toml as data-model.md: [budget] mac 16, wexac 6; [caps] B R E L U T C H A; [approved] present; [exit]
     present (frozen at T064). Re-registered since, each in results/freeze_008.json with Naveh's words: E 4.8, T 5.9,
-    WEXAC 8 (2026-12-10, the strict re-run of P1 and P2)."""
+    WEXAC 8 (2026-12-10, the strict re-run of P1 and P2); L 4.0 and the Mac 18 (2026-12-13, the rehearsal's fits with
+    combinations); E 7.0, T 7.9, B 4.0, the Mac 20 and WEXAC 10 (2026-12-14, rc3's P2, P1 and P3); then E 7.2, B 5.0,
+    the Mac 21.5, and T070's H 2.8 and A 5.2 (2026-12-14)."""
     with open(os.path.join(L.REPO, L.RULES_REL), "rb") as f:
         r = tomllib.load(f)
-    assert r["budget"] == {"mac": 16.0, "wexac": 8.0}
-    assert r["caps"] == {**RULES["caps"], "E": 4.8, "T": 5.9}
+    assert r["budget"] == {"mac": 21.5, "wexac": 10.0}
+    assert r["caps"] == {**RULES["caps"], "E": 7.2, "T": 7.9, "L": 4.0, "B": 5.0, "H": 2.8, "A": 5.2}
     assert r["exit"]["frozen"] is True
     assert "approved" in r and "exit" in r
     assert L.MAC_LEDGER.endswith(os.path.join("results", "gate_008", "mac_ledger.jsonl"))

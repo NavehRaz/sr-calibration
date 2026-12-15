@@ -330,7 +330,7 @@ def test_refs_verdict_needs_a_clean_checkout_in_each_references_provenance():
     bad["lead"]["provenance"]["package"]["dirty"] = True
     v = B.refs_verdict(bad)
     assert v["status"] == "fail" and v["checks"]["lead.provenance_clean"] is False
-    assert B.CANDIDATE_TAG == "v0.2.0rc2"
+    assert B.CANDIDATE_TAG == "v0.2.0rc3"
 
 
 def test_phase_refs_writes_its_record_before_any_tracked_output(tmp_path, monkeypatch):
@@ -398,21 +398,21 @@ def test_the_rc2_refs_record_may_be_rejudged_and_each_check_refuses_its_plant():
     import copy
     prev, rc = _rc2_refs()
     assert prev["status"] == "pass" and prev["status_for_acceptance"] == "development"
-    assert B.refs_rejudge_problems(prev, rc, head=RC2_REFS_COMMIT) == []
+    assert B.refs_rejudge_problems(prev, rc, head=RC2_REFS_COMMIT, tag="v0.2.0rc2") == []
     bad = copy.deepcopy(prev)
     bad["references"]["lead"]["sha256"] = "0" * 64
-    assert [p[:3] for p in B.refs_rejudge_problems(bad, rc, head=RC2_REFS_COMMIT)] == ["(b)"]
+    assert [p[:3] for p in B.refs_rejudge_problems(bad, rc, head=RC2_REFS_COMMIT, tag="v0.2.0rc2")] == ["(b)"]
     bad = copy.deepcopy(prev)
     bad["candidate"]["tag"] = "v0.2.0rc1"
-    assert [p[:3] for p in B.refs_rejudge_problems(bad, rc, head=RC2_REFS_COMMIT)] == ["(a)"]
+    assert [p[:3] for p in B.refs_rejudge_problems(bad, rc, head=RC2_REFS_COMMIT, tag="v0.2.0rc2")] == ["(a)"]
     bad = copy.deepcopy(prev)
     bad["candidate"]["commit"] = B.A3.git("rev-parse", "bb0a191")          # not where the run started
-    assert "(a)" in [p[:3] for p in B.refs_rejudge_problems(bad, rc, head=RC2_REFS_COMMIT)]
+    assert "(a)" in [p[:3] for p in B.refs_rejudge_problems(bad, rc, head=RC2_REFS_COMMIT, tag="v0.2.0rc2")]
     dev = [dict(e, dev=True) if e.get("note") == B.REFS_LEDGER_NOTE else e for e in B.L.mac_entries()]
-    assert [p[:3] for p in B.refs_rejudge_problems(prev, rc, head=RC2_REFS_COMMIT, entries=dev)] == ["(d)"]
+    assert [p[:3] for p in B.refs_rejudge_problems(prev, rc, head=RC2_REFS_COMMIT, tag="v0.2.0rc2", entries=dev)] == ["(d)"]
     later = B.A3.git("rev-parse", "bb0a191")
-    assert [p[:3] for p in B.refs_rejudge_problems(prev, later, head=RC2_REFS_COMMIT)] == ["(e)"]
-    before = B.refs_rejudge_problems(prev, rc, head="73896a1")            # the tag: neither the references nor costs yet
+    assert [p[:3] for p in B.refs_rejudge_problems(prev, later, head=RC2_REFS_COMMIT, tag="v0.2.0rc2")] == ["(e)"]
+    before = B.refs_rejudge_problems(prev, rc, head="73896a1", tag="v0.2.0rc2")            # the tag: neither the references nor costs yet
     assert [p[:3] for p in before] == ["(b)", "(b)", "(c)"]
 
 
@@ -421,3 +421,30 @@ def test_refs_rejudge_is_its_own_path(monkeypatch):
     monkeypatch.setattr(B, "phase_refs_rejudge", lambda args: seen.append(args))
     B.phase_refs(SimpleNamespace(dev=False, rejudge=True))
     assert len(seen) == 1
+
+
+# ------------------------------------------------------------------------------------------- rehearsal (T068)
+def test_the_rehearsal_verdict_needs_a_valid_record_a_classified_protocol_and_every_fix_shipped():
+    rec = {"fingerprints": {"tester": "a" * 64, "reference": "a" * 64}}
+    prot = {"verdict": "PASS", "differences": [], "reference_data_sha256": "a" * 64}
+    fixed = {"findings": [{"id": "R01", "class": "DOCS", "fixed_in": "rc3"},
+                          {"id": "R02", "class": "CODE", "fixed_in": "rc3"},
+                          {"id": "R03", "class": "MODEL"}]}
+    v = B.rehearsal_verdict([], prot, rec, fixed)
+    assert v["status"] == "pass" and v["findings_by_class"] == {"MODEL": 1, "CODE": 1, "DOCS": 1}
+    # plants, each alone: a pending fix, an invalid record, an unclassified protocol difference, a finding without a
+    # rules class, a repeated id, a record naming another reference
+    pend = {"findings": [{"id": "R01", "class": "DOCS", "fixed_in": None}, {"id": "R02", "class": "MODEL"}]}
+    v = B.rehearsal_verdict([], prot, rec, pend)
+    assert v["status"] == "fail" and v["fixes_pending"] == ["R01"]
+    assert B.rehearsal_verdict(["schema"], prot, rec, fixed)["status"] == "fail"
+    bad_prot = {**prot, "verdict": "FAIL", "differences": [{"field": "data_sha256", "layer": "preparation"}]}
+    assert B.rehearsal_verdict([], bad_prot, rec, fixed)["status"] == "fail"
+    ok_prot = {**bad_prot, "differences": [{"field": "data_sha256", "layer": "preparation", "class": "USER"}]}
+    assert B.rehearsal_verdict([], ok_prot, rec, fixed)["status"] == "pass"
+    assert B.rehearsal_verdict([], prot, rec, {"findings": [{"id": "R01", "class": "TYPO"}]})["status"] == "fail"
+    assert B.rehearsal_verdict([], prot, rec, {"findings": [{"id": "R01", "class": "MODEL"},
+                                                            {"id": "R01", "class": "MODEL"}]})["status"] == "fail"
+    other = {"fingerprints": {"tester": "a" * 64, "reference": "b" * 64}}
+    assert B.rehearsal_verdict([], prot, other, fixed)["status"] == "fail"
+    assert B.PHASE_FUNCS["rehearsal"] is B.phase_rehearsal

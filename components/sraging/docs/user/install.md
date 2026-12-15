@@ -24,13 +24,14 @@ You do not need to install Python yourself: uv downloads Python 3.14 for sraging
 ## Install
 
 ```bash
-git clone https://github.com/NavehRaz/sr-calibration
+git clone --branch rc https://github.com/NavehRaz/sr-calibration
 cd sr-calibration/components/sraging
 uv sync --frozen --extra plots
 ```
 
-`--frozen` installs exactly the library versions the authors tested. `--extra plots` adds the plotting library the
-report needs.
+This version is a release candidate, and a candidate is on the branch `rc`: without `--branch rc` you get an older
+version, without these pages or the tutorial's reference files. `--frozen` installs exactly the library versions the
+authors tested. `--extra plots` adds the plotting library the report needs.
 
 ## Check that it runs
 
@@ -39,9 +40,12 @@ uv run sraging --version
 uv run sraging --help
 ```
 
-The first prints the installed version, for example `sraging 0.2.0` (a release candidate adds `rc` and a number, such as `0.2.0rc2`). The second lists the commands: `fit-cohort` fits
+The first prints the installed version, for example `sraging 0.2.0` (a release candidate adds `rc` and a number, such as `0.2.0rc2`). The second lists six commands:
+`fit-cohort`, `fit-set`, `clean`, `compare`, `check` and `report`. These pages cover four of them: `fit-cohort` fits
 one cohort, `check` compares your result with a reference, `report` writes a report you can open in a browser, and
-`compare` compares a treated group with its control (experimental).
+`compare` compares a treated group with its control (experimental). The other two are described in the
+[component README](../../README.md): `fit-set` fits many cohorts at once (its section "Fit many cohorts at once") and
+`clean` flags cages whose survival stands apart from the other cages of their cohort (the section "Cleaning cages").
 
 Every command on these pages starts with `uv run`, run from the `components/sraging` folder.
 

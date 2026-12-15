@@ -1,0 +1,351 @@
+{
+ "phase": "rehearsal",
+ "written_at": "2026-12-14T10:46:12Z",
+ "repo_head": "dca6c50efd6ab1c1127bffe9c040a5fbf8c1b2a5",
+ "tree_dirty": false,
+ "tree_changed_during_run": false,
+ "manifests": {
+  "tests/acceptance/rules_008.toml": "626bef4c2d112d304bf6e1044c9386d3258d5844"
+ },
+ "manifests_uncommitted": [],
+ "status_for_acceptance": "acceptance",
+ "host": {
+  "uuid": "2DC3E2E3-BBB6-532B-9973-49B7129C6643",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "node": "MC06268844"
+ },
+ "tester": {
+  "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
+  "head": "df6910caa71653065aeba69dbd5901543bca025c"
+ },
+ "wall_s": 0.11502814292907715,
+ "cpu_s": 0.017715999999999982,
+ "status": "fail",
+ "reasons": [
+  "22 DOCS/CODE findings not yet fixed in a candidate (T069)"
+ ],
+ "fixes_pending": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18",
+  "R19",
+  "R20",
+  "R21",
+  "R22"
+ ],
+ "findings_by_class": {
+  "CODE": 11,
+  "DOCS": 11
+ },
+ "n_findings": 22,
+ "session": {
+  "path": "specs/008-interface-release/review/sessions/rehearsal.json",
+  "sha256": "495ae07015a484bec22c60ab4ccd88d673afa134ecc4644559de969a013afe06",
+  "pseudonym": "labmate-rehearsal",
+  "kind": "rehearsal",
+  "s": {
+   "S1": "pass",
+   "S2": "pass",
+   "S3": "pass",
+   "S4": "pass",
+   "S5": "fail"
+  },
+  "why": {
+   "S1": "installed from the docs, no blocking assist at install",
+   "S2": "install check PASS",
+   "S3": "own cohort fitted and its report made, no blocking assist",
+   "S4": "protocol check PASS",
+   "S5": "misreadings r4"
+  },
+  "misreadings": [
+   "r4"
+  ],
+  "t": {
+   "T0": "2026-12-14T10:48:39+02:00",
+   "T1": "2026-12-14T10:50:10+02:00",
+   "T2": "2026-12-14T11:22:57+02:00",
+   "T3": "2026-12-14T10:51:11+02:00",
+   "T4": "2026-12-14T11:11:21+02:00",
+   "T5": "2026-12-14T11:12:00+02:00",
+   "T6": "2026-12-14T12:37:37+02:00"
+  },
+  "wall_min": 23.4,
+  "fits": [
+   {
+    "command": "uv run sraging fit-cohort --csv examples/data/itp_c2016_het3_control_female.csv --delta 1 --time-unit days --no-combinations --json mine.json",
+    "cpu_s": 1815.0,
+    "wall_s": 1921.0
+   },
+   {
+    "command": "uv run sraging fit-cohort --csv <LAB>/cohort/my_cohort.csv --delta 7 --time-unit days --json <LAB>/cohort/my_cohort.fit.json",
+    "cpu_s": 854.7,
+    "wall_s": 1141.0
+   },
+   {
+    "command": "uv run sraging fit-cohort --csv <LAB>/cohort/my_cohort.csv --delta 7 --time-unit days --window 7 inf --calibrator profile_jax2_w --json <LAB>/cohort/my_cohort.w7.fit.json",
+    "cpu_s": 1187.3,
+    "wall_s": 3153.9
+   },
+   {
+    "command": "uv run sraging fit-cohort --csv <LAB>/cohort/my_cohort_noA030.csv --delta 7 --time-unit days --json <LAB>/cohort/my_cohort_noA030.fit.json",
+    "cpu_s": 1190.1,
+    "wall_s": 3025.9
+   }
+  ],
+  "sr_calibration_commit": "4c53d2db90f21dfa734f194af4c4b4e811f7095f",
+  "sraging_commit": "b74c0c5"
+ },
+ "protocol_check": {
+  "path": "specs/008-interface-release/review/rehearsal/protocol_check.json",
+  "sha256": "67043d3cd38d9d0b5c60262ec4d218757657604af1860c24248d617689881e41",
+  "verdict": "PASS",
+  "differences": []
+ },
+ "blind_reference": {
+  "path": "specs/008-interface-release/review/rehearsal/blind_reference.json",
+  "sha256": "21415800f785445d763218abc57b02a0e5322fac4029d021b0c43e2dcef2e15a",
+  "data_sha256": "cda7bd06bdc40bba24e71631a66f8373ade8964d7c570369a6d77f53544f38c9"
+ },
+ "keys": [
+  {
+   "path": "specs/008-interface-release/review/rehearsal/agent/key_my_cohort.json",
+   "sha256": "51d8ca11ade599edd868cb94ba9c5b5833db8a9b6a93cae81b2f9eb5bb952c53"
+  },
+  {
+   "path": "specs/008-interface-release/review/rehearsal/agent/key_my_cohort_noA030.json",
+   "sha256": "a82d2b92316aed726d21509d796c52f44502498827de0754a109eef8ee8457ed"
+  }
+ ],
+ "findings": {
+  "path": "specs/008-interface-release/review/rehearsal/findings.json",
+  "sha256": "58ba0f1fe31ba8924194032608a92c541245fba0f3b97467789ae5eb11273128",
+  "candidate": null,
+  "list": [
+   {
+    "id": "R01",
+    "class": "DOCS",
+    "step": "install",
+    "where": "docs/user/install.md (Install)",
+    "what": "The clone line names no branch: `git clone https://github.com/NavehRaz/sr-calibration` gives main (sraging 0.1.1, no docs/user, no check), not the candidate on branch rc. The agent switched to rc only because the docs URL said /tree/rc/.",
+    "fix": "Name the branch in the clone line: `--branch rc` in a candidate, `--branch v0.2.0` at the release (Naveh 2026-12-14: rehearse now, fix in rc3).",
+    "fixed_in": null
+   },
+   {
+    "id": "R02",
+    "class": "DOCS",
+    "step": "prepare",
+    "where": "docs/user/prepare-data.md rule 11; docs/user/reading-the-report.md",
+    "what": "One early death decides this cohort's fit (with it: BOX_EDGE, rbar/eta lower end from the data, removal present; without it: closed eta, epsilon, eta/eps, rbar/eta upper end only, intervals not overlapping). Rule 11 says only 'do not drop it'; AGE0_DEATHS, FLOORED_DEATHS and the README say refit without such deaths (state the cut-off) and compare. The user docs never mention the sensitivity refit; the agent found it in the README.",
+    "fix": "prepare-data.md and reading-the-report.md: when AGE0_DEATHS or FLOORED_DEATHS fires, refit without those deaths with a stated cut-off, compare, and report both when the claims change.",
+    "fixed_in": null
+   },
+   {
+    "id": "R03",
+    "class": "DOCS",
+    "step": "fit",
+    "where": "docs/user/reading-the-report.md (leverage)",
+    "what": "Leverage reads no_flag (it dropped a censored mouse) while dropping the floored early death changes every claim. The check ranks rows by a one-step influence -I^-1 g_i, which a death at the likelihood floor (gradient near zero) cannot reach [I]; the docs present no_flag as reassurance.",
+    "fix": "Say that floored and early deaths are outside the leverage check and that FLOORED_DEATHS/AGE0_DEATHS cover them (a code change to test them is a later spec's).",
+    "fixed_in": null
+   },
+   {
+    "id": "R04",
+    "class": "CODE",
+    "step": "report",
+    "where": "src/sraging/report (the CSV-match check)",
+    "what": "`report` refuses the CSV a windowed fit was made from when ages are off the delta grid: the result's DELTA_GRID share is computed on the window's rows (87.2%), the report recomputes it on all rows (87.3%). Every windowed fit of such a cohort is refused a report.",
+    "fix": "Recompute the share on the result's window, or compare it only for an unwindowed result; a test with a windowed off-grid cohort.",
+    "fixed_in": null
+   },
+   {
+    "id": "R05",
+    "class": "CODE",
+    "step": "reading",
+    "where": "src/sraging/report/content.py _shape_reading",
+    "what": "The shape column prints the raw 'upper_bound' for epsilon, whose only end is box-limited, while its interval column says 'not determined by the data inside the prior box'. T063 fixed closed claims with a box end only. The agent read epsilon as upper-bounded (r4): a report that contradicts the key.",
+    "fix": "A one-sided claim whose only end is box-limited reads 'not determined (its only end is the box's)' in the shape column; a test.",
+    "fixed_in": null
+   },
+   {
+    "id": "R06",
+    "class": "CODE",
+    "step": "fit",
+    "where": "src/sraging/cli.py (the claims table)",
+    "what": "The terminal table prints shape 'closed' for eta, eta/eps and rbar/eta although their labels (and the report) say the upper end is set by the box.",
+    "fix": "Use the report's shape reading in the terminal table.",
+    "fixed_in": null
+   },
+   {
+    "id": "R07",
+    "class": "CODE",
+    "step": "fit",
+    "where": "src/sraging/warnings.py:123, src/sraging/floors.py:49,52",
+    "what": "AGE0_DEATHS and FLOORED_DEATHS say 'fit-cohort cannot fit a window until spec 006'; this version can (--window with profile_jax2_w).",
+    "fix": "Name the route: `--window <cut-off> inf --calibrator profile_jax2_w`, or a refit on the CSV without those rows.",
+    "fixed_in": null
+   },
+   {
+    "id": "R08",
+    "class": "CODE",
+    "step": "fit",
+    "where": "src/sraging/cli.py help texts; warning and label texts",
+    "what": "User-facing output names internal documents: --help 'See contracts/cli.md' and 'specs/008-interface-release/contracts/cli.md' (not in the release), '(spec 005)'/'(spec 008)' tags, check --help 'B1', and notes 'spec 003', 'PREREG_C:104', 'D-018', 'register D-201', 'D-105'.",
+    "fix": "Point to the user docs or say nothing; internal register ids out of user-facing text.",
+    "fixed_in": null
+   },
+   {
+    "id": "R09",
+    "class": "CODE",
+    "step": "fit",
+    "where": "src/sraging/cli.py:260 (provenance line)",
+    "what": "The provenance line cuts 'unknown: installed outside the sraging checkout' to 'unknown: ins'.",
+    "fix": "Cut only a hex sha; print the unknown reason whole.",
+    "fixed_in": null
+   },
+   {
+    "id": "R10",
+    "class": "CODE",
+    "step": "fit",
+    "where": "src/sraging/cli.py (the header of a windowed fit)",
+    "what": "A windowed fit's header prints the given counts (n=150, 122 deaths) rather than the fitted ones (149, 121) without saying so.",
+    "fix": "Print both, or the fitted counts with the window.",
+    "fixed_in": null
+   },
+   {
+    "id": "R11",
+    "class": "CODE",
+    "step": "fit",
+    "where": "src/sraging/cli.py:301 (the cost line); docs/user/troubleshooting.md:36",
+    "what": "The cost line says a cohort's cost 'depends on its size and your machine'; troubleshooting says 'its data and your computer, not mainly on its size'. Measured here: 150 animals 855 CPU-s against 5,866 for the 304-animal example.",
+    "fix": "One wording in both: the data and the machine, not mainly the size.",
+    "fixed_in": null
+   },
+   {
+    "id": "R12",
+    "class": "DOCS",
+    "step": "install",
+    "where": "docs/user/install.md:42",
+    "what": "install.md says --help lists four commands; it lists six (fit-set and clean also).",
+    "fix": "Name the six or say 'among others'.",
+    "fixed_in": null
+   },
+   {
+    "id": "R13",
+    "class": "DOCS",
+    "step": "other",
+    "where": "docs/user/*.md; report captions; the DT_RULE block",
+    "what": "Undefined at first use: dex, nats (reading-the-report), fingerprint, theta-hat, profile likelihood, prepare-data's Q1-Q4 heading tags; report captions 'archive points', 'll_best'; 'CV_c' in the fit's DT_RULE block.",
+    "fix": "Define each at first use (a short glossary in reading-the-report.md); out of captions where not needed.",
+    "fixed_in": null
+   },
+   {
+    "id": "R14",
+    "class": "DOCS",
+    "step": "prepare",
+    "where": "docs/user/prepare-data.md (rules 5, 17; cost)",
+    "what": "prepare-data.md points to 'the README' three times without a link or path.",
+    "fix": "Link components/sraging/README.md's sections.",
+    "fixed_in": null
+   },
+   {
+    "id": "R15",
+    "class": "DOCS",
+    "step": "prepare",
+    "where": "docs/user/prepare-data.md (delta)",
+    "what": "Births spread over a week and checks on one weekday make ages off the delta grid; DELTA_GRID then fires on every fit. The docs do not say that exact per-animal ages are right and the warning is expected then.",
+    "fix": "A rule: staggered births with calendar checks keep exact ages; DELTA_GRID is expected and harmless then.",
+    "fixed_in": null
+   },
+   {
+    "id": "R16",
+    "class": "DOCS",
+    "step": "fit",
+    "where": "docs/user/reading-the-report.md (warnings)",
+    "what": "For BOX_EDGE the docs say only 'name it'; they do not say which quantities stay usable (the warning: eta, beta, epsilon intervals not; the combinations' box-limited ends).",
+    "fix": "Per warning: what it does to the claims and what to do.",
+    "fixed_in": null
+   },
+   {
+    "id": "R17",
+    "class": "DOCS",
+    "step": "check",
+    "where": "docs/user/tutorial.md (steps 2, 4, 6)",
+    "what": "The install check covers the --no-combinations path and never compares beta's ends, while step 4 quotes beta's lower end and an own cohort is fitted with the lead combinations (ref_lead.json ships but the tutorial never checks against it).",
+    "fix": "Say what the install check covers and what it does not; or add the lead reference's check.",
+    "fixed_in": null
+   },
+   {
+    "id": "R18",
+    "class": "CODE",
+    "step": "report",
+    "where": "src/sraging/report (figure 2)",
+    "what": "The binned hazard uses 8 equal-width bins: on a sharp cohort all late deaths fall in one bin and the figure shows nothing about ageing.",
+    "fix": "Bins by deaths (quantiles) or by delta near the deaths.",
+    "fixed_in": null
+   },
+   {
+    "id": "R19",
+    "class": "DOCS",
+    "step": "reading",
+    "where": "docs/user/reading-the-report.md (figure 1)",
+    "what": "Figure 1's legend gives a kappa end (0.0688) unlike the claim's kappa upper end (0.0856), with no explanation of the two.",
+    "fix": "Explain kappa_ends against the kappa claim where the figure is described.",
+    "fixed_in": null
+   },
+   {
+    "id": "R20",
+    "class": "DOCS",
+    "step": "install",
+    "where": "docs/user/tutorial.md, install.md",
+    "what": "profile_jax2 (the calibrator named in every output) is never explained in the user docs; 'do not let the computer sleep' says not how (caffeinate -i on a Mac).",
+    "fix": "One line each.",
+    "fixed_in": null
+   },
+   {
+    "id": "R21",
+    "class": "CODE",
+    "step": "prepare",
+    "where": "tools/labsheet_008.py prepare_by_docs (the rehearsal's tooling, not the release); the observer's instruction to the author (2026-12-13)",
+    "what": "prepare_by_docs applies neither prepare-data rule 10 (subtract delta from a found-dead age) nor rule 11 (a death at the first check gets age 0): generator_spec.json's fingerprint_by_the_docs (d6224bed...) is the unshifted preparation, Naveh's first CSV. The observer told the author 'found dead: end - birth - 7' without rule 11.",
+    "fix": "prepare_by_docs by rules 10 and 11 with the sheet's first check; its test against the docs' sentences; the fingerprint recomputed.",
+    "fixed_in": null
+   },
+   {
+    "id": "R22",
+    "class": "CODE",
+    "step": "prepare",
+    "where": "tools/labsheet_008.py make_sheet (the rehearsal's sheet)",
+    "what": "The sheet does not say when checks began (the generator's first check is 2027-W02's Monday), so rule 11 cannot be applied from it: the agent and the author both gave the first-check death age 5 (rule 10) where rule 11 gives 0. The protocol check passed because both made the same choice.",
+    "fix": "A sheet states the check schedule (first and last check, interval), as a lab's own records do.",
+    "fixed_in": null
+   }
+  ]
+ },
+ "cell_L_spent_h": 1.732,
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "1644fa6c5330011a6f56f5782258b3f1d128036cee557ef7226b41e27c8d8e81"
+ },
+ "cap": {
+  "cap_cpu_h": 4.0,
+  "cpu_spent_h": 6.061111111111081e-07,
+  "capped": false,
+  "where": "mac",
+  "cell": "L"
+ }
+}

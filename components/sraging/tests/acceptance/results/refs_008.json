@@ -1,11 +1,11 @@
 {
  "phase": "refs",
- "written_at": "2026-12-10T12:52:34Z",
- "repo_head": "cdf42e1062ba07c1c4652a9d67b9aab976cc1c87",
+ "written_at": "2026-12-14T15:44:33Z",
+ "repo_head": "2fb4bb0251331e74dce737b105ae097070fc54da",
  "tree_dirty": false,
  "tree_changed_during_run": false,
  "manifests": {
-  "tests/acceptance/rules_008.toml": "579be45ff247478994df6eefb83703a3c9d6eef2"
+  "tests/acceptance/rules_008.toml": "d887cbb11650cfdbd8c66d10fcc8dc75fc6183ce"
  },
  "manifests_uncommitted": [],
  "status_for_acceptance": "acceptance",
@@ -14,8 +14,8 @@
   "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
   "head": "df6910caa71653065aeba69dbd5901543bca025c"
  },
- "wall_s": 0.09222173690795898,
- "cpu_s": 0.01499499999999998,
+ "wall_s": 13650.234701871872,
+ "cpu_s": 0.296576,
  "status": "pass",
  "checks": {
   "nocomb.status_ok": true,
@@ -39,47 +39,47 @@
  "runs": {
   "nocomb": {
    "returncode": 0,
-   "cpu_s": 1820.3689149999998,
-   "wall_s": 1821.5193989276886,
+   "cpu_s": 2645.702915,
+   "wall_s": 2721.34899187088,
    "mode": "none",
    "calibrator": "profile_jax2@1.0.1",
    "stderr_tail": [
-    "cost: profile_jax2@1.0.1 without combinations took 1,807 CPU-s (30 min) on the public example (n 304, Apple M5 Pro); your cohort's cost depends on its size and your machine."
+    "cost: profile_jax2@1.0.1 without combinations took 1,820 CPU-s (30 min) on the public example (n 304, Apple M5 Pro); your cohort's cost depends on its data and your machine, not mainly on its size."
    ],
-   "sha256": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833"
+   "sha256": "a70ff0b1c5c8eac43018b01b641e9f6dbe0c53725485025fc39b47c5e240e854"
   },
   "lead": {
    "returncode": 0,
-   "cpu_s": 5866.375620000001,
-   "wall_s": 5898.382741928101,
+   "cpu_s": 7944.867937999999,
+   "wall_s": 10928.57783293724,
    "mode": "lead",
    "calibrator": "profile_jax2@1.0.1",
    "stderr_tail": [
-    "cost: profile_jax2@1.0.1 with lead combinations took 5,775 CPU-s (96 min) on the public example (n 304, Apple M5 Pro); your cohort's cost depends on its size and your machine."
+    "cost: profile_jax2@1.0.1 with lead combinations took 5,866 CPU-s (98 min) on the public example (n 304, Apple M5 Pro); your cohort's cost depends on its data and your machine, not mainly on its size."
    ],
-   "sha256": "36c5fe7dfc7939c1fc2eaa5e7f9aade7d65e12bbdf5178b8370ae243e54dd431"
+   "sha256": "0dee89c5cced626da0bcf9901aa04a4f16dd3d24b52faae17db2d6f798c2cbf5"
   }
  },
  "candidate": {
-  "tag": "v0.2.0rc2",
-  "commit": "73896a1361af7a13063a9f9e5d6e4d7d0baad455"
+  "tag": "v0.2.0rc3",
+  "commit": "2fb4bb0251331e74dce737b105ae097070fc54da"
  },
  "references": {
   "nocomb": {
    "path": "examples/results/itp_c2016_het3_control_female_ref_nocomb.json",
-   "sha256": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833"
+   "sha256": "a70ff0b1c5c8eac43018b01b641e9f6dbe0c53725485025fc39b47c5e240e854"
   },
   "lead": {
    "path": "examples/results/itp_c2016_het3_control_female_ref_lead.json",
-   "sha256": "36c5fe7dfc7939c1fc2eaa5e7f9aade7d65e12bbdf5178b8370ae243e54dd431"
+   "sha256": "0dee89c5cced626da0bcf9901aa04a4f16dd3d24b52faae17db2d6f798c2cbf5"
   }
  },
  "costs": [
   {
    "calibrator": "profile_jax2@1.0.1",
    "combinations": "none",
-   "cpu_s": 1820.4,
-   "wall_s": 1821.5,
+   "cpu_s": 2645.7,
+   "wall_s": 2721.3,
    "host": "Apple M5 Pro",
    "n": 304,
    "cohort": "the public example",
@@ -88,31 +88,22 @@
   {
    "calibrator": "profile_jax2@1.0.1",
    "combinations": "lead",
-   "cpu_s": 5866.4,
-   "wall_s": 5898.4,
+   "cpu_s": 7944.9,
+   "wall_s": 10928.6,
    "host": "Apple M5 Pro",
    "n": 304,
    "cohort": "the public example",
    "record": "tests/acceptance/results/refs_008.json"
   }
  ],
+ "manifests_sha256": {
+  "tests/acceptance/rules_008.toml": "5064b1f30082dfc5297d7b96663d7472501eef9621c18b22bf09e6887678449e"
+ },
  "cap": {
-  "cap_cpu_h": 4.8,
-  "cpu_spent_h": 2.1352623466666665,
+  "cap_cpu_h": 7.0,
+  "cpu_spent_h": 2.941909669166667,
   "capped": false,
   "where": "mac",
   "cell": "E"
- },
- "fit_head": "73896a1361af7a13063a9f9e5d6e4d7d0baad455",
- "rejudged": {
-  "rule": "Naveh 2026-12-10, 'Re-judge, no refit': the record read development because phase_refs moved its own outputs into place before writing it (fixed in bb0a191); refs_rejudge_problems (a)-(e) found nothing else",
-  "previous_record_commit": "bd3f54f014d89b3fb33aab3a83f375c4eccddfa3",
-  "previous_record_sha256": "1e3640eba61baaba4219d3a8b117619d99e40c32e77ec1c78ebf5839575d7730",
-  "previous_status_for_acceptance": "development",
-  "previous_written_at": "2026-12-10T11:30:37Z",
-  "previous_wall_s": 7720.187391281128
- },
- "manifests_sha256": {
-  "tests/acceptance/rules_008.toml": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3"
  }
 }

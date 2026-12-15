@@ -1,11 +1,11 @@
 {
  "phase": "census",
- "written_at": "2026-12-10T14:39:11Z",
- "repo_head": "3bdc1f3bb1ccf90aef3a135613792635af692b4b",
+ "written_at": "2026-12-15T11:07:29Z",
+ "repo_head": "b5a9bd80ef62baa89696a99f2347dc3b770ac0f2",
  "tree_dirty": false,
  "tree_changed_during_run": false,
  "manifests": {
-  "tests/acceptance/rules_008.toml": "ca9a58dcb1e9579015847638d1666a072f5c5f63"
+  "tests/acceptance/rules_008.toml": "51a5dc471b13f5d50a483d8023b8c1266d23e1e1"
  },
  "manifests_uncommitted": [],
  "status_for_acceptance": "acceptance",
@@ -19,24 +19,24 @@
   "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
   "head": "df6910caa71653065aeba69dbd5901543bca025c"
  },
- "wall_s": 9.275880336761475,
- "cpu_s": 2.21066,
+ "wall_s": 6.796402931213379,
+ "cpu_s": 2.0497539999999996,
  "status": "pass",
  "n_flagged_i": 246,
  "undecided_i": [],
  "open_ii_v": {},
  "manifest": {
   "path": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_methods_release/VERSIONS.toml",
-  "sha256": "17fd658454cb170f3798b813c579eeb3ab2c064a1c9ddad1a168f01c05a9d14f"
+  "sha256": "cbdb6c31eb537cb908da32a4d50708bfda777197ff891240d86c8d2f635a76a0"
  },
  "census": {
   "schema": "sraging.census/1",
   "base": "v0.1.1",
   "head": "HEAD",
-  "head_commit": "3bdc1f3bb1ccf90aef3a135613792635af692b4b",
+  "head_commit": "b5a9bd80ef62baa89696a99f2347dc3b770ac0f2",
   "manifest": "VERSIONS.toml",
-  "manifest_sha256": "17fd658454cb170f3798b813c579eeb3ab2c064a1c9ddad1a168f01c05a9d14f",
-  "n_files": 389,
+  "manifest_sha256": "cbdb6c31eb537cb908da32a4d50708bfda777197ff891240d86c8d2f635a76a0",
+  "n_files": 391,
   "files": [
    "NOTICE",
    "README.md",
@@ -335,6 +335,7 @@
    "tests/acceptance/results/pilot_006b.json",
    "tests/acceptance/results/plants_008.json",
    "tests/acceptance/results/refs_008.json",
+   "tests/acceptance/results/rehearsal_008.json",
    "tests/acceptance/results/shim_006b.json",
    "tests/acceptance/results/stored_006b.json",
    "tests/acceptance/results/t001_008.json",
@@ -388,6 +389,7 @@
    "tests/unit/test_oracle_v033_hosts.py",
    "tests/unit/test_panel_003d.py",
    "tests/unit/test_profile_engine.py",
+   "tests/unit/test_rc3_fixes_008.py",
    "tests/unit/test_reading_key_008.py",
    "tests/unit/test_readme.py",
    "tests/unit/test_register.py",
@@ -464,37 +466,37 @@
      "file": "tests/acceptance/results/census_008.json",
      "pattern": "R2",
      "where": "content",
-     "line": 1017
+     "line": 453
     },
     {
      "file": "tests/acceptance/results/census_008.json",
      "pattern": "2026-11-11_J100",
      "where": "content",
-     "line": 1035
+     "line": 471
     },
     {
      "file": "tests/acceptance/results/census_008.json",
      "pattern": "itp_analysis",
      "where": "content",
-     "line": 1065
+     "line": 477
     },
     {
      "file": "tests/acceptance/results/census_008.json",
      "pattern": "recal/",
      "where": "content",
-     "line": 1011
+     "line": 447
     },
     {
      "file": "tests/acceptance/results/census_008.json",
      "pattern": "Rapa",
      "where": "content",
-     "line": 331
+     "line": 489
     },
     {
      "file": "tests/acceptance/results/census_008.json",
      "pattern": "C2009",
      "where": "content",
-     "line": 331
+     "line": 495
     },
     {
      "file": "tests/acceptance/results/g1_006b.json",
@@ -2042,16 +2044,16 @@
  },
  "groups": {
   "008-code": 5,
-  "006b-records": 237,
+  "r2-results": 2,
   "citations": 2,
-  "r2-results": 2
+  "006b-records": 237
  },
  "manifests_sha256": {
-  "tests/acceptance/rules_008.toml": "bddcbbc2928803da08bbf81b6bd1b31ca696aba3ff5252f4e1d389a42daed6e4"
+  "tests/acceptance/rules_008.toml": "a5b7ad28d46e6d1e813812f95048c7f718b7851ace161600bb6563940ebd028f"
  },
  "cap": {
-  "cap_cpu_h": 3.5,
-  "cpu_spent_h": 0.001848053888888889,
+  "cap_cpu_h": 5.0,
+  "cpu_spent_h": 0.001484197222222222,
   "capped": false,
   "where": "mac",
   "cell": "B"

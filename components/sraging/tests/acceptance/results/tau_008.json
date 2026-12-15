@@ -1,11 +1,11 @@
 {
  "phase": "tau",
- "written_at": "2026-12-10T12:51:17Z",
- "repo_head": "bb0a191f484067ec8ca498d4a91a17297d6dae0c",
+ "written_at": "2026-12-15T10:54:20Z",
+ "repo_head": "8b7b871765defc416d4f17ff9e354a9b81f1dace",
  "tree_dirty": false,
  "tree_changed_during_run": false,
  "manifests": {
-  "tests/acceptance/rules_008.toml": "579be45ff247478994df6eefb83703a3c9d6eef2"
+  "tests/acceptance/rules_008.toml": "8b7b871765defc416d4f17ff9e354a9b81f1dace"
  },
  "manifests_uncommitted": [],
  "status_for_acceptance": "acceptance",
@@ -19,8 +19,8 @@
   "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
   "head": "df6910caa71653065aeba69dbd5901543bca025c"
  },
- "wall_s": 4650.422847986221,
- "cpu_s": 0.887823,
+ "wall_s": 5755.924178123474,
+ "cpu_s": 0.596333,
  "status": "pass",
  "hosts": [
   "epyc7702",
@@ -63,45 +63,45 @@
  "mac": {
   "host": "Apple M5 Pro",
   "fit": "examples/results/itp_c2016_het3_control_female_ref_nocomb.json",
-  "sha256": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833"
+  "sha256": "a70ff0b1c5c8eac43018b01b641e9f6dbe0c53725485025fc39b47c5e240e854"
  },
  "wexac": {
   "epyc9634": {
-   "host": "cn113.wexac.weizmann.ac.il",
+   "host": "cn117.wexac.weizmann.ac.il",
    "cpu_model": "AMD EPYC 9634 84-Core Processor",
    "env": {
     "ok": true,
     "problems": [],
     "python": "3.14.6"
    },
-   "job": "466952",
-   "fit_sha256": "16bcb4123819dd8e966b0d9b0150dd71c2dddda6f7ca878d59a68104642e3202",
-   "element_cpu_s": 3101.394476386
+   "job": "895542",
+   "fit_sha256": "7a1c920d100627947a653aef8caacecffe26c5276336d8f964c913af6d8d0d2b",
+   "element_cpu_s": 3230.547982383
   },
   "epyc7702": {
-   "host": "cn653.wexac.weizmann.ac.il",
+   "host": "cn652.wexac.weizmann.ac.il",
    "cpu_model": "AMD EPYC 7702 64-Core Processor",
    "env": {
     "ok": true,
     "problems": [],
     "python": "3.14.6"
    },
-   "job": "466957",
-   "fit_sha256": "18b6b07c038ef06a1adfa68e9f06abc7c3e4ac66cbefd3c991857ba606a0294c",
-   "element_cpu_s": 3860.663552475
+   "job": "895546",
+   "fit_sha256": "0248db4841ee739a151a4dc30a089f30e4b32b67b36baec64c5fc319da1ae472",
+   "element_cpu_s": 4648.210508943001
   }
  },
  "packed": {
-  "logs": "sraging_008/bb0a191/tau/logs '*.out'",
-  "tree": "sraging_008/bb0a191/tau"
+  "logs": "sraging_008/8b7b871/tau/logs '*.out'",
+  "tree": "sraging_008/8b7b871/tau"
  },
  "ledger": "tests/acceptance/results/gate_008/T_ledger.json",
  "manifests_sha256": {
-  "tests/acceptance/rules_008.toml": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3"
+  "tests/acceptance/rules_008.toml": "8d9dcdc2c4e43580c5e7f302e6dfb505dd24ac0a7b561b56d3276b1ac60ea031"
  },
  "cap": {
-  "cap_cpu_h": 5.9,
-  "cpu_spent_h": 4.618537973611111,
+  "cap_cpu_h": 7.9,
+  "cpu_spent_h": 7.1719588750000005,
   "capped": false,
   "where": "wexac",
   "cell": "T"

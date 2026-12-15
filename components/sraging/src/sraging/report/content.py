@@ -98,8 +98,30 @@ def fmt_loglik(x) -> str:
 
 
 def hazard_bins(n_deaths: int) -> int:
-    """Figure 2's equal-width age bins: one per fifteen deaths, from five to twenty."""
+    """Figure 2's number of age bins: one per fifteen deaths, from five to twenty."""
     return max(5, min(20, int(n_deaths) // 15))
+
+
+def hazard_edges(ages, events, n_bins: int):
+    """Figure 2's bin edges (T069 R18): from 0 to the oldest age, the inner edges at the deaths' age quantiles, so each
+    bin holds about the same number of deaths (equal-width bins put every death of a sharp cohort in one bin). Edges
+    that coincide are merged; with fewer than two deaths the bins are equal-width."""
+    import numpy as np
+    ages, events = np.asarray(ages, float), np.asarray(events, int)
+    top = float(np.max(ages)) * (1 + 1e-9)
+    d = np.sort(ages[events == 1])
+    if d.size < 2:
+        return np.linspace(0.0, top, int(n_bins) + 1)
+    inner = np.quantile(d, np.arange(1, int(n_bins)) / int(n_bins))
+    edges = np.unique(np.concatenate(([0.0], inner[(inner > 0.0) & (inner < top)], [top])))
+    return edges
+
+
+#: diagnostics.kappa_ends.definition in words (T069 R19); an unknown definition is shown as stored
+KAPPA_ENDS_WORDS = {"archive points within 1.92 nats of ll_best":
+                    "smallest and largest κ among the parameter points the fit evaluated whose log-likelihood is within "
+                    "1.92 nats (the 95 % threshold) of the best one; they are drawn to show the curves' spread and "
+                    "can differ from the κ claim, which is a profile-likelihood interval"}
 
 
 def file_sha256(path) -> str:
@@ -170,7 +192,14 @@ def _delta_diff(result: dict, cohort):
     rec = next((c for c in result.get("checks") or () if c.get("code") == "DELTA_GRID"), None)
     if result["cohort"].get("continuous") or not delta or rec is None or not rec.get("ran"):
         return None
-    found = _delta_grid(np.asarray(cohort.ages, float), float(delta))
+    ages = np.asarray(cohort.ages, float)
+    win = (result.get("diagnostics") or {}).get("window") or {}
+    if win.get("window_given"):                    # T069 R04: a windowed fit's checks ran on the window's rows
+        from sraging.compat.tester_f94ec2b.observation import apply_window
+        hi = win.get("hi_used")
+        ages, _ = apply_window(ages, np.asarray(cohort.events, int),
+                               (float(win["window_given"][0]), math.inf if hi is None else float(hi)))
+    found = _delta_grid(ages, float(delta))
     frac_csv = float(found[0].data["fraction"]) if found else 0.0
     w = next((w for w in result.get("warnings") or () if w.get("code") == "DELTA_GRID"), None)
     frac_res = float((w.get("data") or {}).get("fraction", math.nan)) if w else (math.nan if rec.get("fired") else 0.0)
@@ -525,20 +554,21 @@ def _fit_data(B, d, prep, U, markers):
                                           "The FP survival curves are not drawn: κ ends not available."],
                               "Kaplan–Meier survival with its band"))
         blocks.append(_figure("figure2", ["Figure 2. The binned hazard (deaths over person-time in ", bins,
-                                          " equal-width age bins; empty bins are not drawn) on a log axis. The model "
+                                          " age bins holding about equal numbers of deaths; empty bins are not drawn) on a log axis. The model "
                                           "hazard is not drawn: κ ends not available."], "the binned hazard"))
         return blocks
 
     def end(e):
         k = B.num(f"kappa_ends.{e}", ends[f"kappa_{e}"], f"diagnostics.kappa_ends.kappa_{e}")
         return [k, " (box-limited)"] if ends.get(f"box_limited_{e}") else [k]
-    definition = B.cat("kappa_ends.definition", ends["definition"], "diagnostics.kappa_ends.definition")
+    definition = B.cat("kappa_ends.definition", KAPPA_ENDS_WORDS.get(ends["definition"], ends["definition"]),
+                       "diagnostics.kappa_ends.definition")
     blocks.append(_figure("figure1", ["Figure 1. Kaplan–Meier survival with its 95 % band (log(-log) Greenwood), and "
                                       "the FP survival curve at both κ ends: κ = ", *end("lo"), " and κ = ",
                                       *end("hi"), "; the ends are the ", definition, "."],
                           "Kaplan–Meier survival and the FP curve at both kappa ends"))
     blocks.append(_figure("figure2", ["Figure 2. The binned hazard (deaths over person-time in ", bins,
-                                      " equal-width age bins; empty bins are not drawn) on a log axis, with the model "
+                                      " age bins holding about equal numbers of deaths; empty bins are not drawn) on a log axis, with the model "
                                       "hazard at both κ ends."], "the binned hazard and the model hazard"))
     return blocks
 
@@ -555,17 +585,9 @@ def _open_side(claim: dict, flags: dict):
 
 
 def _shape_reading(claim: dict, flags: dict) -> str:
-    """The shape column as it reads (spec 008 T063): a closed claim with an end the box set is not printed `closed`."""
-    shape = claim.get("shape")
-    if shape == "closed":
-        lo, hi = flags["lo"]["box_limited"], flags["hi"]["box_limited"]
-        if lo and hi:
-            return "both ends set by the box"
-        if hi:
-            return "lower end only (upper end set by the box)"
-        if lo:
-            return "upper end only (lower end set by the box)"
-    return shape
+    """The shape column as it reads: `sraging.check.shape_reading`, shared with the terminal table (T063; T069 R05)."""
+    from sraging.check import shape_reading
+    return shape_reading(claim, flags)
 
 
 def _fit_claims(B, d, U):

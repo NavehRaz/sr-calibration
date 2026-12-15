@@ -5,8 +5,8 @@
   {
    "calibrator": "profile_jax2@1.0.1",
    "combinations": "none",
-   "cpu_s": 1820.4,
-   "wall_s": 1821.5,
+   "cpu_s": 2645.7,
+   "wall_s": 2721.3,
    "host": "Apple M5 Pro",
    "n": 304,
    "cohort": "the public example",
@@ -15,8 +15,8 @@
   {
    "calibrator": "profile_jax2@1.0.1",
    "combinations": "lead",
-   "cpu_s": 5866.4,
-   "wall_s": 5898.4,
+   "cpu_s": 7944.9,
+   "wall_s": 10928.6,
    "host": "Apple M5 Pro",
    "n": 304,
    "cohort": "the public example",

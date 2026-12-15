@@ -1,11 +1,11 @@
 {
  "phase": "plants",
- "written_at": "2026-12-10T12:52:44Z",
- "repo_head": "4a9fc3627d7dd68888f68467f9b847571ecf3914",
+ "written_at": "2026-12-15T10:54:46Z",
+ "repo_head": "ebe4e3db7e05f9ce00fb51df67a02219f3d7642f",
  "tree_dirty": false,
  "tree_changed_during_run": false,
  "manifests": {
-  "tests/acceptance/rules_008.toml": "579be45ff247478994df6eefb83703a3c9d6eef2"
+  "tests/acceptance/rules_008.toml": "8b7b871765defc416d4f17ff9e354a9b81f1dace"
  },
  "manifests_uncommitted": [],
  "status_for_acceptance": "acceptance",
@@ -19,8 +19,8 @@
   "root": "/Users/navehr/Library/CloudStorage/Dropbox/naveh/weizmann/uri alon/aging/code_5/sr_calibration_tester_jax2",
   "head": "df6910caa71653065aeba69dbd5901543bca025c"
  },
- "wall_s": 0.11932492256164551,
- "cpu_s": 0.03167300000000001,
+ "wall_s": 0.1552572250366211,
+ "cpu_s": 0.028609999999999997,
  "status": "pass",
  "not_ok": [],
  "code": [],
@@ -30,11 +30,11 @@
  "tau_loglik": 0.0001,
  "tau_record": {
   "path": "tests/acceptance/results/tau_008.json",
-  "sha256": "a9072f908455790d823f4e2a9b82334664f5c85d7ac18ea8bc6a8352db7c9316"
+  "sha256": "ca7a8bb70505e66d38360255cd2e0cd515fba82e385969ea4dbcde482735e8f0"
  },
  "reference": {
   "path": "examples/results/itp_c2016_het3_control_female_ref_nocomb.json",
-  "sha256": "916698499992aa21a7f2631ee51cb97a8e28fa4f74993b0668d09002ddc2f833"
+  "sha256": "a70ff0b1c5c8eac43018b01b641e9f6dbe0c53725485025fc39b47c5e240e854"
  },
  "v033": {
   "path": "examples/results/itp_c2016_het3_control_female.json",
@@ -43,11 +43,11 @@
  "hosts": {
   "epyc9634": {
    "path": "tests/acceptance/results/gate_008/tau/epyc9634.json",
-   "sha256": "6a5f86044e65a3c678909ffbf67d1411bd4c9492b999134f7780aaf4173561e9"
+   "sha256": "f675b0f96006bd12e7aa39b07597853a841e0a024cb9eb4dd4c1825a6c756b08"
   },
   "epyc7702": {
    "path": "tests/acceptance/results/gate_008/tau/epyc7702.json",
-   "sha256": "a20733c217b6eff6be196a605288f1b13e40bc31fe0935a54a38411fd3b45894"
+   "sha256": "e4686b17e90f530fa3bcf6d981d8c2259f44c4fa1d4ec1e0abb2eb657c67770f"
   }
  },
  "plants": [
@@ -270,11 +270,11 @@
   }
  ],
  "manifests_sha256": {
-  "tests/acceptance/rules_008.toml": "2c834c25124c92ce7bb4b11daf8eab6959166be6eed40a50df34d526625d5cc3"
+  "tests/acceptance/rules_008.toml": "8d9dcdc2c4e43580c5e7f302e6dfb505dd24ac0a7b561b56d3276b1ac60ea031"
  },
  "cap": {
-  "cap_cpu_h": 3.5,
-  "cpu_spent_h": 2.439722222222226e-06,
+  "cap_cpu_h": 5.0,
+  "cpu_spent_h": 2.7577777777777756e-06,
   "capped": false,
   "where": "mac",
   "cell": "B"

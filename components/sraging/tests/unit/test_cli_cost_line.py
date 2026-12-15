@@ -23,7 +23,7 @@ COSTS = {"schema": "sraging.costs/1",
                       "host": "Apple M-series", "n": 304, "cohort": "the public example",
                       "record": "tests/acceptance/results/refs_008.json"}]}
 LINE = ("cost: profile_jax2@1.0.1 without combinations took 2,084 CPU-s (35 min) on the public example (n 304, Apple "
-        "M-series); your cohort's cost depends on its size and your machine.")
+        "M-series); your cohort's cost depends on its data and your machine, not mainly on its size.")
 
 
 def stored():
