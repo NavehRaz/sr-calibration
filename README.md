@@ -5,10 +5,11 @@
 Code, frozen calibrator versions, tests and benchmark data for the methods preprint
 
 > Raz N, Mayo A, Alon U. *Calibrating the saturating-removal model of aging from survival data: exact likelihood,
-> identifiability and intervention effects.* bioRxiv (2026). DOI: TBD
+> identifiability and intervention effects.* bioRxiv (2026). [doi:10.64898/2026.12.13.769411](https://doi.org/10.64898/2026.12.13.769411)
 
 Release **0.1.1**: release 0.1.0 with ten test-data files that 0.1.0 lacked (`CHANGELOG.md`). Software record, all
-versions: [doi:10.5281/zenodo.24556079](https://doi.org/10.5281/zenodo.24556079); version 0.1.0: [doi:10.5281/zenodo.24556080](https://doi.org/10.5281/zenodo.24556080). Data record
+versions: [doi:10.5281/zenodo.24556079](https://doi.org/10.5281/zenodo.24556079); version 0.1.1: [doi:10.5281/zenodo.25157015](https://doi.org/10.5281/zenodo.25157015); version 0.1.0:
+[doi:10.5281/zenodo.24556080](https://doi.org/10.5281/zenodo.24556080). Data record
 (unchanged): [doi:10.5281/zenodo.24555552](https://doi.org/10.5281/zenodo.24555552).
 Code: BSD 3-Clause (`LICENSE`). Data record: CC BY 4.0.
 

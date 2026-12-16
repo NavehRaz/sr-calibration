@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (2026-12-13)
+## 0.1.1 (2026-12-13; software record doi:10.5281/zenodo.25157015)
 
 Adds ten test-data files of sraging `v0.1.1` that release 0.1.0 lacked. The release's `.gitignore` rule `data/`, meant
 for the unpacked data record at the top of the repository, also kept sraging's own `data/` folders out of the commit:
@@ -12,7 +12,7 @@ test run from this repository (`TESTS.md`) was repeated on 0.1.1.
 
 ## 0.1.0 (2026-11-26; software record doi:10.5281/zenodo.24556080)
 
-First release, accompanying the methods preprint (Raz, Mayo and Alon, bioRxiv 2026).
+First release, accompanying the methods preprint (Raz, Mayo and Alon, bioRxiv 2026, doi:10.64898/2026.12.13.769411).
 
 - **Code:** sraging `v0.1.1` (commit d368157; its package code, `src/`, is identical to `v0.1.0`, 33213ce. v0.1.1 takes
   the citing studies' unpublished counts out of its documentation and divergence register, and the tests and tools
